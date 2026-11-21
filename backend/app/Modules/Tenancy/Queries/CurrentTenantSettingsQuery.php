@@ -23,6 +23,12 @@ final readonly class CurrentTenantSettingsQuery
         return TenantSetting::query()->whereKey($this->context->id())->value('require_login_for_prices') === true;
     }
 
+    /** D114 h: whether the store uses seasons in its reports. Used by Seasons. */
+    public function seasonsEnabled(): bool
+    {
+        return TenantSetting::query()->whereKey($this->context->id())->value('seasons_enabled') === true;
+    }
+
     /** BR-CU04 / D2: whether verified customers wait for the merchant's approval. Used by Customers. */
     public function requiresCustomerApproval(): bool
     {

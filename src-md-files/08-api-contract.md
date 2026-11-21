@@ -746,6 +746,8 @@ An expense: `{ id, spent_on, amount, category, category_label, note, created_by,
 
 | Method | Path | Permission | Notes |
 | ------ | ---- | ---------- | ----- |
+| GET    | `/api/dashboard/seasons/settings` | `reports.view` | `{ enabled }` (D114 h, off by default) |
+| PUT    | `/api/dashboard/seasons/settings` | `settings.manage` | `{ enabled }`; audit `settings.updated` |
 | GET    | `/api/dashboard/seasons` | `reports.view` | every season, the latest first |
 | POST   | `/api/dashboard/seasons` | `settings.manage` | `{ name, starts_on, ends_on? }` → 201; `409 duplicate_name` / `409 season_overlap` (field in `details`); audit `season.created` |
 | PUT    | `/api/dashboard/seasons/{id}` | `settings.manage` | same body and conflicts; another tenant's id 404; audit `season.updated` |

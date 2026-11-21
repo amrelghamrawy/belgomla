@@ -4,9 +4,29 @@ import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tansta
 
 import { apiFetch } from "@/lib/api/client";
 import { queryKeys } from "@/lib/api/keys";
-import type { Season, SeasonReport } from "@/lib/api/types";
+import type { Season, SeasonReport, SeasonSettings } from "@/lib/api/types";
 
 // D114: the store's selling seasons and the season report.
+
+/** D114 h: whether the store uses seasons (off by default). */
+export function useSeasonSettings(enabled = true) {
+  return useQuery({
+    queryKey: queryKeys.dashboardSeasonSettings,
+    queryFn: () => apiFetch<SeasonSettings>("/api/dashboard/seasons/settings"),
+    enabled,
+  });
+}
+
+/** D114 h: turns seasons on or off; the reports' preset and season tab follow. */
+export function useSetSeasonsEnabled() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (enabled: boolean) =>
+      apiFetch<SeasonSettings>("/api/dashboard/seasons/settings", { method: "PUT", body: { enabled } }),
+    onSuccess: (settings) => queryClient.setQueryData(queryKeys.dashboardSeasonSettings, settings),
+  });
+}
 
 /** Every season, the latest first, with its effective end and status. */
 export function useSeasons(enabled = true) {

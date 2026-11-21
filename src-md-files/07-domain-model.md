@@ -763,7 +763,7 @@ Never edited or deleted (D100 c). Module `Expenses` (model `Expense`).
 
 No two seasons of a store overlap (D114 b, checked by `Seasons\Services\SeasonCalendar` under a per-store advisory lock).
 `effective_ends_on` is not stored: `SeasonsQuery` works it out as `coalesce(ends_on, next start − 1)`. Deleted, not
-archived (D114 d). Module `Seasons` (model `Season`); Reports reads it only through `SeasonsQuery`.
+archived (D114 d). Module `Seasons` (model `Season`); Reports reads it only through `SeasonsQuery`. Whether a store uses seasons is `tenant_settings.seasons_enabled` (boolean, default false, D114 h).
 
 ## 9. Notifications and Messaging
 

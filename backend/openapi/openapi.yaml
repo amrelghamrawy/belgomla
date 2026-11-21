@@ -3931,6 +3931,34 @@ paths:
         '409': { description: 'duplicate_name or season_overlap (D114 b), the field in details', content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
         '422': { $ref: '#/components/responses/Error' }
 
+  /api/dashboard/seasons/settings:
+    get:
+      operationId: dashboardSeasonSettings
+      tags: [dashboard-seasons]
+      summary: 'D114 h: whether the store uses seasons (reports.view)'
+      responses:
+        '200': { $ref: '#/components/responses/SeasonSettings' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+    put:
+      operationId: dashboardUpdateSeasonSettings
+      tags: [dashboard-seasons]
+      summary: 'D114 h: turn seasons on or off (settings.manage); audited settings.updated'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [enabled]
+              properties:
+                enabled: { type: boolean }
+      responses:
+        '200': { $ref: '#/components/responses/SeasonSettings' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+
   /api/dashboard/seasons/{season}:
     parameters:
       - { name: season, in: path, required: true, schema: { type: integer } }
@@ -4307,6 +4335,15 @@ components:
               data:
                 type: array
                 items: { $ref: '#/components/schemas/DashboardCategory' }
+    SeasonSettings:
+      description: Whether the store uses seasons
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [data]
+            properties:
+              data: { $ref: '#/components/schemas/SeasonSettings' }
     Season:
       description: The season
       content:
@@ -7437,6 +7474,12 @@ components:
         net_margin: { oneOf: [{ $ref: '#/components/schemas/Money' }, { type: 'null' }], description: 'net_profit ÷ net_sales, %' }
         uncosted_lines: { type: integer }
         uncosted_adjustments: { type: integer }
+
+    SeasonSettings:
+      type: object
+      required: [enabled]
+      properties:
+        enabled: { type: boolean, description: 'D114 h; off by default' }
 
     SeasonStatus:
       type: string

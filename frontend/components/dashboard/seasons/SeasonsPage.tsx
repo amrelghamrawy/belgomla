@@ -19,10 +19,17 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { FieldError } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { Switch } from "@/components/ui/switch";
 import { ApiError } from "@/lib/api/errors";
 import type { Season } from "@/lib/api/types";
 import { ar, messageFor } from "@/lib/copy/ar";
-import { useDeleteSeason, useSaveSeason, useSeasons } from "@/lib/dashboard/seasons";
+import {
+  useDeleteSeason,
+  useSaveSeason,
+  useSeasonSettings,
+  useSeasons,
+  useSetSeasonsEnabled,
+} from "@/lib/dashboard/seasons";
 import { formatDay } from "@/lib/format/date";
 
 import { EmptyBlock, ErrorBlock, LoadingBlock, PageHeader } from "../common/States";
@@ -31,14 +38,26 @@ const copy = ar.dashboard.seasons;
 
 /**
  * D114: the store's seasons, the latest first: add one with its name and first day (the end is optional), edit or
- * delete it. An open season shows the day it ends because the next one starts (effective_ends_on).
+ * delete it. An open season shows the day it ends because the next one starts (effective_ends_on). While the
+ * store has seasons off (D114 h) the page shows only the switch.
  */
 export function SeasonsPage() {
-  const seasons = useSeasons();
+  const settings = useSeasonSettings();
 
   return (
     <>
       <PageHeader title={copy.title} description={copy.description} />
+      <SeasonsSwitch />
+      {settings.data?.enabled === true && <SeasonsList />}
+    </>
+  );
+}
+
+function SeasonsList() {
+  const seasons = useSeasons();
+
+  return (
+    <>
       <div className="bg-card shadow-panel max-w-3xl rounded-[20px] p-4">
         <SeasonForm />
       </div>
@@ -58,6 +77,38 @@ export function SeasonsPage() {
         </ul>
       )}
     </>
+  );
+}
+
+/** D114 h: the store's switch; the seasons, their page and the reports' season views show only while it is on. */
+function SeasonsSwitch() {
+  const settings = useSeasonSettings();
+  const set = useSetSeasonsEnabled();
+
+  if (settings.data === undefined) {
+    return settings.isError ? <ErrorBlock error={settings.error} onRetry={() => void settings.refetch()} /> : null;
+  }
+
+  return (
+    <div className="bg-card shadow-panel flex max-w-3xl items-start justify-between gap-4 rounded-[20px] p-4">
+      <div className="flex min-w-0 flex-col gap-1">
+        <label htmlFor="seasons-enabled" className="text-sm font-medium">
+          {copy.switchLabel}
+        </label>
+        <p className="text-muted-foreground text-xs">{copy.switchHint}</p>
+      </div>
+      <Switch
+        id="seasons-enabled"
+        checked={settings.data.enabled}
+        disabled={set.isPending}
+        onCheckedChange={(enabled) =>
+          set.mutate(enabled, {
+            onSuccess: () => toast.success(enabled ? copy.switchedOn : copy.switchedOff),
+            onError: (failure) => toast.error(messageFor(failure)),
+          })
+        }
+      />
+    </div>
   );
 }
 

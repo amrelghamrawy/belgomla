@@ -115,6 +115,8 @@ dataset('dashboard authenticated routes', [
     'expenses record' => ['POST', '/api/dashboard/expenses'],
     'expenses void' => ['POST', '/api/dashboard/expenses/1/void'],
     'seasons list' => ['GET', '/api/dashboard/seasons'],
+    'seasons settings show' => ['GET', '/api/dashboard/seasons/settings'],
+    'seasons settings update' => ['PUT', '/api/dashboard/seasons/settings'],
     'seasons create' => ['POST', '/api/dashboard/seasons'],
     'seasons update' => ['PUT', '/api/dashboard/seasons/1'],
     'seasons delete' => ['DELETE', '/api/dashboard/seasons/1'],

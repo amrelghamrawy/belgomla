@@ -2521,6 +2521,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/dashboard/seasons/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** D114 h: whether the store uses seasons (reports.view) */
+        get: operations["dashboardSeasonSettings"];
+        /** D114 h: turn seasons on or off (settings.manage); audited settings.updated */
+        put: operations["dashboardUpdateSeasonSettings"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/dashboard/seasons/{season}": {
         parameters: {
             query?: never;
@@ -4701,6 +4719,10 @@ export interface components {
             uncosted_lines: number;
             uncosted_adjustments: number;
         };
+        SeasonSettings: {
+            /** @description D114 h; off by default */
+            enabled: boolean;
+        };
         /** @enum {string} */
         SeasonStatus: "upcoming" | "current" | "ended";
         Season: {
@@ -4958,6 +4980,17 @@ export interface components {
             content: {
                 "application/json": {
                     data: components["schemas"]["DashboardCategory"][];
+                };
+            };
+        };
+        /** @description Whether the store uses seasons */
+        SeasonSettings: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": {
+                    data: components["schemas"]["SeasonSettings"];
                 };
             };
         };
@@ -10098,6 +10131,41 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorEnvelope"];
                 };
             };
+            422: components["responses"]["Error"];
+        };
+    };
+    dashboardSeasonSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: components["responses"]["SeasonSettings"];
+            401: components["responses"]["Error"];
+            403: components["responses"]["Error"];
+        };
+    };
+    dashboardUpdateSeasonSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    enabled: boolean;
+                };
+            };
+        };
+        responses: {
+            200: components["responses"]["SeasonSettings"];
+            401: components["responses"]["Error"];
+            403: components["responses"]["Error"];
             422: components["responses"]["Error"];
         };
     };

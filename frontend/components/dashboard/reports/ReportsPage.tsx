@@ -16,6 +16,8 @@ import { useEffect, useRef } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ar } from "@/lib/copy/ar";
 import { REPORT_QUERY_KEYS } from "@/lib/dashboard/report-range";
+import { useCan } from "@/lib/dashboard/permissions";
+import { useSeasonSettings } from "@/lib/dashboard/seasons";
 import { useListQuery } from "@/lib/dashboard/use-list-query";
 
 import { PageHeader } from "../common/States";
@@ -64,7 +66,11 @@ const isTab = (value: string | undefined): value is ReportTab => REPORT_TABS.som
  */
 export function ReportsPage() {
   const [query, setQuery] = useListQuery(REPORT_QUERY_KEYS);
-  const tab: ReportTab = isTab(query.tab) ? query.tab : "overview";
+  const allowed = useCan();
+  // D114 h: the season tab is there only for a store that uses seasons.
+  const seasonsOn = useSeasonSettings(allowed("reports.view")).data?.enabled === true;
+  const tabs = REPORT_TABS.filter((value) => value !== "season" || seasonsOn);
+  const tab: ReportTab = isTab(query.tab) && tabs.includes(query.tab) ? query.tab : "overview";
   const list = useRef<HTMLDivElement>(null);
 
   // On a phone the bar scrolls sideways: bring the open report into view (on arrival from a link too).
@@ -89,7 +95,7 @@ export function ReportsPage() {
           ref={list}
           className="w-full max-w-full snap-x [scrollbar-width:none] justify-start overflow-x-auto lg:w-fit"
         >
-          {REPORT_TABS.map((value) => {
+          {tabs.map((value) => {
             const Icon = TAB_ICONS[value];
 
             return (
@@ -106,9 +112,11 @@ export function ReportsPage() {
         <TabsContent value="overview" className="flex min-w-0 flex-col gap-4 pt-2">
           <OverviewBody />
         </TabsContent>
-        <TabsContent value="season" className="min-w-0 pt-2">
-          <SeasonTab query={query} setQuery={setQuery} />
-        </TabsContent>
+        {seasonsOn && (
+          <TabsContent value="season" className="min-w-0 pt-2">
+            <SeasonTab query={query} setQuery={setQuery} />
+          </TabsContent>
+        )}
         <TabsContent value="sales" className="min-w-0 pt-2">
           <SalesTab query={query} setQuery={setQuery} />
         </TabsContent>

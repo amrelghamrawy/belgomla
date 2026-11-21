@@ -108,9 +108,12 @@ function seasonReport(overrides: Partial<SeasonReport> = {}): SeasonReport {
   };
 }
 
+const seasonsOff = { "GET /api/dashboard/seasons/settings": json(200, { data: { enabled: false } }) };
+const seasonsOn = { "GET /api/dashboard/seasons/settings": json(200, { data: { enabled: true } }) };
+
 describe("SeasonsPage (D114)", () => {
   it("lists the seasons with their status and the day an open season ends", async () => {
-    stubApi({ "GET /api/dashboard/seasons": json(200, { data: [season(), lastSeason] }) });
+    stubApi({ "GET /api/dashboard/seasons": json(200, { data: [season(), lastSeason] }), ...seasonsOn });
 
     renderWithQuery(<SeasonsPage />);
 
@@ -121,7 +124,7 @@ describe("SeasonsPage (D114)", () => {
   });
 
   it("says there are no seasons yet", async () => {
-    stubApi({ "GET /api/dashboard/seasons": json(200, { data: [] }) });
+    stubApi({ "GET /api/dashboard/seasons": json(200, { data: [] }), ...seasonsOn });
 
     renderWithQuery(<SeasonsPage />);
 
@@ -131,6 +134,7 @@ describe("SeasonsPage (D114)", () => {
   it("D114 a adds a season without an end", async () => {
     const fetchMock = stubApi({
       "GET /api/dashboard/seasons": json(200, { data: [] }),
+      ...seasonsOn,
       "POST /api/dashboard/seasons": json(201, { data: season() }),
     });
     const user = userEvent.setup();
@@ -150,7 +154,7 @@ describe("SeasonsPage (D114)", () => {
   });
 
   it("requires a name and a start, and an end not before the start", async () => {
-    const fetchMock = stubApi({ "GET /api/dashboard/seasons": json(200, { data: [] }) });
+    const fetchMock = stubApi({ "GET /api/dashboard/seasons": json(200, { data: [] }), ...seasonsOn });
     const user = userEvent.setup();
     renderWithQuery(<SeasonsPage />);
     const form = await screen.findByRole("form", { name: "إضافة موسم" });
@@ -170,6 +174,7 @@ describe("SeasonsPage (D114)", () => {
   it("D114 b shows an overlap under the day that runs into the other season", async () => {
     stubApi({
       "GET /api/dashboard/seasons": json(200, { data: [season()] }),
+      ...seasonsOn,
       "PUT /api/dashboard/seasons/2": envelopeError(409, "season_overlap", "تتداخل هذه الفترة مع موسم «موسم 2027»", {
         ends_on: ["تتداخل هذه الفترة مع موسم «موسم 2027»"],
       }),
@@ -189,6 +194,7 @@ describe("SeasonsPage (D114)", () => {
   it("D114 d deletes a season after confirming", async () => {
     const fetchMock = stubApi({
       "GET /api/dashboard/seasons": json(200, { data: [season()] }),
+      ...seasonsOn,
       "DELETE /api/dashboard/seasons/2": new Response(null, { status: 204 }),
     });
     const user = userEvent.setup();
@@ -201,6 +207,38 @@ describe("SeasonsPage (D114)", () => {
     await user.click(within(dialog).getByRole("button", { name: "حذف" }));
 
     await waitFor(() => expect(callsTo(fetchMock, "DELETE /api/dashboard/seasons/2")).toHaveLength(1));
+  });
+
+  it("D114 h shows only the switch while seasons are off", async () => {
+    const fetchMock = stubApi({ "GET /api/dashboard/seasons": json(200, { data: [season()] }), ...seasonsOff });
+
+    renderWithQuery(<SeasonsPage />);
+
+    expect(await screen.findByRole("switch", { name: "تفعيل المواسم" })).toHaveAttribute(
+      "aria-checked",
+      "false",
+    );
+    expect(screen.queryByRole("form")).not.toBeInTheDocument();
+    expect(screen.queryByText("موسم 2026")).not.toBeInTheDocument();
+    expect(callsTo(fetchMock, "GET /api/dashboard/seasons")).toHaveLength(0);
+  });
+
+  it("D114 h turns seasons on with the switch", async () => {
+    const fetchMock = stubApi({
+      "GET /api/dashboard/seasons": json(200, { data: [] }),
+      ...seasonsOff,
+      "PUT /api/dashboard/seasons/settings": json(200, { data: { enabled: true } }),
+    });
+    const user = userEvent.setup();
+    renderWithQuery(<SeasonsPage />);
+    const toggle = await screen.findByRole("switch", { name: "تفعيل المواسم" });
+
+    expect(toggle).toHaveAttribute("aria-checked", "false");
+    await user.click(toggle);
+
+    await waitFor(() => expect(toggle).toHaveAttribute("aria-checked", "true"));
+    expect(callsTo(fetchMock, "PUT /api/dashboard/seasons/settings")[0]?.body).toEqual({ enabled: true });
+    expect(await screen.findByRole("form", { name: "إضافة موسم" })).toBeInTheDocument();
   });
 });
 
@@ -287,22 +325,48 @@ describe("SeasonTab (D114 e)", () => {
   });
 });
 
-describe("«هذا الموسم» (D114 f)", () => {
-  it("is the store's current season rather than 1 August", async () => {
+describe("«هذا الموسم» (D114 f h)", () => {
+  const pickers = {
+    "GET /api/dashboard/reports/sales-analytics": json(500, {}),
+    "GET /api/dashboard/categories": json(200, { data: [] }),
+    "GET /api/dashboard/customer-groups": json(200, { data: [] }),
+  };
+
+  it("is the current season, from its first day to today", async () => {
     stubApi({
       "GET /api/dashboard/seasons": json(200, { data: [season({ starts_on: "2020-01-15" })] }),
-      "GET /api/dashboard/reports/sales-analytics": json(500, {}),
-      "GET /api/dashboard/categories": json(200, { data: [] }),
-      "GET /api/dashboard/customer-groups": json(200, { data: [] }),
+      ...seasonsOn,
+      ...pickers,
     });
     const setQuery = vi.fn();
     const user = userEvent.setup();
-    const range = { from: "2020-01-15", to: cairoToday() };
-    renderWithQuery(<SalesTab query={range} setQuery={setQuery} />);
-    const button = screen.getByRole("button", { name: "هذا الموسم" });
+    renderWithQuery(<SalesTab query={{}} setQuery={setQuery} />);
 
-    await waitFor(() => expect(button).toHaveAttribute("aria-pressed", "true"));
-    await user.click(button);
-    expect(setQuery).toHaveBeenCalledWith(range);
+    await user.click(await screen.findByRole("button", { name: "هذا الموسم" }));
+
+    expect(setQuery).toHaveBeenCalledWith({ from: "2020-01-15", to: cairoToday() });
+  });
+
+  it("is not offered while seasons are off", async () => {
+    const fetchMock = stubApi({
+      "GET /api/dashboard/seasons": json(200, { data: [season({ starts_on: "2020-01-15" })] }),
+      ...seasonsOff,
+      ...pickers,
+    });
+    renderWithQuery(<SalesTab query={{}} setQuery={vi.fn()} />);
+
+    await waitFor(() => expect(callsTo(fetchMock, "GET /api/dashboard/seasons/settings")).toHaveLength(1));
+    expect(screen.getByRole("button", { name: "هذا الشهر" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "هذا الموسم" })).not.toBeInTheDocument();
+    expect(callsTo(fetchMock, "GET /api/dashboard/seasons")).toHaveLength(0);
+  });
+
+  it("is not offered between two seasons", async () => {
+    const ended = season({ starts_on: "2020-01-15", effective_ends_on: "2020-06-30", status: "ended" });
+    const fetchMock = stubApi({ "GET /api/dashboard/seasons": json(200, { data: [ended] }), ...seasonsOn, ...pickers });
+    renderWithQuery(<SalesTab query={{}} setQuery={vi.fn()} />);
+
+    await waitFor(() => expect(callsTo(fetchMock, "GET /api/dashboard/seasons")).toHaveLength(1));
+    expect(screen.queryByRole("button", { name: "هذا الموسم" })).not.toBeInTheDocument();
   });
 });
