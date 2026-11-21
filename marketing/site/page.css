@@ -135,3 +135,6 @@
 #acc-screen-1, #acc-screen-2 { width: 860px; right: -168px; }
 @media (max-width: 1023px) { #acc-screen-1, #acc-screen-2 { width: 760px; right: -148px; } }
 @media (max-width: 639px) { #acc-screen-1, #acc-screen-2 { width: 620px; right: -121px; } }
+
+/* the form's hidden field: out of sight and out of the tab order, still in the form */
+.form .hp { position: absolute; inset-inline-start: -10000px; width: 1px; height: 1px; overflow: hidden; }

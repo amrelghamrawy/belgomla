@@ -12,6 +12,10 @@
     ],
     "tags": [
         {
+            "name": "platform",
+            "description": "The apex host (D113)"
+        },
+        {
             "name": "store"
         },
         {
@@ -1680,6 +1684,41 @@
                         "$ref": "#/components/responses/Error"
                     },
                     "422": {
+                        "$ref": "#/components/responses/Error"
+                    }
+                }
+            }
+        },
+        "/api/store-inquiries": {
+            "post": {
+                "operationId": "platformStoreInquiry",
+                "tags": [
+                    "platform"
+                ],
+                "summary": "The marketing page's request for a store, on the apex host only (D113); stored and sent to the operator on WhatsApp (D65)",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/StoreInquiryRequest"
+                            }
+                        },
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/StoreInquiryRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "204": {
+                        "description": "Received"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/Error"
+                    },
+                    "429": {
                         "$ref": "#/components/responses/Error"
                     }
                 }
@@ -12231,6 +12270,41 @@
                     },
                     "password": {
                         "type": "string"
+                    }
+                }
+            },
+            "StoreInquiryRequest": {
+                "type": "object",
+                "required": [
+                    "name",
+                    "store",
+                    "phone"
+                ],
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "maxLength": 100
+                    },
+                    "store": {
+                        "type": "string",
+                        "maxLength": 150,
+                        "description": "the bookshop or company name"
+                    },
+                    "phone": {
+                        "type": "string",
+                        "maxLength": 30,
+                        "description": "Egyptian mobile in any spelling, stored E.164"
+                    },
+                    "sells": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 200
+                    },
+                    "website": {
+                        "type": "string",
+                        "description": "hidden from people; any value is refused (a bot)"
                     }
                 }
             },

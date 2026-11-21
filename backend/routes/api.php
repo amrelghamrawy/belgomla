@@ -13,12 +13,17 @@ use Illuminate\Support\Facades\Route;
 |   routes/api/store/<module>.php      -> /api/store/...      (public + customer guard)
 |   routes/api/dashboard/<module>.php  -> /api/dashboard/...  (tenant_user guard)
 |   routes/api/webhooks.php            -> /api/webhooks/...   (platform host hooks.{base_domain}, provider secrets)
+|   routes/api/platform.php            -> /api/...            (the apex {base_domain}: the marketing page's form, D113)
 |   routes/api/testing.php             -> /api/_test/...      (local + testing environments only, D62)
 |
 */
 
 Route::domain('hooks.'.config()->string('tenancy.base_domain'))->prefix('webhooks')->name('webhooks.')->group(function (): void {
     require __DIR__.'/api/webhooks.php';
+});
+
+Route::domain(config()->string('tenancy.base_domain'))->name('platform.')->group(function (): void {
+    require __DIR__.'/api/platform.php';
 });
 
 Route::prefix('store')->name('store.')->middleware(['tenant', 'tenant.active:store'])->group(function (): void {

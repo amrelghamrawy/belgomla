@@ -138,6 +138,20 @@ Platform tables have **no** `tenant_id` and no `BelongsToTenant`. Models live in
 | status     | enum        | `active`, `archived` (archived = not offered to new tenants) |
 | sort_order | int         |                                                    |
 
+### `store_inquiries` (D113)
+
+A merchant's request for a store from the marketing page on the apex. Model `Platform\Models\StoreInquiry`.
+
+| Column     | Type         | Notes                                     |
+| ---------- | ------------ | ----------------------------------------- |
+| id         | bigint PK    |                                           |
+| name       | varchar(100) | who asks                                  |
+| store_name | varchar(150) | the bookshop or company                   |
+| phone      | varchar(20)  | E.164 Egyptian mobile                     |
+| sells      | varchar(200) | nullable, what they sell                  |
+| ip         | varchar(45)  | nullable, the sender's address            |
+| created_at, updated_at | timestamptz | index on `created_at`       |
+
 ### `vertical_sections` (D109 a)
 
 | Column                | Type         | Notes                                                    |

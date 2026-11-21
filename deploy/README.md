@@ -11,7 +11,7 @@ Decisions: D44 hosting, D45 phone and accounts, D64 images, D65 alerts, D66 PHP 
 browser ──https──▶ nginx ─┬─ /up, /api/*, /sanctum/* ──fastcgi (Host kept)──▶ php-fpm (backend/public/index.php)
                           ├─ /storage/*  ──▶ backend/storage/app/public (D61)
                           └─ everything else ──▶ next start :3000 ──SSR prefetch──▶ nginx 127.0.0.1:8081 ──▶ php-fpm
-browser ──https──▶ nginx <domain> (the apex) ──▶ marketing/site, static files only (D113)
+browser ──https──▶ nginx <domain> (the apex) ──▶ marketing/site (static); POST /api/store-inquiries ──▶ php-fpm (D113)
 Hypersender ──https──▶ nginx hooks.<domain> ──▶ php-fpm only
 Laravel ──bearer──▶ wa-gateway 127.0.0.1:3100 ──signed events──▶ nginx 127.0.0.1:8081 (Host hooks.<domain>) ──▶ php-fpm
 systemd: belgomla-queue@1,2 (queue:work redis --queue=messaging,default) · belgomla-next · belgomla-wa-gateway ·

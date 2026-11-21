@@ -525,6 +525,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/store-inquiries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** The marketing page's request for a store, on the apex host only (D113); stored and sent to the operator on WhatsApp (D65) */
+        post: operations["platformStoreInquiry"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/dashboard/auth/login": {
         parameters: {
             query?: never;
@@ -3120,6 +3137,16 @@ export interface components {
             /** Format: email */
             email: string;
             password: string;
+        };
+        StoreInquiryRequest: {
+            name: string;
+            /** @description the bookshop or company name */
+            store: string;
+            /** @description Egyptian mobile in any spelling, stored E.164 */
+            phone: string;
+            sells?: string | null;
+            /** @description hidden from people; any value is refused (a bot) */
+            website?: string;
         };
         DashboardForgotPasswordRequest: {
             /** Format: email */
@@ -5957,6 +5984,31 @@ export interface operations {
             };
             404: components["responses"]["Error"];
             422: components["responses"]["Error"];
+        };
+    };
+    platformStoreInquiry: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["StoreInquiryRequest"];
+                "application/json": components["schemas"]["StoreInquiryRequest"];
+            };
+        };
+        responses: {
+            /** @description Received */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            422: components["responses"]["Error"];
+            429: components["responses"]["Error"];
         };
     };
     dashboardLogin: {

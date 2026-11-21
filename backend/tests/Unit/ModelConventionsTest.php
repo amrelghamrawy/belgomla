@@ -41,6 +41,7 @@ use App\Modules\Orders\Models\OrderReturn;
 use App\Modules\Orders\Models\OrderReturnItem;
 use App\Modules\Orders\Models\OrderStatusHistory;
 use App\Modules\Orders\Models\TenantOrderCounter;
+use App\Modules\Platform\Models\StoreInquiry;
 use App\Modules\Platform\Models\Vertical;
 use App\Modules\Platform\Models\VerticalFieldTemplate;
 use App\Modules\Platform\Models\VerticalFieldTemplateOption;
@@ -68,7 +69,7 @@ use Illuminate\Support\Facades\Schema;
 const MODELS_WITHOUT_FACTORY = [TenantSetting::class, AuditLog::class];
 
 /** Platform-level models that are not tenant-owned. */
-const PLATFORM_MODELS = [Tenant::class, TenantSetting::class, SmsPhoneHeartbeat::class, Vertical::class, VerticalSection::class, VerticalFieldTemplate::class, VerticalFieldTemplateOption::class];
+const PLATFORM_MODELS = [Tenant::class, TenantSetting::class, SmsPhoneHeartbeat::class, StoreInquiry::class, Vertical::class, VerticalSection::class, VerticalFieldTemplate::class, VerticalFieldTemplateOption::class];
 
 /**
  * Columns of a model's table whose name ends with one of the suffixes, minus the timestamps.
@@ -129,6 +130,7 @@ test('the module model list is explicit so new models are reviewed', function ()
         OrderReturnItem::class,
         OrderStatusHistory::class,
         TenantOrderCounter::class,
+        StoreInquiry::class,
         Vertical::class,
         VerticalFieldTemplate::class,
         VerticalFieldTemplateOption::class,

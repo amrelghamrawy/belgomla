@@ -450,7 +450,7 @@
           <h2 id="request-h">اطلب متجرك</h2>
           <p class="t-lead-sm">سيب اسمك ورقمك، وهنكلمك على الواتساب نجهّز المتجر على اسمك.</p>
         </div>
-        <form class="form span-6 start-7" action="mailto:hello@belgomla.example" method="post" enctype="text/plain" data-endpoint="" data-sent="وصلنا طلبك. هنكلمك على الرقم اللي كتبته." novalidate>
+        <form class="form span-6 start-7" action="/api/store-inquiries" method="post" data-endpoint="/api/store-inquiries" data-sent="وصلنا طلبك. هنكلمك على الواتساب على الرقم اللي كتبته." data-sending="جاري الإرسال…" data-failed="ما اتبعتش، اتأكد من النت وجرّب تاني. اللي كتبته لسه موجود." data-fix="راجع {n} من الخانات." novalidate>
           <div class="field"><label for="f-name">اسمك</label>
             <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
             <p class="field__error" id="f-name-err" hidden>اكتب اسمك.</p></div>
@@ -462,6 +462,8 @@
             <p class="field__error" id="f-phone-err" hidden>اكتب رقم موبايل مصري صحيح.</p></div>
           <div class="field"><label for="f-sells">بتبيع إيه؟ (اختياري)</label>
             <input id="f-sells" name="sells" type="text" autocomplete="off"></div>
+          <!-- D113: people never see or fill this; a bot that fills it is refused by the server -->
+          <div class="field hp" aria-hidden="true"><label for="f-website">الموقع</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
           <div class="btn-row"><button class="btn btn--primary" type="submit">اطلب متجرك</button></div>
           <p class="form__status" role="status" data-form-status></p>
         </form>
