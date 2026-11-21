@@ -189,6 +189,10 @@ export type BundleReport = Schemas["BundleReport"];
 export type ReportName = Schemas["ReportName"];
 export type ProfitAndLossReport = Schemas["ProfitAndLossReport"];
 export type ProfitAndLossFigures = Schemas["ProfitAndLossFigures"];
+// D114 — seasons and the season report
+export type Season = Schemas["Season"];
+export type SeasonReport = Schemas["SeasonReport"];
+export type SeasonFigures = Schemas["SeasonFigures"];
 export type ProductReportSort = Schemas["ProductReportSort"];
 export type CustomerReportView = Schemas["CustomerReportView"];
 export type SalesAnalyticsReport = Schemas["SalesAnalyticsReport"];

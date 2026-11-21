@@ -82,7 +82,7 @@ const salesAnalytics = {
 };
 
 describe("ReportsPage (V2 Task 16)", () => {
-  it("opens on the overview tab with the V1 cards and offers the six reports as tabs", async () => {
+  it("opens on the overview tab with the V1 cards and offers the reports as tabs, the season second", async () => {
     searchParams.value = new URLSearchParams();
     stubApi({
       "GET /api/dashboard/reports/overview": json(200, { data: overviewReport() }),
@@ -105,6 +105,7 @@ describe("ReportsPage (V2 Task 16)", () => {
     expect(screen.getByRole("heading", { level: 1, name: "التقارير" })).toBeInTheDocument();
     expect(screen.getAllByRole("tab").map((tab) => tab.textContent)).toEqual([
       "نظرة عامة",
+      "الموسم",
       "المبيعات",
       "المنتجات",
       "العملاء",

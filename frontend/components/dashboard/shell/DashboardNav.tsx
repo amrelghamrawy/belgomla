@@ -4,6 +4,7 @@ import {
   BarChart3Icon,
   BadgePercentIcon,
   BoxesIcon,
+  CalendarRangeIcon,
   FolderTreeIcon,
   HistoryIcon,
   LayoutDashboardIcon,
@@ -85,6 +86,7 @@ export const NAV_SECTIONS: { title: string; items: NavItem[] }[] = [
     title: copy.admin,
     items: [
       { href: "/dashboard/settings", label: copy.settings, icon: SettingsIcon, permissions: ["settings.manage"] },
+      { href: "/dashboard/seasons", label: copy.seasons, icon: CalendarRangeIcon, permissions: ["settings.manage"] },
       { href: "/dashboard/users", label: copy.users, icon: UserCogIcon, permissions: ["users.manage"] },
       { href: "/dashboard/audit", label: copy.audit, icon: HistoryIcon, permissions: ["audit.view"] },
     ],

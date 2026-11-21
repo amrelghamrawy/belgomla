@@ -21,8 +21,10 @@ import {
   RANGE_PRESETS,
   REPORT_KEYS,
   reportParams,
+  seasonRange,
 } from "@/lib/dashboard/report-range";
 import { useExportReport } from "@/lib/dashboard/reports";
+import { useSeasons } from "@/lib/dashboard/seasons";
 import { formatDateTime, formatDay } from "@/lib/format/date";
 
 import { FilterPanel } from "../common/FilterPanel";
@@ -53,7 +55,10 @@ export function ReportToolbar({ report, query, setQuery, range, generatedAt, chi
   const allowed = useCan();
   const keys = REPORT_KEYS[report];
   const today = cairoToday();
-  const pressed = activePreset(query.from, query.to, today);
+  // D114 f: «هذا الموسم» is the store's season once one has started; until then 1 August.
+  const seasons = useSeasons(allowed("reports.view"));
+  const season = seasonRange(seasons.data ?? [], today);
+  const pressed = activePreset(query.from, query.to, today, season);
   const categories = useDashboardCategories(keys.includes("category_id") && allowed("orders.view"));
   const groups = useCustomerGroups(keys.includes("customer_group_id") && allowed("pricing.customers"));
 
@@ -74,7 +79,7 @@ export function ReportToolbar({ report, query, setQuery, range, generatedAt, chi
                 variant={pressed === preset ? "default" : "ghost"}
                 size="sm"
                 aria-pressed={pressed === preset}
-                onClick={() => setQuery(presetRange(preset, today))}
+                onClick={() => setQuery(presetRange(preset, today, season))}
               >
                 {copy.presets[preset]}
               </Button>

@@ -53,25 +53,47 @@ function TrendTooltip({ active, payload }: TooltipContentProps<TooltipValueType,
  * same numbers.
  */
 export function SalesTrendChart({ report }: { report: SalesAnalyticsReport }) {
-  const points: Point[] = alignPrevious(report.buckets, report.previous.buckets).map((point) => ({
+  return (
+    <TrendChart
+      buckets={report.buckets}
+      previous={report.previous.buckets}
+      label={copy.trendLabel(formatDay(report.from), formatDay(report.to))}
+    />
+  );
+}
+
+/** The trend line itself, for any buckets and the previous period's (the season report's weeks too, D114 e). */
+export function TrendChart({
+  buckets,
+  previous,
+  label,
+  currentLabel = copy.currentPeriod,
+  previousLabel = copy.previousPeriod,
+}: {
+  buckets: readonly { period_start: string; net: string }[];
+  previous: readonly { period_start: string; net: string }[];
+  label: string;
+  currentLabel?: string;
+  previousLabel?: string;
+}) {
+  const points: Point[] = alignPrevious(buckets, previous).map((point) => ({
     ...point,
     label: formatDay(point.periodStart),
   }));
 
   return (
-    <figure
-      aria-label={copy.trendLabel(formatDay(report.from), formatDay(report.to))}
-      className="flex h-72 w-full flex-col gap-1"
-    >
+    <figure aria-label={label} className="flex h-72 w-full flex-col gap-1">
       <figcaption className="text-muted-foreground flex flex-wrap gap-4 text-xs">
         <span className="flex items-center gap-1">
           <span aria-hidden className="bg-primary inline-block h-0.5 w-4 rounded-full" />
-          {copy.currentPeriod}
+          {currentLabel}
         </span>
-        <span className="flex items-center gap-1">
-          <span aria-hidden className="border-muted-foreground inline-block w-4 border-t-2 border-dashed" />
-          {copy.previousPeriod}
-        </span>
+        {previous.length > 0 && (
+          <span className="flex items-center gap-1">
+            <span aria-hidden className="border-muted-foreground inline-block w-4 border-t-2 border-dashed" />
+            {previousLabel}
+          </span>
+        )}
       </figcaption>
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={points} margin={{ top: 8, right: 8, bottom: 8, left: 8 }}>

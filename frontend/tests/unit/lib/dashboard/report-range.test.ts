@@ -11,6 +11,7 @@ import {
   presetRange,
   REPORT_QUERY_KEYS,
   reportParams,
+  seasonRange,
 } from "@/lib/dashboard/report-range";
 
 const aging = (overrides: Record<string, string> = {}) => ({
@@ -187,6 +188,7 @@ describe("reportParams", () => {
     expect(REPORT_QUERY_KEYS).toContain("dead_only");
     expect(REPORT_QUERY_KEYS).toContain("low_page");
     expect(REPORT_QUERY_KEYS).toContain("debt_page");
+    expect(REPORT_QUERY_KEYS).toContain("season_id");
     expect(new Set(REPORT_QUERY_KEYS).size).toBe(REPORT_QUERY_KEYS.length);
   });
 });
@@ -212,5 +214,40 @@ describe("daysValue", () => {
     expect(daysValue("0")).toBeNull();
     expect(daysValue("-3")).toBeNull();
     expect(daysValue("1.5")).toBeNull();
+  });
+});
+
+describe("seasonRange (D114 f)", () => {
+  const open2025 = { starts_on: "2025-08-01", effective_ends_on: "2026-07-31" };
+  const open2026 = { starts_on: "2026-08-01", effective_ends_on: null };
+
+  it("is the current season up to today", () => {
+    expect(seasonRange([open2026, open2025], "2026-10-29")).toEqual({ from: "2026-08-01", to: "2026-10-29" });
+    expect(seasonRange([open2026, open2025], "2026-08-01")).toEqual({ from: "2026-08-01", to: "2026-08-01" });
+  });
+
+  it("is the last season that started when today falls between seasons, up to its last day", () => {
+    const closed = { starts_on: "2026-08-01", effective_ends_on: "2026-12-31" };
+
+    expect(seasonRange([closed], "2027-02-10")).toEqual({ from: "2026-08-01", to: "2026-12-31" });
+    expect(seasonRange([closed], "2026-12-31")).toEqual({ from: "2026-08-01", to: "2026-12-31" });
+  });
+
+  it("ignores a season that has not started, and is null when none has", () => {
+    expect(seasonRange([{ starts_on: "2027-08-01", effective_ends_on: null }, open2026], "2026-10-29")).toEqual({
+      from: "2026-08-01",
+      to: "2026-10-29",
+    });
+    expect(seasonRange([{ starts_on: "2027-08-01", effective_ends_on: null }], "2026-10-29")).toBeNull();
+    expect(seasonRange([], "2026-10-29")).toBeNull();
+  });
+
+  it("drives the season preset and its pressed state, 1 August staying the fallback", () => {
+    const range = { from: "2026-09-15", to: "2026-10-29" };
+
+    expect(presetRange("season", "2026-10-29", range)).toEqual(range);
+    expect(presetRange("season", "2026-10-29", null)).toEqual({ from: "2026-08-01", to: "2026-10-29" });
+    expect(activePreset("2026-09-15", "2026-10-29", "2026-10-29", range)).toBe("season");
+    expect(activePreset("2026-08-01", "2026-10-29", "2026-10-29", range)).toBeNull();
   });
 });

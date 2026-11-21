@@ -17,6 +17,7 @@ use App\Modules\Reports\Queries\ProfitAndLossQuery;
 use App\Modules\Reports\Queries\SalesAnalyticsQuery;
 use Carbon\CarbonImmutable;
 use Generator;
+use LogicException;
 
 /**
  * GET /api/dashboard/reports/{name}/export (V2 Task 16, D83): an advanced report as an XLSX (Arabic labels, a
@@ -47,6 +48,7 @@ final readonly class ReportExporter
             ReportName::Inventory => $this->inventorySheet($filters, $options),
             ReportName::Collections => $this->collectionsSheet($filters),
             ReportName::ProfitAndLoss => $this->profitAndLossSheet($filters),
+            ReportName::Season => throw new LogicException('The season report has no export (D114 e); the route takes ReportName::exportable() only.'),
         };
 
         $this->spreadsheet->write($path, $format, $headers, $rows, $report->label());

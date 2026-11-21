@@ -2,6 +2,7 @@
 
 import {
   BoxesIcon,
+  CalendarRangeIcon,
   LayoutDashboardIcon,
   type LucideIcon,
   PackageIcon,
@@ -25,11 +26,13 @@ import { InventoryTab } from "./InventoryTab";
 import { ProductsTab } from "./ProductsTab";
 import { ProfitAndLossTab } from "./ProfitAndLossTab";
 import { SalesTab } from "./SalesTab";
+import { SeasonTab } from "./SeasonTab";
 
 const copy = ar.dashboard.reports;
 
 export const REPORT_TABS = [
   "overview",
+  "season",
   "sales",
   "products",
   "customers",
@@ -43,6 +46,7 @@ type ReportTab = (typeof REPORT_TABS)[number];
 /** D104: each report's icon, so a tab is found by shape before it is read. */
 const TAB_ICONS: Record<ReportTab, LucideIcon> = {
   overview: LayoutDashboardIcon,
+  season: CalendarRangeIcon,
   sales: TrendingUpIcon,
   products: PackageIcon,
   customers: UsersIcon,
@@ -101,6 +105,9 @@ export function ReportsPage() {
         </p>
         <TabsContent value="overview" className="flex min-w-0 flex-col gap-4 pt-2">
           <OverviewBody />
+        </TabsContent>
+        <TabsContent value="season" className="min-w-0 pt-2">
+          <SeasonTab query={query} setQuery={setQuery} />
         </TabsContent>
         <TabsContent value="sales" className="min-w-0 pt-2">
           <SalesTab query={query} setQuery={setQuery} />
