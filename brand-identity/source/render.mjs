@@ -115,6 +115,16 @@ const jobs = {
     }
     await p.close();
   },
+  // belgomla.app's link preview, from the card build_site.py drew
+  async site() {
+    const site = path.join(ROOT, '..', 'marketing', 'site');
+    const src = path.join(site, 'assets', 'brand', 'share-card.svg');
+    if (!fs.existsSync(src)) return;
+    const svg = fs.readFileSync(src, 'utf8').replace(/width="[\d.]+mm" height="[\d.]+mm"/, 'width="1200" height="630"');
+    const p = await page(shell(svg), { width: 1200, height: 630 });
+    await p.screenshot({ path: path.join(site, 'share.jpg'), type: 'jpeg', quality: 88, clip: { x: 0, y: 0, width: 1200, height: 630 } });
+    await p.close();
+  },
 };
 
 function walk(dir) {

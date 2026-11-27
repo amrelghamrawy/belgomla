@@ -1,23 +1,23 @@
-/* The legal pages and the credits (D113): one plain reading column on the page's palette (card-pastels). */
-:root { --bg: #f7f7f5; --surface: #ebebe8; --ink: #000; --muted: #666662; --accent: #d0106f; }
+/* The legal pages and the credits (D113): one plain reading column in the BelGomla identity (D115);
+   the colours come from assets/brand/brand.css. */
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.85 "IBM Plex Sans Arabic", system-ui, sans-serif; }
 a { color: var(--accent); text-underline-offset: 3px; }
-.top { border-bottom: 1px solid #e3e3e0; background: var(--bg); }
+.top { border-bottom: 1px solid var(--line); background: var(--bg); }
 .top__in, main, .foot__in { max-width: 760px; margin: 0 auto; padding-inline: 16px; }
 .top__in { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
-.logo { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 500 20px/1 "Outfit", "IBM Plex Sans Arabic", sans-serif; }
-.logo img { width: 26px; height: 26px; }
+.logo { display: inline-flex; align-items: center; }
+.logo img { height: 30px; width: auto; display: block; }
 main { padding-block: 48px 72px; }
-h1 { font: 500 clamp(30px, 5vw, 42px)/1.2 "Outfit", "IBM Plex Sans Arabic", sans-serif; margin: 0 0 8px; }
+h1 { font: 700 clamp(30px, 5vw, 42px)/1.3 "Alexandria", "IBM Plex Sans Arabic", sans-serif; margin: 0 0 8px; }
 .updated { color: var(--muted); margin: 0 0 32px; }
 .lead { font-size: 19px; margin: 0 0 32px; }
-h2 { font-size: 22px; font-weight: 600; margin: 40px 0 8px; padding-top: 24px; border-top: 1px solid #e3e3e0; }
+h2 { font: 600 22px/1.4 "Alexandria", "IBM Plex Sans Arabic", sans-serif; margin: 40px 0 8px; padding-top: 24px; border-top: 1px solid var(--line); }
 p { margin: 0 0 14px; }
 ul { margin: 0 0 14px; padding-inline-start: 22px; }
 li { margin-bottom: 6px; }
 .note { background: var(--surface); border-radius: 12px; padding: 16px 20px; margin: 24px 0; }
-.foot { border-top: 1px solid #e3e3e0; color: var(--muted); font-size: 15px; }
+.foot { border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
 .foot__in { display: flex; flex-wrap: wrap; gap: 8px 24px; padding-block: 24px; }
 .foot a { color: var(--muted); }
 bdi { unicode-bidi: isolate; }

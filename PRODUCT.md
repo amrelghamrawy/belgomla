@@ -48,7 +48,7 @@ A wholesale merchant's own store and back office, not a marketplace: customers s
 - **Storefront:** the D67 identity, approved by the product owner. One design language for every store, coloured by each tenant. Do not change it as part of dashboard work.
 - **Dashboard:** carries the **BelGomla platform identity**, the same for every merchant (decided 2026-11-19, D104). The tenant's name and logo appear in it, but the tenant's colours do not drive the dashboard theme.
 - Fonts already in use: IBM Plex Sans Arabic for body text (D40), Cairo for display in the storefront (D67).
-- The BelGomla platform identity (logo «الكرتونة», wordmark, palette Paper / Ink / Nuqta, Alexandria + IBM Plex Sans Arabic) lives in `brand-identity/` (D115), generated from `brand-identity/source/brand.json`. It is not applied to the dashboard (D104) or the marketing page (D113) yet; that is a separate decision.
+- The BelGomla platform identity (logo «الكرتونة», wordmark, palette Paper / Ink / Nuqta, Alexandria + IBM Plex Sans Arabic) lives in `brand-identity/` (D115), generated from `brand-identity/source/brand.json`. belgomla.app (D113) wears it; the dashboard (D104) does not yet, which is a separate decision.
 
 ## Evidence on Hand
 

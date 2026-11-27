@@ -50,6 +50,10 @@ def main():
     build_guidelines.build()
     if render:
         node("guidelines")
+    import build_site          # belgomla.app: tokens, logos, icons, share card
+    build_site.main()
+    if render:
+        node("site")
     if failures:
         print("\nContrast check failed:\n  " + "\n  ".join(failures))
         sys.exit(1)
