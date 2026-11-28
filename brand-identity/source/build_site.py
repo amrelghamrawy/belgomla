@@ -89,7 +89,7 @@ def main():
         if os.path.exists(os.path.join(icons, src)):
             shutil.copyfile(os.path.join(icons, src), os.path.join(SITE, dst))
     write(os.path.join(BRAND, "share-card.svg"), share_card())
-    for page in ("index.html", "terms.html", "privacy.html", "credits.html"):
+    for page in ("index.html", "terms.html", "privacy.html"):
         p = os.path.join(SITE, page)
         if os.path.exists(p):
             theme_color(p)
