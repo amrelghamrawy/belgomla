@@ -36,25 +36,23 @@
 /* Arabic: the drawn arrow points the way the text reads */
 [dir="rtl"] .m-arrow { transform: scaleX(-1); }
 
-/* the name under the close: present, not shouting (the kit's 216px read too loud next to the links) */
-.close__word { font-size: clamp(48px, 7vw, 112px); letter-spacing: -0.03em; color: var(--p-ink); opacity: .9; }
-@media (max-width: 639px) { .close__word { font-size: clamp(40px, 14vw, 64px); } }
 
 
 /* Every section but the hero takes its content's height, at every width (D113). The kit's one screen per
    section left half a screen empty under a short one (the statement: 467px at 1440x900) and, on a short
    laptop screen (1280x720, 1780x800), laid the taller boards (WhatsApp, the request) over the next section.
-   The rhythm between sections is their own padding (--padt over, --padb under). */
-main > .section:not(.hero) { height: auto; min-height: 0; }
+   The rhythm between sections is their own padding (--padt over, --padb under). The close and the footer
+   (footer.closing) too: it ends on its links, without the large name the kit's close--word set over them,
+   which stood alone mid-screen right above the footer's own logo. */
+main > .section:not(.hero), footer.closing { height: auto; min-height: 0; }
 }
 
 /* the form's hidden field: out of sight and out of the tab order, still in the form */
 .form .hp { position: absolute; inset-inline-start: -10000px; width: 1px; height: 1px; overflow: hidden; }
 
-/* The BelGomla logo (D115): the horizontal lockup in the nav and footer, the Arabic wordmark set large in the close. */
+/* The BelGomla logo (D115): the horizontal lockup in the nav and footer. */
 .nav__logo img { height: 34px; width: auto; display: block; }
 @media (max-width: 639px) { .nav__logo img { height: 28px; } }
-.close__word img { display: block; height: .9em; width: auto; max-width: 100%; }
 
 /* Arabic in Alexandria (D115): the kit's Latin leading (1.02 to 1.1) stacks Arabic lines into each other's
    dots and ascenders, so headings open up here. */
