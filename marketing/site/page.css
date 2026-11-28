@@ -90,10 +90,10 @@ main > .section:not(.hero), footer.closing { height: auto; min-height: 0; }
    lines and read as a caption under a 52px headline. The store address stays on one line. Beside the button, a
    quiet link to the three steps (the reference hero's second action); a phone keeps the one full-width button. */
 .hero--triptych .hero__lead { font-size: 19px; line-height: 1.65; max-width: 30em; margin-top: var(--s-5); }
-/* the store's address: a chip like the address bars on the cards, «yourname» in the accent as the part that
-   becomes the merchant's name (accent text on the surface: 5:1) */
+/* the store's address: a chip like the address bars on the cards, «yourname» in the orange as the part that
+   becomes the merchant's name (#AD440C on the surface: 4.75:1; the page's #C04C0E reads only 4.00 there) */
 .hero__url { display: inline-block; white-space: nowrap; background: var(--p-surface); border-radius: 999px; padding: 0 .6em; font-size: .92em; font-weight: 500; line-height: 1.6; color: var(--p-ink); }
-.hero__url span { color: var(--p-accent-text); }
+.hero__url span { color: #AD440C; }
 .hero__cta { align-items: center; gap: var(--s-6); }
 @media (max-width: 1023px) {
   .hero--triptych .hero__lead { font-size: 17px; }

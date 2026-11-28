@@ -17,6 +17,7 @@
   --v-muted: var(--p-muted, #555452);
   --v-card-r: 20px;
   --v-ease: cubic-bezier(.22, 1, .36, 1);
+  --v-nuqta-ink: #AD440C;                   /* orange text on the orange wash #FCE9DD: 4.94:1 (the page's #C04C0E reads 4.17 there) */
 }
 .viz-board {
   margin-top: var(--s-7, 48px);
@@ -356,7 +357,7 @@
 .hv-st { display: inline-grid; justify-items: end; min-width: 11cqw; }
 .hv-st > i { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: .6cqw; font-style: normal; font-weight: 600; font-size: max(10px, 1.75cqw); border-radius: 999px; padding: .4cqw 1.6cqw; white-space: nowrap; transition: opacity .3s ease, transform .4s var(--v-ease); }
 .hv-st svg { width: max(9px, 1.6cqw); height: max(9px, 1.6cqw); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.hv-st__new { background: #FCE9DD; color: var(--p-accent-text, #C04C0E); }
+.hv-st__new { background: #FCE9DD; color: var(--v-nuqta-ink); }
 .hv-st__work { background: var(--p-bg, #FFF8F0); color: var(--v-muted); }
 .hv-st__ok { background: #EAF4EE; color: var(--v-good); opacity: 0; transform: translateY(40%); }
 .hero-viz.is-confirm .hv-row.is-lead { background: color-mix(in srgb, var(--v-cur) 7%, transparent); }
@@ -522,7 +523,7 @@
 .pr-rule { position: relative; z-index: 1; margin-top: -40px; margin-inline-start: auto; margin-inline-end: 14px; width: min(78%, 340px); display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid rgb(43 43 43 / .07); box-shadow: 0 26px 44px -26px rgb(43 43 43 / .38); }
 .pr-rule b { display: block; font-weight: 600; font-size: 14px; }
 .pr-rule small { color: var(--v-muted); font-size: 12.5px; line-height: 1.45; }
-.pr-rule__mark { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: #FCE9DD; color: var(--p-accent-text, #C04C0E); }
+.pr-rule__mark { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: #FCE9DD; color: var(--v-nuqta-ink); }
 .pr-rule__mark svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
 @media (prefers-reduced-motion: no-preference) {
   html.viz-on .pl__val { transition: opacity .4s ease; transition-delay: 1.5s; }
@@ -558,7 +559,7 @@
 .st { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 4px; font-style: normal; font-weight: 600; font-size: 12px; border-radius: 999px; padding: 3px 9px 3px 8px; white-space: nowrap; transition: opacity .3s ease, transform .4s var(--v-ease); }
 .st svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .st svg .fill { fill: currentColor; stroke: none; }
-.st--new { background: #FCE9DD; color: var(--p-accent-text, #C04C0E); }
+.st--new { background: #FCE9DD; color: var(--v-nuqta-ink); }
 .st--work { background: var(--p-bg, #FFF8F0); color: var(--v-ink); box-shadow: inset 0 0 0 1px var(--v-grid); }
 .st--done { background: #F3EEE8; color: var(--v-muted); }
 .st--ok { background: #EAF4EE; color: var(--v-good); opacity: 0; transform: translateY(40%); }
@@ -727,7 +728,7 @@
 .inv { display: inline-flex; align-items: center; gap: 3px; font-style: normal; font-weight: 600; font-size: 11.5px; border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
 .inv svg, .s3-note svg, .s1-store .viz-flag svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .inv--sent { background: #EAF4EE; color: var(--v-good); }
-.inv--wait { background: #FCE9DD; color: var(--p-accent-text, #C04C0E); }
+.inv--wait { background: #FCE9DD; color: var(--v-nuqta-ink); }
 .s3-note { display: flex; align-items: center; gap: 6px; color: var(--v-muted); font-size: 12px; }
 .s3-note svg { width: 14px; height: 14px; flex: none; }
 
