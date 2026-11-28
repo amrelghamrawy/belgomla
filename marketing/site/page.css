@@ -77,8 +77,28 @@ main > .section:not(.hero), footer.closing { height: auto; min-height: 0; }
    so every desktop width takes the kit's own 1024-1279 split arrangement: the headline and the button on span-5,
    the collage on span-6 to the far line */
 @media (min-width: 1024px) {
-  .hero--triptych .hero__grid { grid-template-rows: 1fr auto 1fr; }
-  .hero--triptych .hero__grid > :first-child { grid-column: 1 / span 5; grid-row: 1; align-self: end; }
-  .hero--triptych .ly-collage { grid-column: 7 / span 6; grid-row: 1 / span 3; }
-  .hero--triptych .hero__cta { grid-column: 1 / span 5; grid-row: 2; justify-content: flex-start; margin-top: var(--s-6); }
+  /* the words and the button as one block between two equal rows, so it stands at the cards' middle */
+  .hero--triptych .hero__grid { grid-template-rows: 1fr auto auto 1fr; }
+  .hero--triptych .hero__grid > :first-child { grid-column: 1 / span 5; grid-row: 2; align-self: end; }
+  .hero--triptych .ly-collage { grid-column: 7 / span 6; grid-row: 1 / span 4; }
+  .hero--triptych .hero__cta { grid-column: 1 / span 5; grid-row: 3; justify-content: flex-start; margin-top: var(--s-6); }
+  /* the button follows the words at one paragraph gap: the grid's row gap on top of the margin left it 56px off */
+  .hero--triptych .hero__grid { row-gap: 0; }
 }
+
+/* the hero's lead at a reading size and the headline's width: at the kit's 16px in 30ch it broke into three short
+   lines and read as a caption under a 52px headline. The store address stays on one line. Beside the button, a
+   quiet link to the three steps (the reference hero's second action); a phone keeps the one full-width button. */
+.hero--triptych .hero__lead { font-size: 19px; line-height: 1.65; max-width: 30em; margin-top: var(--s-5); }
+/* the store's address: a chip like the address bars on the cards, «yourname» in the accent as the part that
+   becomes the merchant's name (accent text on the surface: 5:1) */
+.hero__url { display: inline-block; white-space: nowrap; background: var(--p-surface); border-radius: 999px; padding: 0 .6em; font-size: .92em; font-weight: 500; line-height: 1.6; color: var(--p-ink); }
+.hero__url span { color: var(--p-accent-text); }
+.hero__cta { align-items: center; gap: var(--s-6); }
+@media (max-width: 1023px) {
+  .hero--triptych .hero__lead { font-size: 17px; }
+  .hero__cta .link { display: none; }
+}
+/* Arabic reads right to left: a text link's arrow points left and nudges left (the kit draws → and moves it right) */
+[dir="rtl"] :is(.link, .btn--arrow)::after { content: "\2190"; }
+html[dir="rtl"]:not([data-motion="off"]) :is(.link, .btn--arrow):is(:hover, :focus-visible)::after { transform: translateX(-3px); }
