@@ -64,7 +64,7 @@ export function ProductOptionsEditor({ form, images, onCombinationsChange }: Pro
   return (
     <section className="flex flex-col gap-4 rounded-xl border p-4" aria-labelledby="product-options-title">
       <div>
-        <h3 id="product-options-title" className="font-bold">
+        <h3 id="product-options-title" className="font-semibold">
           {copy.title}
         </h3>
         <p className="text-muted-foreground text-xs">{copy.hint}</p>

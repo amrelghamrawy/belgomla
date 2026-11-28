@@ -52,7 +52,7 @@ export function FilterPanel({ active, onClear, leading, trailing, children }: Pr
         )}
       </div>
       {open && (
-        <div id={id} className="bg-card shadow-panel flex flex-wrap items-end gap-3 rounded-[20px] p-4">
+        <div id={id} className="bg-card flex flex-wrap items-end gap-3 rounded-[20px] p-4">
           {children}
         </div>
       )}

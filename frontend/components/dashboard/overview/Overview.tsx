@@ -25,6 +25,7 @@ import { formatDate, formatDateTime } from "@/lib/format/date";
 import { formatMoney } from "@/lib/format/money";
 import { cn } from "@/lib/utils";
 
+import { Money } from "../common/Money";
 import { ErrorBlock, LoadingBlock, PageHeader } from "../common/States";
 import { CollectionStatusBadge } from "../orders/OrderBadges";
 import { SalesChart } from "../reports/SalesChart";
@@ -50,32 +51,32 @@ function Stat({
 }) {
   const warning = tone === "warning";
 
-  // D104: the reference design's statistic card: a round icon tile, then the label over the figure. A figure that
-  // needs action turns its tile amber and says so in words (WCAG 1.4.1), not only by colour.
+  // D116: a link panel: a 48px Paper disc with an Ink icon beside the label over the figure. A figure that needs
+  // action turns its disc amber and says «يحتاج متابعة» in words (WCAG 1.4.1). Hover washes the card; nothing moves.
   return (
     <Link
       href={href}
       data-tone={tone}
-      className="group bg-card shadow-panel focus-visible:ring-ring flex h-full items-center gap-4 rounded-[20px] px-5 py-4 transition-transform outline-none hover:-translate-y-0.5 focus-visible:ring-2"
+      className="group bg-card hover:bg-row-hover focus-visible:ring-ring flex h-full items-center gap-4 rounded-[20px] px-5 py-4 transition-colors outline-none focus-visible:ring-2"
     >
       <span
         aria-hidden
         className={cn(
-          "flex size-14 shrink-0 items-center justify-center rounded-full",
-          warning ? "bg-warn-soft text-warn" : "bg-muted text-primary",
+          "flex size-12 shrink-0 items-center justify-center rounded-full",
+          warning ? "bg-warn-soft text-warn" : "bg-paper text-foreground",
         )}
       >
-        <Icon className="size-6" />
+        <Icon className="size-5" />
       </span>
       <span className="flex min-w-0 flex-col gap-1">
         <span className="text-muted-foreground truncate text-sm">{label}</span>
-        <span className="font-heading text-foreground text-[1.4rem] leading-tight font-bold whitespace-nowrap tabular-nums">
+        <span className="text-foreground text-[1.25rem] leading-tight font-semibold whitespace-nowrap sm:text-[1.375rem] 2xl:text-[1.75rem]">
           {value}
         </span>
         {(hint !== undefined || warning) && (
           <span className="flex flex-wrap items-center gap-x-2 text-xs">
             {warning && (
-              <span className="text-warn flex items-center gap-1 font-bold">
+              <span className="text-warn flex items-center gap-1 font-semibold">
                 <TriangleAlertIcon aria-hidden className="size-3.5" />
                 {copy.needsAction}
               </span>
@@ -141,7 +142,7 @@ export function OverviewBody() {
       {report.isPending && <LoadingBlock rows={3} />}
       {report.data && (
         <>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
             <Stat
               label={copy.todayOrders}
               value={report.data.today.orders}
@@ -151,7 +152,7 @@ export function OverviewBody() {
             <Stat
               label={copy.todaySales}
               icon={BanknoteIcon}
-              value={formatMoney(report.data.today.total)}
+              value={<Money value={report.data.today.total} figure />}
               href="/dashboard/reports?tab=sales"
             />
             <Stat
@@ -164,13 +165,13 @@ export function OverviewBody() {
             <Stat
               label={copy.outstanding}
               icon={WalletIcon}
-              value={formatMoney(report.data.outstanding_total)}
+              value={<Money value={report.data.outstanding_total} figure />}
               href="/dashboard/reports?tab=collections"
             />
             <Stat
               label={copy.overdue}
               icon={HandCoinsIcon}
-              value={formatMoney(report.data.overdue_total)}
+              value={<Money value={report.data.overdue_total} figure />}
               hint={copy.overdueCustomers(report.data.overdue_customers)}
               href="/dashboard/reports?tab=collections"
               tone={report.data.overdue_customers > 0 ? "warning" : undefined}
@@ -184,11 +185,11 @@ export function OverviewBody() {
             />
           </div>
           {/* D104: orders are the first daily job, so the latest of them lead, beside who owes the most. */}
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-3">
             <LatestOrders />
             <TopDebtors />
           </div>
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-3">
             <SalesTrend />
             <Card>
               <CardHeader>
@@ -198,6 +199,7 @@ export function OverviewBody() {
                 <BarList
                   label={copy.byStatus}
                   testId="status"
+                  share
                   items={STATUSES.map((status) => ({
                     key: status,
                     label: ar.orders.statuses[status],
@@ -210,7 +212,7 @@ export function OverviewBody() {
               </CardContent>
             </Card>
           </div>
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-2">
             <StaleOrders />
             <LowStockList />
           </div>
@@ -229,7 +231,7 @@ function SalesTrend() {
       <CardHeader>
         <CardTitle>{copy.salesTrend}</CardTitle>
         <CardAction>
-          <Link href="/dashboard/reports?tab=sales" className="text-primary text-sm hover:underline">
+          <Link href="/dashboard/reports?tab=sales" className="text-nuqta-ink text-sm hover:underline">
             {copy.viewReport}
           </Link>
         </CardAction>
@@ -239,7 +241,7 @@ function SalesTrend() {
         {sales.data && (
           <>
             <p className="flex flex-wrap items-baseline gap-x-3" data-testid="sales-trend-total">
-              <span className="text-2xl font-bold">{formatMoney(sales.data.totals.net)}</span>
+              <Money value={sales.data.totals.net} figure className="text-[1.75rem] leading-tight font-semibold" />
               <span className="text-muted-foreground text-sm">{copy.salesTrendOrders(sales.data.totals.orders)}</span>
             </p>
             {sales.data.totals.orders === 0 ? (
@@ -264,7 +266,7 @@ function TopDebtors() {
       <CardHeader>
         <CardTitle>{copy.topDebtors}</CardTitle>
         <CardAction>
-          <Link href="/dashboard/reports?tab=collections" className="text-primary text-sm hover:underline">
+          <Link href="/dashboard/reports?tab=collections" className="text-nuqta-ink text-sm hover:underline">
             {copy.viewAll}
           </Link>
         </CardAction>
@@ -291,7 +293,7 @@ function TopDebtors() {
 
 const LATEST = { per_page: "5" };
 
-/** D104: the five newest orders as the book's latest slips: red serial, customer, collection copy and total. */
+/** D104: the five newest orders: serial, customer, collection state and total, in Ink (D116). */
 function LatestOrders() {
   const orders = useOrders(LATEST);
 
@@ -300,7 +302,7 @@ function LatestOrders() {
       <CardHeader>
         <CardTitle>{copy.latestOrders}</CardTitle>
         <CardAction>
-          <Link href="/dashboard/orders" className="text-primary text-sm hover:underline">
+          <Link href="/dashboard/orders" className="text-nuqta-ink text-sm hover:underline">
             {copy.viewAll}
           </Link>
         </CardAction>
@@ -313,15 +315,13 @@ function LatestOrders() {
             <li key={order.number} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2.5 text-sm">
               <Link
                 href={`/dashboard/orders/${order.number}`}
-                className="text-primary font-bold tabular-nums underline-offset-4 hover:underline"
+                className="text-foreground font-semibold tabular-nums underline-offset-4 hover:underline"
               >
                 <bdi>#{order.number}</bdi>
               </Link>
               <span className="min-w-0 flex-1 truncate">{order.customer?.name ?? order.delivery.name}</span>
               <CollectionStatusBadge status={order.collection_status} />
-              <span className="text-primary min-w-24 text-end font-semibold whitespace-nowrap tabular-nums">
-                {formatMoney(order.order_total)}
-              </span>
+              <Money value={order.order_total} className="min-w-24 text-end font-semibold" />
             </li>
           ))}
         </ul>
@@ -341,7 +341,7 @@ function StaleOrders() {
       <CardHeader>
         <CardTitle>{copy.staleOrders}</CardTitle>
         <CardAction>
-          <Link href="/dashboard/orders?stale=1" className="text-primary text-sm hover:underline">
+          <Link href="/dashboard/orders?stale=1" className="text-nuqta-ink text-sm hover:underline">
             {copy.viewAll}
           </Link>
         </CardAction>
@@ -353,7 +353,7 @@ function StaleOrders() {
             <li key={order.number} className="flex items-center justify-between gap-2 py-2 text-sm">
               <Link
                 href={`/dashboard/orders/${order.number}`}
-                className="text-primary font-bold tabular-nums underline-offset-4 hover:underline"
+                className="text-foreground font-semibold tabular-nums underline-offset-4 hover:underline"
               >
                 <bdi>#{order.number}</bdi>
               </Link>
@@ -375,7 +375,7 @@ function LowStockList() {
       <CardHeader>
         <CardTitle>{copy.lowStockList}</CardTitle>
         <CardAction>
-          <Link href="/dashboard/inventory?low_stock=1" className="text-primary text-sm hover:underline">
+          <Link href="/dashboard/inventory?low_stock=1" className="text-nuqta-ink text-sm hover:underline">
             {copy.viewAll}
           </Link>
         </CardAction>
@@ -388,7 +388,7 @@ function LowStockList() {
               <Link href={`/dashboard/inventory/${sku.sku_id}`} className="min-w-0 flex-1 truncate hover:underline">
                 {sku.product_name}
               </Link>
-              <span className="text-primary font-semibold whitespace-nowrap tabular-nums">
+              <span className="text-foreground font-semibold whitespace-nowrap tabular-nums">
                 {sku.available} / {sku.threshold}
               </span>
             </li>

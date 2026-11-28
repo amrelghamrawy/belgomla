@@ -2,12 +2,13 @@
 
 import type { ReactNode } from "react";
 
-import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { ar } from "@/lib/copy/ar";
 import { percentFromPrice, priceFromPercent } from "@/lib/dashboard/price-math";
 import { formatMoney } from "@/lib/format/money";
+
+import { Segmented } from "../common/Segmented";
 
 const copy = ar.dashboard.productForm;
 
@@ -39,21 +40,17 @@ export function PriceInput({ id, label, mode, onModeChange, value, onChange, cov
     <Field data-invalid={error !== undefined}>
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
       <div className="flex items-center gap-2">
-        <div role="group" aria-label={copy.priceMode} className="flex shrink-0 rounded-lg border p-0.5">
-          {(["price", "percent"] as const).map((option) => (
-            <Button
-              key={option}
-              type="button"
-              size="sm"
-              variant={mode === option ? "default" : "ghost"}
-              aria-pressed={mode === option}
-              disabled={option === "percent" && cover === null}
-              onClick={() => onModeChange(option)}
-            >
-              {option === "price" ? copy.byPrice : "%"}
-            </Button>
-          ))}
-        </div>
+        <Segmented
+          label={copy.priceMode}
+          className="shrink-0"
+          options={(["price", "percent"] as const).map((option) => ({
+            value: option,
+            label: option === "price" ? copy.byPrice : "%",
+            disabled: option === "percent" && cover === null,
+          }))}
+          value={mode}
+          onChange={onModeChange}
+        />
         <Input
           id={id}
           dir="ltr"

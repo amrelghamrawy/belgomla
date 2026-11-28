@@ -1,6 +1,6 @@
 "use client";
 
-import { BanIcon } from "lucide-react";
+import { BanIcon, CircleSlashIcon } from "lucide-react";
 import Link from "next/link";
 import { type FormEvent, useState } from "react";
 import { toast } from "sonner";
@@ -22,6 +22,7 @@ import { FilterPanel } from "../common/FilterPanel";
 import { Pager } from "../common/Pager";
 import { ReasonDialog } from "../common/ReasonDialog";
 import { EmptyBlock, ErrorBlock, LoadingBlock, PageHeader } from "../common/States";
+import { StateBadge } from "../common/StateBadge";
 
 const copy = ar.dashboard.collections;
 
@@ -127,7 +128,7 @@ function CollectionRow({ collection }: { collection: Collection }) {
       <TableCell className="whitespace-nowrap">{formatDateTime(collection.collected_at)}</TableCell>
       <TableCell>
         <Link href={`/dashboard/orders/${collection.order.number}`} className="font-medium hover:underline">
-          <bdi className="text-primary font-bold tabular-nums">#{collection.order.number}</bdi>
+          <bdi className="text-foreground font-semibold tabular-nums">#{collection.order.number}</bdi>
         </Link>
       </TableCell>
       <TableCell>
@@ -161,7 +162,9 @@ function CollectionRow({ collection }: { collection: Collection }) {
       <TableCell>
         {collection.is_voided ? (
           <div className="flex flex-col items-start gap-1">
-            <Badge variant="secondary">{copy.voidedBadge}</Badge>
+            <StateBadge tone="done" icon={CircleSlashIcon}>
+              {copy.voidedBadge}
+            </StateBadge>
             {collection.void_reason !== null && (
               <span className="text-muted-foreground max-w-48 text-xs" data-testid="void-reason">
                 {collection.void_reason}

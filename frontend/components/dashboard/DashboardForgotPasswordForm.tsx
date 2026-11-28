@@ -44,7 +44,7 @@ export function DashboardForgotPasswordForm() {
     <Card className="w-full max-w-sm">
       <CardHeader className="border-b">
         <CardTitle>
-          <h1 className="text-xl font-extrabold">{email === null ? ar.auth.forgotTitle : ar.auth.resetTitle}</h1>
+          <h1 className="text-xl font-semibold">{email === null ? ar.auth.forgotTitle : ar.auth.resetTitle}</h1>
         </CardTitle>
         <CardDescription>
           {email === null ? ar.auth.dashboardForgotBody : ar.auth.dashboardCodeSent(email)}
@@ -59,7 +59,7 @@ export function DashboardForgotPasswordForm() {
       </CardContent>
       <CardFooter className="flex flex-col items-start gap-2 border-t text-sm">
         <p className="text-muted-foreground">{ar.auth.dashboardNoPhone}</p>
-        <Link href={loginPaths.dashboard} className="text-primary underline-offset-4 hover:underline">
+        <Link href={loginPaths.dashboard} className="text-nuqta-ink underline-offset-4 hover:underline">
           {ar.auth.backToLogin}
         </Link>
       </CardFooter>

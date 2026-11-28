@@ -189,8 +189,8 @@ function RunStep({ id, onClose }: { id: number; onClose: () => void }) {
     return (
       <div className="flex flex-col gap-2" data-testid="import-progress" aria-live="polite">
         <p className="text-sm">{data && data.total > 0 ? copy.progress(data.processed, data.total) : copy.queued}</p>
-        <div className="bg-muted h-2 w-full overflow-hidden rounded-full">
-          <div className="bg-primary h-full transition-all" style={{ width: `${percent}%` }} />
+        <div className="bg-ring-track h-2 w-full overflow-hidden rounded-full">
+          <div className="bg-nuqta h-full rounded-full transition-all" style={{ width: `${percent}%` }} />
         </div>
       </div>
     );
@@ -223,7 +223,7 @@ function Counts({ items }: { items: [string, number][] }) {
       {items.map(([label, value]) => (
         <div key={label} className="rounded-md border p-2">
           <dt className="text-muted-foreground text-xs">{label}</dt>
-          <dd className="text-lg font-bold">{value}</dd>
+          <dd className="text-lg font-semibold">{value}</dd>
         </div>
       ))}
     </dl>

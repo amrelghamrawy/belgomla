@@ -423,7 +423,7 @@ export function ProductForm({ product, definitions, units, categories }: FormPro
             {creating && !hasOptions && text("opening_stock", copy.openingStock, "optional", true)}
           </div>
           <fieldset className="mt-6 grid gap-4 rounded-xl border p-4 md:grid-cols-3" data-testid="preorder-settings">
-            <legend className="px-1 font-bold">{copy.preorder.title}</legend>
+            <legend className="px-1 font-semibold">{copy.preorder.title}</legend>
             <p className="text-muted-foreground text-sm md:col-span-3">{copy.preorder.hint}</p>
             <Field orientation="horizontal" className="md:col-span-3">
               <Controller

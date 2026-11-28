@@ -255,7 +255,7 @@ describe("SeasonTab (D114 e)", () => {
     // (1,400 − 1,000) ÷ 1,000 = +40%; returns 200 against 100 = +100%, bad news
     expect(screen.getByTestId("season-net-delta")).toHaveTextContent("+40%");
     expect(screen.getByTestId("season-returns-delta")).toHaveTextContent("+100%");
-    expect(screen.getByTestId("season-returns-delta")).toHaveClass("text-destructive");
+    expect(screen.getByTestId("season-returns-delta")).toHaveAttribute("data-tone", "bad");
     expect(screen.getByTestId("season-customers")).toHaveTextContent("3");
     expect(screen.getByText("منهم 1 جديد")).toBeInTheDocument();
     expect(screen.getByTestId("season-comparison")).toHaveTextContent("اليوم 113 من الموسم");

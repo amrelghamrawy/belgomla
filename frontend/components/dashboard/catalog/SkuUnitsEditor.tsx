@@ -58,7 +58,7 @@ export function SkuUnitsEditor({ form, units, referenceLabel, tierErrors, server
   return (
     <section className="flex flex-col gap-4" aria-labelledby={`${scope}-units-title`}>
       <div>
-        <h3 id={`${scope}-units-title`} className="font-bold">
+        <h3 id={`${scope}-units-title`} className="font-semibold">
           {copy.units.title}
         </h3>
         <p className="text-muted-foreground text-xs">{copy.units.hint}</p>

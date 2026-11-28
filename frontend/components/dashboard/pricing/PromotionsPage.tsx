@@ -1,11 +1,10 @@
 "use client";
 
-import { BanIcon, CalendarClockIcon, PencilIcon } from "lucide-react";
+import { BanIcon, CalendarClockIcon, CheckIcon, FlagTriangleRightIcon, PencilIcon, PencilLineIcon } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { toast } from "sonner";
 
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -34,16 +33,18 @@ import { formatPercent } from "@/lib/format/money";
 
 import { Pager } from "../common/Pager";
 import { EmptyBlock, ErrorBlock, LoadingBlock, PageHeader } from "../common/States";
+import { StateBadge, type StateTone } from "../common/StateBadge";
 import { PromotionDialog } from "./PromotionDialog";
 
 const copy = ar.dashboard.promotions;
 
-const STATUS_VARIANT: Record<PromotionStatus, "default" | "secondary" | "outline"> = {
-  draft: "secondary",
-  scheduled: "outline",
-  active: "default",
-  ended: "secondary",
-  cancelled: "secondary",
+/** D116: a running promotion in green, a draft or a scheduled one neutral, an ended one receding, a cancelled one red. */
+const STATUS_LOOK: Record<PromotionStatus, { tone: StateTone; icon: typeof CheckIcon }> = {
+  draft: { tone: "neutral", icon: PencilLineIcon },
+  scheduled: { tone: "neutral", icon: CalendarClockIcon },
+  active: { tone: "good", icon: CheckIcon },
+  ended: { tone: "done", icon: FlagTriangleRightIcon },
+  cancelled: { tone: "danger", icon: BanIcon },
 };
 
 /**
@@ -131,7 +132,7 @@ function PromotionRow({ promotion, onEdit }: { promotion: Promotion; onEdit: () 
       </TableCell>
       <TableCell>{copy.skusCount(promotion.skus_count)}</TableCell>
       <TableCell>
-        <Badge variant={STATUS_VARIANT[promotion.status]}>{copy.statuses[promotion.status]}</Badge>
+        <StateBadge {...STATUS_LOOK[promotion.status]}>{copy.statuses[promotion.status]}</StateBadge>
       </TableCell>
       <TableCell className="flex flex-wrap gap-1">
         {isEditable(promotion.status) && (

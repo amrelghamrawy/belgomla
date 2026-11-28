@@ -53,6 +53,7 @@ import { cn } from "@/lib/utils";
 
 import { FilterPanel } from "../common/FilterPanel";
 import { EmptyBlock, ErrorBlock, LoadingBlock, PageHeader } from "../common/States";
+import { StateBadge } from "../common/StateBadge";
 
 const copy = ar.dashboard.categories;
 const KINDS: readonly CategoryKind[] = ["books", "stationery", "toys", "general"];
@@ -191,12 +192,16 @@ function CategoryRow({
         >
           <GripVerticalIcon className="size-4" />
         </button>
-        {depth === 0 && <CategoryGlyph icon={iconFor(node)} className="text-primary size-4 shrink-0" />}
+        {depth === 0 && <CategoryGlyph icon={iconFor(node)} className="text-foreground size-4 shrink-0" />}
         <span className={cn("min-w-0 flex-1 truncate", archived && "text-muted-foreground line-through")}>
           {node.name}
         </span>
         {depth === 0 && <Badge variant="outline">{ar.catalog.kinds[node.kind]}</Badge>}
-        {archived && <Badge variant="secondary">{copy.archivedNote}</Badge>}
+        {archived && (
+          <StateBadge tone="done" icon={ArchiveIcon}>
+            {copy.archivedNote}
+          </StateBadge>
+        )}
         {/* D104: the same row actions as every table: icon pills. */}
         <div data-row-actions className="flex shrink-0 items-center">
           <Button variant="ghost" size="sm" onClick={() => onEdit(node)}>
@@ -348,7 +353,7 @@ function IconPicker({
       onClick={() => onChange(icon)}
       className={cn(
         "hover:bg-muted grid size-11 place-items-center rounded-md border",
-        value === icon && "border-primary bg-brand-soft text-primary ring-primary ring-1",
+        value === icon && "border-foreground bg-paper text-foreground ring-foreground ring-1",
       )}
     >
       <CategoryGlyph icon={drawn} className="size-5" />

@@ -163,7 +163,9 @@ export function DashboardNav() {
     <nav aria-label={copy.label}>
       {sections.map((section) => (
         <SidebarGroup key={section.title} className="px-4">
-          <SidebarGroupLabel className="text-sidebar-foreground text-xs font-bold">{section.title}</SidebarGroupLabel>
+          <SidebarGroupLabel className="text-sidebar-foreground text-xs font-semibold">
+            {section.title}
+          </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu className="gap-0.5">
               {section.items.map((item) => {
@@ -171,18 +173,19 @@ export function DashboardNav() {
 
                 return (
                   <SidebarMenuItem key={item.href}>
-                    {/* D104: the open section is ink and bold with a brand icon, and a brand bar on the sidebar's inner edge. */}
+                    {/* D116: the open section is Ink at 600 with an Ink icon and a 4 by 32px nuqta bar on the sidebar's
+                        inner edge; no fill and no orange text. Others wash to Paper under the pointer. */}
                     {active && (
                       <span
                         aria-hidden
-                        className="bg-sidebar-primary absolute -end-2 top-1/2 h-9 w-1 -translate-y-1/2 rounded-full group-data-[collapsible=icon]:hidden"
+                        className="bg-sidebar-primary absolute -end-4 top-1/2 h-8 w-1 -translate-y-1/2 rounded-full group-data-[collapsible=icon]:-end-2"
                       />
                     )}
                     <SidebarMenuButton
                       asChild
                       isActive={active}
                       tooltip={item.label}
-                      className="text-sidebar-foreground hover:text-sidebar-accent-foreground data-active:text-sidebar-accent-foreground data-active:[&>svg]:text-sidebar-primary h-11 gap-3.5 ps-3 text-[0.95rem] font-medium hover:bg-transparent data-active:bg-transparent data-active:font-bold data-active:hover:bg-transparent [&>svg]:size-5"
+                      className="text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground data-active:text-sidebar-accent-foreground h-11 gap-3.5 rounded-[10px] ps-3 text-[0.95rem] font-medium transition-colors data-active:bg-transparent data-active:font-semibold data-active:hover:bg-transparent [&>svg]:size-5"
                     >
                       <Link
                         href={item.href}

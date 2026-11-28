@@ -285,6 +285,8 @@ test("no dashboard screen scrolls sideways, on a phone or a desktop (rules/03 §
     "/dashboard/returns",
     "/dashboard/customers",
     "/dashboard/reports",
+    // D116: the line chart's hidden table once widened this tab on phones.
+    "/dashboard/reports?tab=sales",
     "/dashboard/products",
     "/dashboard/products/new",
     "/dashboard/categories",

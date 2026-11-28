@@ -201,7 +201,7 @@ export function NewOrderPage() {
           <CardHeader>
             <CardTitle>{copy.itemsTotal}</CardTitle>
             <CardAction>
-              <span className="text-lg font-bold" data-testid="quote-total">
+              <span className="text-lg font-semibold" data-testid="quote-total">
                 {formatMoney(shownQuote?.items_total ?? "0.00")}
               </span>
             </CardAction>
@@ -240,7 +240,7 @@ export function NewOrderPage() {
                 )}
                 <span className="text-muted-foreground text-xs">{copy.discountsHint}</span>
                 {discounting && (
-                  <span className="flex justify-between text-sm font-bold">
+                  <span className="flex justify-between text-sm font-semibold">
                     <span>{copy.totalAfterDiscount}</span>
                     <span data-testid="discounted-total">
                       {discounted?.order_total == null ? "—" : formatMoney(discounted.order_total)}

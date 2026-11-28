@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronRightIcon } from "lucide-react";
+import { ChevronRightIcon, CircleSlashIcon } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -30,6 +30,7 @@ import { useRouteParam } from "@/lib/store/route";
 
 import { ReasonDialog } from "../common/ReasonDialog";
 import { ErrorBlock, LoadingBlock, PageHeader } from "../common/States";
+import { StateBadge } from "../common/StateBadge";
 import { DeliveryAddressDialog } from "./DeliveryAddressDialog";
 import { OrderActions } from "./OrderActions";
 import {
@@ -96,7 +97,7 @@ export function OrderDetail({ order }: { order: DashboardOrderDetail }) {
       {(order.conversions.length > 0 || order.converted_from !== null) && (
         <p className="flex flex-wrap items-center gap-2 text-sm" data-testid="order-conversions">
           {order.converted_from !== null ? (
-            <Link href={`/dashboard/orders/${order.converted_from}`} className="text-primary underline">
+            <Link href={`/dashboard/orders/${order.converted_from}`} className="text-nuqta-ink underline">
               {copy.convertedFrom(order.converted_from)}
             </Link>
           ) : (
@@ -106,9 +107,9 @@ export function OrderDetail({ order }: { order: DashboardOrderDetail }) {
                 <Link
                   key={conversion.number}
                   href={`/dashboard/orders/${conversion.number}`}
-                  className="text-primary underline"
+                  className="text-nuqta-ink underline"
                 >
-                  <bdi className="text-primary font-bold tabular-nums">#{conversion.number}</bdi>
+                  <bdi className="text-foreground font-semibold tabular-nums">#{conversion.number}</bdi>
                 </Link>
               ))}
             </>
@@ -164,7 +165,7 @@ export function OrderDetail({ order }: { order: DashboardOrderDetail }) {
                       <TableCell className="whitespace-nowrap">
                         {ar.orders.quantityOf(item.quantity, item.unit)}
                         {item.converted_quantity > 0 && (
-                          <span className="text-primary block text-xs" data-testid={`converted-${item.id}`}>
+                          <span className="text-nuqta-ink block text-xs" data-testid={`converted-${item.id}`}>
                             {copy.convertedOf(item.converted_quantity, item.quantity)}
                           </span>
                         )}
@@ -182,7 +183,7 @@ export function OrderDetail({ order }: { order: DashboardOrderDetail }) {
                         )}
                         {formatMoney(item.unit_price)}
                         {copy.priceSources[item.price_source] !== undefined && (
-                          <span className="text-primary block text-xs" data-testid={`price-source-${item.id}`}>
+                          <span className="text-nuqta-ink block text-xs" data-testid={`price-source-${item.id}`}>
                             {copy.priceSources[item.price_source]}
                           </span>
                         )}
@@ -205,19 +206,19 @@ export function OrderDetail({ order }: { order: DashboardOrderDetail }) {
                   </>
                 )}
                 <dt className="text-muted-foreground">{copy.orderTotal}</dt>
-                <dd className="font-bold">{formatMoney(order.order_total)}</dd>
+                <dd className="font-semibold">{formatMoney(order.order_total)}</dd>
                 {order.returned_total !== "0.00" && (
                   <>
                     <dt className="text-muted-foreground">{copy.returnedTotal}</dt>
                     <dd data-testid="order-returned">−{formatMoney(order.returned_total)}</dd>
                     <dt className="text-muted-foreground">{copy.netTotal}</dt>
-                    <dd className="font-bold">{formatMoney(order.net_total)}</dd>
+                    <dd className="font-semibold">{formatMoney(order.net_total)}</dd>
                   </>
                 )}
                 <dt className="text-muted-foreground">{copy.collected}</dt>
                 <dd>{formatMoney(order.collected_amount)}</dd>
                 <dt className="text-muted-foreground">{copy.balance}</dt>
-                <dd className="font-bold" data-testid="order-balance">
+                <dd className="font-semibold" data-testid="order-balance">
                   {formatMoney(balanceOf(order))}
                 </dd>
               </dl>
@@ -411,7 +412,9 @@ function ReturnsCard({ returns }: { returns: OrderReturn[] }) {
                 )}
               </span>
               {orderReturn.is_voided ? (
-                <Badge variant="secondary">{labels.voidedBadge}</Badge>
+                <StateBadge tone="done" icon={CircleSlashIcon}>
+                  {labels.voidedBadge}
+                </StateBadge>
               ) : (
                 <ReasonDialog
                   trigger={(open) => (
@@ -486,7 +489,9 @@ export function CollectionLine({ collection }: { collection: Collection }) {
         )}
       </span>
       {collection.is_voided ? (
-        <Badge variant="secondary">{labels.voidedBadge}</Badge>
+        <StateBadge tone="done" icon={CircleSlashIcon}>
+          {labels.voidedBadge}
+        </StateBadge>
       ) : (
         <ReasonDialog
           trigger={(open) => (

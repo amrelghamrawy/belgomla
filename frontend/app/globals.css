@@ -12,19 +12,29 @@
   /* Tenant branding (01 §7), set by applyBranding() from GET /api/store/tenant. */
   --color-brand-secondary: var(--brand-secondary, var(--secondary));
   --color-brand-secondary-foreground: var(--brand-secondary-foreground, var(--secondary-foreground));
-  /* The dashboard (D104) sets --heading-face; elsewhere headings stay in the body face. */
+  /* The dashboard (D116) sets --heading-face to Alexandria; elsewhere headings stay in the body face. */
   --font-heading: var(--heading-face, var(--font-sans));
-  /* Dashboard identity (D104): state tones (soft fill + readable ink) and the brand's soft tint. */
-  --color-primary-soft: var(--primary-soft);
+  /* Dashboard identity (D116, DESIGN.md): the BelGomla palette by role, and the state tones (soft wash + same-hue ink). */
   --color-primary-hover: var(--primary-hover);
+  --color-surface: var(--surface);
+  --color-paper: var(--paper);
+  --color-hairline: var(--hairline);
+  --color-field-line: var(--field-line);
+  --color-row-hover: var(--row-hover);
+  --color-nuqta: var(--nuqta);
+  --color-nuqta-soft: var(--nuqta-soft);
+  --color-nuqta-ink: var(--nuqta-ink);
+  --color-ring-track: var(--ring-track);
+  --color-previous: var(--previous);
+  --color-context: var(--context);
+  --color-done-soft: var(--done-soft);
   --color-ok: var(--ok);
   --color-ok-soft: var(--ok-soft);
   --color-warn: var(--warn);
   --color-warn-soft: var(--warn-soft);
-  --color-info: var(--info);
-  --color-info-soft: var(--info-soft);
   --color-danger-soft: var(--danger-soft);
-  --shadow-panel: var(--panel-shadow);
+  --shadow-menu: var(--menu-shadow);
+  --shadow-dialog: var(--dialog-shadow);
   /* Storefront identity (D67): display face for headings, highlight from the secondary colour, brand-tinted fills. */
   --font-display: var(--font-cairo), var(--font-sans);
   --color-highlight: var(--highlight);
@@ -97,7 +107,6 @@
   --radius: 0.625rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
-  /* The dashboard's active nav item wears the tenant's brand (applyBranding drives --primary). */
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
   --sidebar-accent: oklch(0.97 0 0);
@@ -135,63 +144,78 @@
 }
 
 /*
- * The dashboard's own identity (D104, revised 2026-11-19 to the product owner's Figma reference, Horizon UI): one
- * BelGomla look for every merchant. Lavender-white ground, white panels with no borders, 20px corners and one soft
- * shadow, a white sidebar whose active item carries a brand bar, violet-blue brand, DM Sans for Latin and figures
- * with IBM Plex Sans Arabic for Arabic. Set on <html> while a dashboard page is mounted (DashboardTheme), so
- * dialogs, sheets and toasts portalled to <body> wear it too; --primary is set here, so the tenant's colours
- * (applyBranding) stay on the storefront. Muted ink and state inks are darkened from the reference to pass WCAG AA.
+ * The dashboard's own identity (D116): BelGomla's brand (D115) as specified in DESIGN.md, one look for every
+ * merchant; D104's layout and component behaviour stay. The warm Surface ground, white flat panels (20px, no shadow,
+ * no border), cream Paper for fills inside them, Ink for text. Three roles keep the orange apart: Ink selects (open
+ * tab, chosen period, active nav item), the action orange #C84D0A acts (the one primary button per area), the nuqta
+ * #E8590C measures (chart series, progress, the sidebar's active bar; never text). Small orange text is the nuqta ink
+ * #AD440C. Alexandria for page and panel titles, IBM Plex Sans Arabic for everything else. Set on <html> while a
+ * dashboard page is mounted (DashboardTheme), so dialogs, sheets and toasts portalled to <body> wear it too; --primary
+ * is set here, so the tenant's colours (applyBranding) stay on the storefront.
  */
 .dash-theme {
-  /* "DM Sans" by name, not var(--font-dm): that variable also lists next/font's Arial-based fallback, whose Arabic glyphs would win over IBM Plex Sans Arabic. */
-  --heading-face: "DM Sans", var(--font-plex-arabic), system-ui, sans-serif;
-  --background: #f4f7fe;
-  --foreground: #1b2559;
+  /* Alexandria carries Arabic itself, so its next/font fallback stack may lead. */
+  --heading-face: var(--font-alexandria), var(--font-plex-arabic), system-ui, sans-serif;
+
+  /* DESIGN.md colours, by role. */
+  --surface: #efe7dd;
+  --paper: #fff8f0;
+  --hairline: #efe9e1;
+  --field-line: #dcd4c8;
+  --row-hover: #fbf7f2;
+  --nuqta: #e8590c;
+  --nuqta-soft: #fce9dd;
+  --nuqta-ink: #ad440c;
+  --ring-track: #f7e4d7;
+  --previous: #8c847a;
+  --context: #d3cabe;
+  --done-soft: #f3eee8;
+  --ok: #1f7a45;
+  --ok-soft: #eaf4ee;
+  --warn: #9a5800;
+  --warn-soft: #fff6da;
+  --danger-soft: #fbeae8;
+  --menu-shadow: 0 16px 36px -14px rgb(43 43 43 / 0.32);
+  --dialog-shadow: 0 24px 60px -12px rgb(43 43 43 / 0.3);
+
+  /* shadcn's names, mapped onto the roles. */
+  --background: var(--surface);
+  --foreground: #2b2b2b;
   --card: #ffffff;
   --card-foreground: var(--foreground);
   --popover: #ffffff;
   --popover-foreground: var(--foreground);
-  --primary: #422afb;
-  --primary-hover: #3311db;
+  --primary: #c84d0a;
+  --primary-hover: #a9420a;
   --primary-foreground: #ffffff;
-  --primary-soft: #f2efff;
-  --secondary: #f4f7fe;
-  --secondary-foreground: #1b2559;
-  --muted: #f4f7fe;
-  --muted-foreground: #5f6c94;
-  --accent: #f4f7fe;
-  --accent-foreground: #1b2559;
-  --destructive: #c81414;
-  --border: #e9edf7;
-  --input: #e0e5f2;
-  --ring: #422afb;
-  --chart-1: #422afb;
-  --chart-2: #6ad2ff;
-  --chart-3: #7551ff;
-  --chart-4: #e9edf7;
-  --chart-5: #ee5d50;
+  --secondary: var(--paper);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--paper);
+  --muted-foreground: #555452;
+  --accent: var(--paper);
+  --accent-foreground: var(--foreground);
+  --destructive: #b42318;
+  --border: var(--hairline);
+  --input: var(--field-line);
+  --ring: var(--primary);
+  --chart-1: var(--nuqta);
+  --chart-2: var(--previous);
+  --chart-3: var(--context);
+  --chart-4: var(--hairline);
+  --chart-5: var(--destructive);
   --sidebar: #ffffff;
-  --sidebar-foreground: #5f6c94;
-  --sidebar-primary: #422afb;
+  --sidebar-foreground: var(--muted-foreground);
+  --sidebar-primary: var(--nuqta);
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f4f7fe;
-  --sidebar-accent-foreground: #1b2559;
-  --sidebar-border: #e9edf7;
-  --sidebar-ring: #422afb;
-  --ok: #017a52;
-  --ok-soft: #e6faf5;
-  --warn: #9a5800;
-  --warn-soft: #fff6da;
-  --info: #2a50db;
-  --info-soft: #eff4fb;
-  --danger-soft: #feefee;
-  --panel-shadow: -14px 17px 40px 4px rgb(112 144 176 / 0.08);
-  --radius: 1rem;
-
-  font-family: var(--heading-face);
+  --sidebar-accent: var(--paper);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--hairline);
+  --sidebar-ring: var(--primary);
+  /* rounded-md 8px (small controls), rounded-lg 10px (fields, buttons, menus), rounded-xl 14px (fills in a panel). */
+  --radius: 0.625rem;
 
   & ::selection {
-    background: var(--primary-soft);
+    background: var(--nuqta-soft);
     color: var(--foreground);
   }
 
@@ -199,21 +223,42 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Panels: white, borderless, 20px corners, one soft shadow. */
+  /* Panels: white and flat on the Surface, 20px corners; 16px padding on phones, 20 by 24 from 768px. */
   & [data-slot="card"] {
+    --card-spacing: 1rem;
     border: 0;
     border-radius: 20px;
-    box-shadow: var(--panel-shadow);
+    box-shadow: none;
   }
 
   & [data-slot="card-header"].border-b {
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--hairline);
   }
 
   & [data-slot="card-title"] {
-    font-size: 1.125rem;
-    font-weight: 700;
+    font-family: var(--heading-face);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1.4;
     color: var(--foreground);
+  }
+
+  & [data-slot="card-description"] {
+    font-size: 0.8125rem;
+  }
+
+  /* The Arabic Leading Rule: Alexandria titles at 1.4 at least, never Latin's 1.0; no negative tracking anywhere. */
+  &
+    :is(
+      [data-slot="dialog-title"],
+      [data-slot="alert-dialog-title"],
+      [data-slot="sheet-title"],
+      [data-slot="empty-title"]
+    ) {
+    font-family: var(--heading-face);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0;
   }
 
   /* A list outside a card is its own panel; the old bordered wrapper around it steps back. */
@@ -225,20 +270,18 @@
   & [data-slot="table-container"] {
     background: var(--card);
     border-radius: 20px;
-    box-shadow: var(--panel-shadow);
     padding: 0.5rem 0.75rem;
   }
 
   & [data-slot="card"] [data-slot="table-container"],
   & [data-slot="dialog-content"] [data-slot="table-container"],
   & [data-slot="sheet-content"] [data-slot="table-container"] {
-    box-shadow: none;
     padding: 0;
     border-radius: 0;
   }
 
   & [data-slot="table-header"] tr {
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--field-line);
   }
 
   & [data-slot="table-head"] {
@@ -251,21 +294,21 @@
   }
 
   & [data-slot="table-row"] {
-    border-bottom-color: color-mix(in srgb, var(--border) 60%, transparent);
+    border-bottom-color: var(--hairline);
   }
 
   & [data-slot="table-body"] [data-slot="table-row"]:hover {
-    background: #f8faff;
+    background: var(--row-hover);
   }
 
   & [data-slot="table-cell"] {
     padding: 0.85rem 0.75rem;
-    font-weight: 500;
+    font-weight: 400;
     color: var(--foreground);
   }
 
   & [data-slot="table-body"] [data-slot="table-cell"]:first-child {
-    font-weight: 700;
+    font-weight: 500;
   }
 
   /* A wide list keeps its first column (the name) in place while the rest scrolls sideways under it. */
@@ -277,59 +320,121 @@
   }
 
   & [data-slot="table-body"] [data-slot="table-row"]:hover > [data-slot="table-cell"]:first-child {
-    background: #f8faff;
+    background: var(--row-hover);
   }
 
+  /* Status pills: 24px, 600 at 0.75rem, an 11px icon before the word; each page picks the wash and ink. */
   & [data-slot="badge"] {
-    border-radius: 10px;
-    font-weight: 700;
-    padding-inline: 0.65rem;
-    height: 1.4rem;
+    height: 1.5rem;
+    border-radius: 9999px;
+    padding-inline: 0.625rem;
+    gap: 0.3rem;
+    font-size: 0.75rem;
+    font-weight: 600;
   }
 
-  /* Controls at the reference's scale: 40px fields and buttons with 14px corners, the brand deepening on hover. */
+  & [data-slot="badge"] > svg {
+    width: 0.6875rem !important;
+    height: 0.6875rem !important;
+  }
+
+  /* An unnamed badge is a count or a plain mark: Ink with Paper, never the action orange. */
+  & [data-slot="badge"][data-variant="default"] {
+    background: var(--foreground);
+    color: var(--paper);
+  }
+
+  & [data-slot="badge"][data-variant="secondary"] {
+    box-shadow: inset 0 0 0 1px var(--hairline);
+  }
+
+  & [data-slot="badge"][data-variant="destructive"] {
+    background: var(--danger-soft);
+  }
+
+  /* Buttons: 40px with 10px corners (small ones 34px with 8px), 600; the action orange deepens on hover. */
   & [data-slot="button"] {
     font-weight: 600;
   }
 
   & [data-slot="button"][data-size="default"] {
     height: 2.5rem;
-    padding-inline: 1.1rem;
-    border-radius: 14px;
+    padding-inline: 1.125rem;
+    border-radius: 10px;
   }
 
   & [data-slot="button"][data-size="sm"] {
     height: 2.125rem;
     padding-inline: 0.85rem;
-    border-radius: 12px;
+    border-radius: 8px;
   }
 
   & [data-slot="button"][data-size="lg"] {
     height: 2.75rem;
     padding-inline: 1.4rem;
-    border-radius: 16px;
+    border-radius: 10px;
   }
 
-  & [data-slot="button"][data-variant="default"]:hover {
+  & [data-slot="button"][data-variant="default"]:hover:not(:disabled) {
     background: var(--primary-hover);
   }
 
   & [data-slot="button"][data-variant="outline"] {
     background: var(--card);
-    border-color: var(--input);
+    border-color: var(--field-line);
+    color: var(--foreground);
   }
 
+  & [data-slot="button"][data-variant="outline"]:is(:hover, [aria-expanded="true"]):not(:disabled) {
+    background: var(--paper);
+  }
+
+  /* Soft: a second positive action beside the primary (4.94:1, 4.72:1 on hover). */
   & [data-slot="button"][data-variant="secondary"] {
-    background: var(--primary-soft);
-    color: var(--primary);
+    background: var(--nuqta-soft);
+    color: var(--nuqta-ink);
   }
 
+  & [data-slot="button"][data-variant="secondary"]:hover:not(:disabled) {
+    background: var(--ring-track);
+  }
+
+  & [data-slot="button"][data-variant="destructive"] {
+    background: var(--danger-soft);
+    color: var(--destructive);
+  }
+
+  /* Solid red with white only where a dialog asks to confirm the destructive step. */
+  &
+    :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"])
+    [data-slot="button"][data-variant="destructive"] {
+    background: var(--destructive);
+    color: #ffffff;
+  }
+
+  &
+    :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"])
+    [data-slot="button"][data-variant="destructive"]:hover:not(:disabled) {
+    background: #961d13;
+  }
+
+  & [data-slot="button"][data-variant="link"] {
+    color: var(--nuqta-ink);
+  }
+
+  & [data-slot="button"]:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+
+  /* Fields: white, a 1px Field Line, 10px corners, 40px; focus turns the border Action with a soft halo. */
   & [data-slot="input"],
   & [data-slot="native-select"],
   & [data-slot="select-trigger"] {
     height: 2.5rem;
-    border-radius: 14px;
-    padding-inline: 0.9rem;
+    border-radius: 10px;
+    padding-inline: 0.875rem;
   }
 
   & [data-slot="native-select"] {
@@ -341,11 +446,11 @@
   & [data-slot="native-select"],
   & [data-slot="select-trigger"] {
     background: var(--card);
-    border-color: var(--input);
+    border-color: var(--field-line);
   }
 
   & [data-slot="textarea"] {
-    border-radius: 14px;
+    border-radius: 10px;
   }
 
   & [data-slot="input"]:focus-visible,
@@ -355,107 +460,183 @@
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 15%, transparent);
   }
 
-  /* Tabs: a white bar of 40px pills; the open one is solid brand, so where you are reads at a glance. */
-  & [data-slot="tabs-list"] {
+  /* The top bar's order search: a borderless Paper pill with a leading search icon. */
+  & header [role="search"] [data-slot="input"] {
+    background: var(--paper);
+    border-color: transparent;
+    border-radius: 9999px;
+  }
+
+  /* Choices that are on are Ink, never orange: checkboxes, radios, switches. */
+  & :is([data-slot="checkbox"], [data-slot="switch"], [data-slot="radio-group-item"])[data-state="checked"] {
+    background: var(--foreground);
+    border-color: var(--foreground);
+  }
+
+  /*
+   * The segmented control: page tabs, period presets, view and mode toggles alike. A white pill bar (3px inside) of
+   * 34px pills; idle ones Muted Ink washing to Paper on hover, the chosen one solid Ink with Paper text.
+   */
+  & :is([data-slot="tabs-list"], [data-slot="segmented"]) {
+    display: inline-flex;
+    align-items: center;
     background: var(--card);
-    border-radius: 16px;
-    box-shadow: var(--panel-shadow);
-    padding: 0.35rem;
-    gap: 0.25rem;
+    border: 0;
+    border-radius: 9999px;
+    box-shadow: none;
+    padding: 3px;
+    gap: 2px;
     height: auto;
-    /* Never wider than its column: a bar with more tabs than fit scrolls sideways itself (rules/03 §3). */
+    /* Never wider than its column: a bar with more pills than fit scrolls sideways itself (rules/03 §3). */
     max-width: 100%;
     overflow-x: auto;
     justify-content: flex-start;
     scrollbar-width: none;
   }
 
-  & [data-slot="tabs-list"] > [data-slot="tabs-trigger"] {
+  & [data-slot="segmented"] {
+    flex-wrap: nowrap;
+  }
+
+  & :is([data-slot="tabs-trigger"], [data-slot="segment"]) {
     flex: none;
-  }
-
-  & [data-slot="tabs-trigger"] {
-    height: 2.5rem;
-    padding-inline: 1rem;
-    border-radius: 12px;
-    font-weight: 600;
+    height: 2.125rem;
+    padding-inline: 0.875rem;
+    border: 0;
+    border-radius: 9999px;
+    background: transparent;
     color: var(--muted-foreground);
+    font-weight: 500;
+    box-shadow: none;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
   }
 
-  & [data-slot="tabs-trigger"]:hover:not([data-state="active"]) {
-    background: var(--muted);
+  & :is([data-slot="tabs-trigger"], [data-slot="segment"]):hover:not(:disabled) {
+    background: var(--paper);
     color: var(--foreground);
   }
 
-  & [data-slot="tabs-trigger"][data-state="active"] {
-    background: var(--primary);
-    color: var(--primary-foreground);
-    box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--primary) 70%, transparent);
+  &
+    :is(
+      [data-slot="tabs-trigger"][data-state="active"],
+      [data-slot="segment"]:is([aria-pressed="true"], [aria-current="page"])
+    ):is(*, :hover) {
+    background: var(--foreground);
+    color: var(--paper);
+    box-shadow: none;
   }
 
+  /* A toggle button that is on reads as chosen: Ink with Paper. */
+  & [data-slot="button"][aria-pressed="true"]:is(*, :hover):not(:disabled) {
+    background: var(--foreground);
+    border-color: var(--foreground);
+    color: var(--paper);
+  }
+
+  & [data-slot="tabs-trigger"]::after {
+    display: none;
+  }
+
+  /* Inside a white panel or dialog the bar is Paper, and an idle pill washes a step deeper. */
+  &
+    :is([data-slot="card"], [data-slot="dialog-content"], [data-slot="sheet-content"])
+    :is([data-slot="tabs-list"], [data-slot="segmented"]) {
+    background: var(--paper);
+  }
+
+  &
+    :is([data-slot="card"], [data-slot="dialog-content"], [data-slot="sheet-content"])
+    :is([data-slot="tabs-trigger"], [data-slot="segment"]):hover:not(:disabled) {
+    background: var(--done-soft);
+  }
+
+  /* A pill of tools (the export pair): white, fully round, ghost buttons inside it round too. */
+  & [data-slot="tool-pill"] [data-slot="button"] {
+    border-radius: 9999px;
+  }
+
+  /* Floating things take a warm shadow: dialogs and sheets the deep one, menus and popovers the menu one. */
   & [data-slot="dialog-content"],
   & [data-slot="alert-dialog-content"] {
     border: 0;
     border-radius: 20px;
-    box-shadow: 0 24px 60px -12px rgb(27 37 89 / 0.25);
+    box-shadow: var(--dialog-shadow);
+  }
+
+  & [data-slot="sheet-content"] {
+    border: 0;
+    box-shadow: var(--dialog-shadow);
   }
 
   & [data-slot="popover-content"],
   & [data-slot="dropdown-menu-content"] {
-    border: 0;
-    border-radius: 16px;
-    box-shadow: -14px 17px 40px 4px rgb(112 144 176 / 0.18);
+    border: 1px solid rgb(43 43 43 / 0.07);
+    border-radius: 10px;
+    box-shadow: var(--menu-shadow);
+    animation-duration: 0.2s;
   }
 
   & [data-slot="dropdown-menu-content"] {
-    padding: 0.4rem;
+    padding: 0.35rem;
   }
 
-  /* A menu item matches a row action: 40px, 10px corners, a brand icon, a brand-soft wash when focused. */
+  /* A menu item: 40px, 10px corners, 500, an Ink icon, a Paper wash when focused. */
   & [data-slot="dropdown-menu-item"] {
     min-height: 2.5rem;
     gap: 0.6rem;
     border-radius: 10px;
     padding-inline: 0.75rem;
-    font-weight: 600;
+    font-weight: 500;
   }
 
   & [data-slot="dropdown-menu-item"] svg {
-    color: var(--primary);
+    color: var(--foreground);
   }
 
   & [data-slot="dropdown-menu-item"]:focus,
   & [data-slot="dropdown-menu-item"][data-highlighted] {
-    background: var(--primary-soft);
-    color: var(--primary);
+    background: var(--paper);
+    color: var(--foreground);
+  }
+
+  & [data-slot="dropdown-menu-item"][data-variant="destructive"],
+  & [data-slot="dropdown-menu-item"][data-variant="destructive"] svg {
+    color: var(--destructive);
+  }
+
+  & [data-slot="dropdown-menu-item"][data-variant="destructive"]:is(:focus, [data-highlighted]) {
+    background: var(--danger-soft);
+    color: var(--destructive);
   }
 
   & [data-slot="alert"] {
-    border-radius: 16px;
+    border-radius: 14px;
   }
 
   & [data-slot="empty"] {
     background: var(--card);
     border: 0;
     border-radius: 20px;
-    box-shadow: var(--panel-shadow);
   }
 
   /*
-   * D104: a row's actions, the same in every table (and any row list marked `data-row-actions`) whatever variant a page chose: small soft pills (32px, 10px
-   * corners, no border). Neutral actions sit on the ground tint and turn brand on hover; the primary one is brand
-   * soft; a destructive one (variant destructive or text-destructive) is red soft and turns solid red on hover.
+   * D104's row actions, recoloured (D116): one style for every button in a table cell (and any row list marked
+   * `data-row-actions`), whatever variant a page chose. 32px pills with 8px corners and no border. Neutral actions on
+   * Paper with Ink, washing to #F3EEE8; the row's primary one starts on Nuqta Soft with Nuqta Ink and turns solid
+   * Action with white; a destructive one is Danger Soft with Danger ink and turns solid Danger with white.
    */
   & :is([data-slot="table-cell"], [data-row-actions]) [data-slot="button"] {
     height: 2rem;
     padding-inline: 0.8rem;
     gap: 0.35rem;
     border: 0;
-    border-radius: 10px;
-    background: var(--muted);
+    border-radius: 8px;
+    background: var(--paper);
     color: var(--foreground);
     font-size: 0.8125rem;
-    font-weight: 700;
+    font-weight: 600;
     text-decoration: none;
     box-shadow: none;
     transition:
@@ -471,13 +652,13 @@
   }
 
   & :is([data-slot="table-cell"], [data-row-actions]) [data-slot="button"]:hover:not(:disabled) {
-    background: var(--primary-soft);
-    color: var(--primary);
+    background: var(--done-soft);
+    color: var(--foreground);
   }
 
   & :is([data-slot="table-cell"], [data-row-actions]) [data-slot="button"][data-variant="default"] {
-    background: var(--primary-soft);
-    color: var(--primary);
+    background: var(--nuqta-soft);
+    color: var(--nuqta-ink);
   }
 
   &
@@ -495,7 +676,7 @@
   }
 
   &
-    [data-slot="table-cell"]
+    :is([data-slot="table-cell"], [data-row-actions])
     [data-slot="button"]:is([data-variant="destructive"], .text-destructive):hover:not(:disabled) {
     background: var(--destructive);
     color: #ffffff;
@@ -506,30 +687,12 @@
     gap: 0.4rem;
   }
 
-  /* Each action leads with its icon: brand on a neutral pill, red on a destructive one, white once a pill is solid. */
+  /* Each action leads with its icon: Ink on a neutral pill, the pill's own ink otherwise, white once it is solid. */
   & :is([data-slot="table-cell"], [data-row-actions]) [data-slot="button"] svg {
     width: 0.95rem;
     height: 0.95rem;
-    color: var(--primary);
-    transition: color 0.15s ease;
-  }
-
-  &
-    :is([data-slot="table-cell"], [data-row-actions])
-    [data-slot="button"]:is([data-variant="destructive"], .text-destructive)
-    svg {
-    color: var(--destructive);
-  }
-
-  &
-    [data-slot="table-cell"]
-    [data-slot="button"]:is([data-variant="destructive"], .text-destructive):hover:not(:disabled)
-    svg,
-  &
-    :is([data-slot="table-cell"], [data-row-actions])
-    [data-slot="button"][data-variant="default"]:hover:not(:disabled)
-    svg {
     color: currentColor;
+    transition: color 0.15s ease;
   }
 
   & :is([data-slot="table-cell"], [data-row-actions]) [data-slot="button"]:active:not(:disabled) {
@@ -541,10 +704,10 @@
     outline-offset: 2px;
   }
 
-  /* The white sidebar floats on the ground with the panel shadow instead of a rule. */
+  /* The white sidebar sits flat on the ground: the step from beige to white is the edge. */
   & [data-slot="sidebar-container"] {
     border: 0;
-    box-shadow: var(--panel-shadow);
+    box-shadow: none;
   }
 
   & ::-webkit-scrollbar {
@@ -553,7 +716,7 @@
   }
 
   & ::-webkit-scrollbar-thumb {
-    background: var(--input);
+    background: var(--field-line);
     border-radius: 999px;
     border: 2px solid var(--background);
   }
@@ -563,10 +726,17 @@
   }
 }
 
-/*
- * D104: on phones a stacked dashboard list (<Table stack>) becomes a pile of white cards: the first cell heads the
- * card across its width, the rest are label/value pairs two to a row. Labels come from the column headers.
- */
+/* Panels pad 20px by 24px from 768px (16px all round on phones). */
+@media (width >= 48rem) {
+  .dash-theme [data-slot="card"] {
+    --card-spacing: 1.25rem;
+
+    & > :is([data-slot="card-header"], [data-slot="card-content"], [data-slot="card-footer"]) {
+      padding-inline: 1.5rem;
+    }
+  }
+}
+
 /*
  * D104: in a row list (not a table, which stacks into cards) phones keep the row's name readable: the actions shrink
  * to 44px icon squares. The words stay in the button (font-size 0), so its accessible name is unchanged.
@@ -580,7 +750,7 @@
   }
 }
 
-/* rules/03: 44px touch targets on phones, for fields, buttons and a row's actions alike. */
+/* rules/03: 44px touch targets on phones, for fields, buttons, segments and a row's actions alike. */
 @media (width < 48rem) {
   .dash-theme
     :is(
@@ -589,16 +759,21 @@
       [data-slot="select-trigger"],
       [data-slot="button"][data-size="default"],
       [data-slot="button"][data-size="sm"],
+      [data-slot="tabs-trigger"],
+      [data-slot="segment"],
       :is([data-slot="table-cell"], [data-row-actions]) [data-slot="button"]
     ) {
     min-height: 2.75rem;
   }
 }
 
+/*
+ * D104: on phones a stacked dashboard list (<Table stack>) becomes a pile of white cards 12px apart: the first cell
+ * heads the card across its width, the rest are label/value pairs two to a row. Labels come from the column headers.
+ */
 @media (width < 48rem) {
   .dash-theme [data-slot="table-container"]:has(> [data-stack]) {
     background: transparent;
-    box-shadow: none;
     padding: 0;
     overflow: visible;
   }
@@ -620,11 +795,10 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.7rem 1rem;
-      padding: 1rem 1.1rem;
+      padding: 1rem;
       background: var(--card);
       border: 0;
       border-radius: 20px;
-      box-shadow: var(--panel-shadow);
     }
 
     & tbody td {
@@ -646,7 +820,7 @@
 
     & tbody td:not(:first-child)::before {
       content: attr(data-label);
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       font-weight: 500;
       color: var(--muted-foreground);
     }
@@ -671,6 +845,58 @@
         flex: 1 1 auto;
       }
     }
+  }
+}
+
+/*
+ * D116 e: motion on a page's first paint only, quieter than belgomla.app. The page's sections rise 8px into place
+ * 40ms apart; ranked bars and meters grow from the start edge (the right: the dashboard is right-to-left only).
+ * Mounting is the trigger, so a refetch or a filter change, which keep the page mounted, never replays it. Under
+ * reduced motion everything is drawn in its final state at once.
+ */
+@keyframes dash-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes dash-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* backwards, not both: once in place a section keeps no transform, so a fixed bar inside it stays on the screen. */
+  .dash-theme main > * {
+    animation: dash-rise 0.3s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .dash-theme main > :nth-child(2) {
+    animation-delay: 40ms;
+  }
+
+  .dash-theme main > :nth-child(3) {
+    animation-delay: 80ms;
+  }
+
+  .dash-theme main > :nth-child(4) {
+    animation-delay: 120ms;
+  }
+
+  .dash-theme main > :nth-child(5) {
+    animation-delay: 160ms;
+  }
+
+  .dash-theme main > :nth-child(n + 6) {
+    animation-delay: 200ms;
+  }
+
+  .dash-theme [data-grow] {
+    transform-origin: right center;
+    animation: dash-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(var(--grow-index, 0) * 60ms);
   }
 }
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { KeyRoundIcon, SmartphoneIcon, UserCheckIcon, UserXIcon } from "lucide-react";
+import { CheckIcon, CirclePauseIcon, KeyRoundIcon, SmartphoneIcon, UserCheckIcon, UserXIcon } from "lucide-react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
@@ -24,6 +24,7 @@ import { formatDateTime } from "@/lib/format/date";
 import { formatPhone } from "@/lib/format/phone";
 
 import { EmptyBlock, ErrorBlock, LoadingBlock, PageHeader } from "../common/States";
+import { StateBadge } from "../common/StateBadge";
 
 const copy = ar.dashboard.users;
 const ROLES: TenantUser["role"][] = ["owner", "manager", "sales", "warehouse", "accountant"];
@@ -152,7 +153,15 @@ function UserRow({
         </NativeSelect>
       </TableCell>
       <TableCell>
-        <Badge variant={active ? "default" : "secondary"}>{copy.statuses[user.status]}</Badge>
+        {active ? (
+          <StateBadge tone="good" icon={CheckIcon}>
+            {copy.statuses[user.status]}
+          </StateBadge>
+        ) : (
+          <StateBadge tone="done" icon={CirclePauseIcon}>
+            {copy.statuses[user.status]}
+          </StateBadge>
+        )}
       </TableCell>
       <TableCell className="whitespace-nowrap">
         {user.last_login_at === null ? copy.never : formatDateTime(user.last_login_at)}

@@ -88,26 +88,26 @@ function SalesBody({ report }: { report: SalesAnalyticsReport }) {
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 2xl:grid-cols-6">
         <KpiTile
           label={copy.totalSales}
-          value={formatMoney(totals.net)}
+          value={<Money value={totals.net} figure />}
           delta={deltaPercent(totals.net, before.net)}
           testId="sales-net"
         />
         <KpiTile
           label={copy.gross}
-          value={formatMoney(totals.gross)}
+          value={<Money value={totals.gross} figure />}
           delta={deltaPercent(totals.gross, before.gross)}
           testId="sales-gross"
         />
         <KpiTile
           label={copy.discounts}
-          value={formatMoney(totals.discounts)}
+          value={<Money value={totals.discounts} figure />}
           delta={deltaPercent(totals.discounts, before.discounts)}
           upIsGood={false}
           testId="sales-discounts"
         />
         <KpiTile
           label={copy.totalReturns}
-          value={formatMoney(totals.returns)}
+          value={<Money value={totals.returns} figure />}
           delta={deltaPercent(totals.returns, before.returns)}
           upIsGood={false}
           testId="sales-returns"
@@ -120,7 +120,7 @@ function SalesBody({ report }: { report: SalesAnalyticsReport }) {
         />
         <KpiTile
           label={copy.averageOrder}
-          value={totals.average_order === null ? "—" : formatMoney(totals.average_order)}
+          value={totals.average_order === null ? "—" : <Money value={totals.average_order} figure />}
           delta={deltaPercent(totals.average_order, before.average_order)}
           testId="sales-average"
         />
@@ -149,6 +149,7 @@ function SalesBody({ report }: { report: SalesAnalyticsReport }) {
               <>
                 <BarList
                   label={copy.bySection}
+                  share
                   items={report.by_section.map((row) => ({
                     key: row.kind,
                     label: row.label,
@@ -189,6 +190,7 @@ function SalesBody({ report }: { report: SalesAnalyticsReport }) {
               <>
                 <BarList
                   label={copy.byCustomerGroup}
+                  share
                   items={report.by_customer_group.map((row) => ({
                     key: String(row.customer_group_id ?? "none"),
                     label: row.name ?? copy.noGroup,
@@ -258,10 +260,10 @@ export function ProfitTiles({ report }: { report: SalesAnalyticsReport }) {
   return (
     <div className="flex flex-col gap-2">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        <KpiTile label={copy.cost} value={formatMoney(profit.cost)} testId="sales-cost" />
+        <KpiTile label={copy.cost} value={<Money value={profit.cost} figure />} testId="sales-cost" />
         <KpiTile
           label={copy.profit}
-          value={profit.profit === null ? <Unknown /> : formatMoney(profit.profit)}
+          value={profit.profit === null ? <Unknown /> : <Money value={profit.profit} figure />}
           testId="sales-profit"
         />
         <KpiTile
@@ -283,7 +285,7 @@ export function ProfitTiles({ report }: { report: SalesAnalyticsReport }) {
 /** D98, D104: a figure that cannot be known yet, said as a small warning chip, not as a big value. */
 function Unknown() {
   return (
-    <span className="bg-warn-soft text-warn inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-sm font-bold">
+    <span className="bg-warn-soft text-warn inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-sm font-semibold">
       <TriangleAlertIcon aria-hidden className="size-3.5" />
       {copy.profitUnknown}
     </span>

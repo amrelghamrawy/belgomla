@@ -25,6 +25,7 @@ import { StoreWhatsAppBanner } from "../admin/StoreWhatsAppCard";
 import { DashboardBreadcrumb, DashboardNav, DashboardTitle } from "./DashboardNav";
 import { NotificationsBell } from "./NotificationsBell";
 import { OrderSearch } from "./OrderSearch";
+import { PlatformLogo } from "./PlatformLogo";
 import { UserMenu } from "./UserMenu";
 
 const copy = ar.dashboard.nav;
@@ -64,7 +65,8 @@ export function DashboardShell({ children }: { children: ReactNode }) {
     <SidebarProvider defaultOpen={defaultOpen} style={{ "--sidebar-width": "17.5rem" } as CSSProperties}>
       <DashboardTitle storeName={me.tenant.name} />
       <Sidebar side="start" collapsible="icon" label={copy.label} className="print:hidden">
-        <SidebarHeader className="border-sidebar-border gap-4 border-b px-5 pt-7 pb-5 group-data-[collapsible=icon]:px-2">
+        {/* D116: the BelGomla lockup, then the store's card, a Hairline, then the sections. */}
+        <SidebarHeader className="border-sidebar-border gap-5 border-b px-5 pt-6 pb-5 group-data-[collapsible=icon]:px-2">
           <PlatformMark />
           <DesktopBrand name={me.tenant.name} />
         </SidebarHeader>
@@ -75,16 +77,16 @@ export function DashboardShell({ children }: { children: ReactNode }) {
         <SidebarRail aria-hidden />
       </Sidebar>
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* D104: the reference design's floating bar: the breadcrumb at the start, a white pill of tools at the end. */}
-        <header className="bg-background/80 sticky top-0 z-40 flex min-h-16 items-center gap-2 px-3 pt-3 pb-2 backdrop-blur-xl sm:px-5 md:px-7 print:hidden">
+        {/* D104, D116: a sticky bar on the Surface at 85% with a blur: the breadcrumb at the start, a white pill of tools at the end. */}
+        <header className="bg-background/85 sticky top-0 z-40 flex min-h-16 items-center gap-2 px-3 pt-3 pb-2 backdrop-blur-xl sm:px-5 md:px-7 print:hidden">
           <Tooltip>
             <TooltipTrigger asChild>
-              <SidebarTrigger aria-label={copy.toggle} className="bg-card size-11 rounded-full shadow-panel md:size-10" />
+              <SidebarTrigger aria-label={copy.toggle} className="bg-card hover:bg-paper size-11 rounded-full md:size-10" />
             </TooltipTrigger>
             <TooltipContent side="bottom">{copy.toggleHint}</TooltipContent>
           </Tooltip>
           <MobileBrand name={me.tenant.name} />
-          <div className="bg-card shadow-panel flex items-center gap-1 rounded-full p-1.5 md:gap-2 md:p-2">
+          <div className="bg-card flex items-center gap-1 rounded-full p-1.5 md:gap-2 md:p-2">
             <OrderSearch />
             <NotificationsBell />
             <UserMenu user={me.user} />
@@ -99,14 +101,11 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   );
 }
 
-/** D104: BelGomla's wordmark heads the sidebar, as the product name heads the reference design's. */
+/** D116: BelGomla's logo lockup (D115) heads the sidebar; a collapsed sidebar keeps only the store's logo. */
 function PlatformMark() {
   return (
-    <Link
-      href="/dashboard"
-      className="font-heading text-sidebar-accent-foreground text-center text-[1.65rem] leading-none font-bold group-data-[collapsible=icon]:hidden"
-    >
-      {ar.appName}
+    <Link href="/dashboard" className="flex self-start group-data-[collapsible=icon]:hidden">
+      <PlatformLogo height={34} />
     </Link>
   );
 }
@@ -119,7 +118,7 @@ type BrandProps = {
   testId?: string;
 };
 
-/** D104: the store's logo (or initial) and name inside BelGomla's frame; the store's colours stay on the storefront. */
+/** D104, D116: the store's logo (or an Ink initial disc) and name inside BelGomla's frame; its colours stay on the storefront. */
 function Brand({ name, tenant, className, testId }: BrandProps) {
   return (
     <Link href="/dashboard" className={className}>
@@ -134,13 +133,13 @@ function Brand({ name, tenant, className, testId }: BrandProps) {
       ) : (
         <span
           aria-hidden
-          className="bg-primary-soft text-primary font-heading flex size-10 shrink-0 items-center justify-center rounded-full text-base font-bold"
+          className="bg-foreground text-paper flex size-10 shrink-0 items-center justify-center rounded-full text-base font-semibold"
         >
           {name.slice(0, 1)}
         </span>
       )}
       <span className="flex min-w-0 flex-col group-data-[collapsible=icon]:hidden">
-        <span data-testid={testId} className="font-heading text-foreground truncate leading-tight font-bold">
+        <span data-testid={testId} className="text-foreground truncate leading-tight font-semibold">
           {name}
         </span>
         <span className="text-muted-foreground text-xs">{copy.platform}</span>
@@ -159,7 +158,7 @@ function DesktopBrand({ name }: { name: string }) {
       name={name}
       tenant={tenant}
       testId={isMobile ? undefined : "tenant-name"}
-      className="bg-muted flex min-w-0 items-center gap-3 rounded-2xl p-2.5 group-data-[collapsible=icon]:bg-transparent group-data-[collapsible=icon]:p-0"
+      className="bg-paper flex min-w-0 items-center gap-3 rounded-xl p-2.5 group-data-[collapsible=icon]:bg-transparent group-data-[collapsible=icon]:p-0"
     />
   );
 }
@@ -182,18 +181,18 @@ function MobileBrand({ name }: { name: string }) {
 function ShellSkeleton() {
   return (
     <div className="flex min-h-svh" aria-busy="true" aria-label={ar.loading}>
-      <div className="hidden w-64 shrink-0 flex-col gap-3 border-e p-3 md:flex">
+      <div className="bg-sidebar hidden w-[17.5rem] shrink-0 flex-col gap-3 p-5 md:flex">
         <Skeleton className="h-8 w-40" />
         {Array.from({ length: 8 }, (_, index) => (
           <Skeleton key={index} className="h-8 w-full" />
         ))}
       </div>
       <div className="flex flex-1 flex-col">
-        <div className="flex h-14 items-center gap-2 border-b px-4">
+        <div className="flex h-16 items-center gap-2 px-4 md:px-7">
           <Skeleton className="size-8" />
           <Skeleton className="h-5 w-32" />
         </div>
-        <div className="flex flex-col gap-3 p-4 md:p-6">
+        <div className="flex flex-col gap-3 p-4 md:px-7">
           <Skeleton className="h-8 w-48" />
           <Skeleton className="h-32 w-full" />
         </div>

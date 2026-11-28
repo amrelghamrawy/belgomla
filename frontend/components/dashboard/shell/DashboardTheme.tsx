@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 export const DASH_THEME = "dash-theme";
 
 /**
- * D104: the dashboard wears BelGomla's own identity, whatever the tenant's colours. The theme class sits on a
+ * D104, D116: the dashboard wears BelGomla's own identity, whatever the tenant's colours. The theme class sits on a
  * wrapper for the first paint and on <html> while mounted, so dialogs, sheets, menus and toasts that portal to
  * <body> wear it too; leaving the dashboard (to the storefront) takes it off again.
  */

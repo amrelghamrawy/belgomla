@@ -70,7 +70,7 @@ export function InventoryTab({ query, setQuery }: { query: ListQuery; setQuery: 
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
             <KpiTile
               label={copy.stockValue}
-              value={formatMoney(summary.stock_value)}
+              value={<Money value={summary.stock_value} figure />}
               hint={copy.skus(summary.skus)}
               testId="stock-value"
             />
@@ -93,11 +93,11 @@ export function InventoryTab({ query, setQuery }: { query: ListQuery; setQuery: 
                   const value = summary.movements[type];
 
                   return (
-                    <div key={type} className="bg-muted flex flex-col gap-1 rounded-2xl px-4 py-3">
+                    <div key={type} className="bg-paper flex flex-col gap-1 rounded-xl px-4 py-3">
                       <dt className="text-muted-foreground text-xs">{copy.movements[type]}</dt>
                       <dd
                         className={cn(
-                          "text-lg font-bold tabular-nums",
+                          "text-lg font-semibold tabular-nums",
                           value > 0 && "text-ok",
                           value < 0 && "text-destructive",
                         )}
@@ -164,7 +164,7 @@ export function InventoryTab({ query, setQuery }: { query: ListQuery; setQuery: 
                               <span aria-label={copy.noSalesCover}>{copy.infinity}</span>
                             ) : (
                               // D104: cover in days, with the unit; under two weeks is flagged.
-                              <span className={cn(row.days_of_cover < 14 && "text-warn font-bold")}>
+                              <span className={cn(row.days_of_cover < 14 && "text-warn font-semibold")}>
                                 {copy.daysCount(row.days_of_cover)}
                               </span>
                             )}

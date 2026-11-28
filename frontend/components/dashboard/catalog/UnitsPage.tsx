@@ -1,9 +1,9 @@
 "use client";
 
+import { ArchiveIcon } from "lucide-react";
 import { type FormEvent, useState } from "react";
 import { toast } from "sonner";
 
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { FieldError } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -12,6 +12,7 @@ import { ar, messageFor } from "@/lib/copy/ar";
 import { useArchiveUnit, useSaveUnit, useUnits } from "@/lib/dashboard/catalog";
 
 import { EmptyBlock, ErrorBlock, LoadingBlock, PageHeader } from "../common/States";
+import { StateBadge } from "../common/StateBadge";
 
 const copy = ar.dashboard.units;
 
@@ -84,7 +85,9 @@ function UnitForm({ unit }: { unit?: Unit }) {
           className="max-w-xs"
         />
         {archived ? (
-          <Badge variant="secondary">{ar.dashboard.archived}</Badge>
+          <StateBadge tone="done" icon={ArchiveIcon}>
+            {ar.dashboard.archived}
+          </StateBadge>
         ) : (
           <Button type="submit" variant={unit === undefined ? "default" : "outline"} disabled={save.isPending}>
             {unit === undefined ? copy.add : ar.save}

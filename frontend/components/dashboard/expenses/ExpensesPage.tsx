@@ -1,10 +1,9 @@
 "use client";
 
-import { BanIcon } from "lucide-react";
+import { BanIcon, CircleSlashIcon } from "lucide-react";
 import { type FormEvent, useState } from "react";
 import { toast } from "sonner";
 
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -29,6 +28,7 @@ import { FilterPanel } from "../common/FilterPanel";
 import { Pager } from "../common/Pager";
 import { ReasonDialog } from "../common/ReasonDialog";
 import { EmptyBlock, ErrorBlock, LoadingBlock, PageHeader } from "../common/States";
+import { StateBadge } from "../common/StateBadge";
 
 const copy = ar.dashboard.expenses;
 const MONEY = /^\d{1,8}(\.\d{1,2})?$/;
@@ -138,7 +138,9 @@ function ExpenseRow({ expense }: { expense: Expense }) {
       <TableCell>
         {voided ? (
           <div className="flex flex-col items-start gap-1">
-            <Badge variant="secondary">{copy.voidedBadge}</Badge>
+            <StateBadge tone="done" icon={CircleSlashIcon}>
+              {copy.voidedBadge}
+            </StateBadge>
             {expense.void_reason !== null && (
               <span className="text-muted-foreground max-w-48 text-xs">{expense.void_reason}</span>
             )}

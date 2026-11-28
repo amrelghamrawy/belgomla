@@ -7,11 +7,12 @@ import { ar } from "@/lib/copy/ar";
 import { Providers } from "./providers";
 import "./globals.css";
 
-// D40: IBM Plex Sans Arabic, which also carries the Latin glyphs for codes, emails and numbers.
+// D40: IBM Plex Sans Arabic, which also carries the Latin glyphs for codes, emails and numbers. 600 is the
+// dashboard's weight for figures, buttons and pills (D116).
 const plexArabic = IBM_Plex_Sans_Arabic({
   variable: "--font-plex-arabic",
   subsets: ["arabic", "latin"],
-  weight: ["400", "500", "700"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
