@@ -565,3 +565,16 @@ arch('expenses depend on no business module')
 arch('only reports read expenses, and only through their totals query')
     ->expect('App\Modules\Expenses')
     ->toOnlyBeUsedIn(['App\Modules\Expenses', 'App\Modules\Reports\Queries', 'Database\Factories', 'Database\Seeders']);
+
+/*
+| Seasons (D114): the store's selling seasons. They need only Tenancy's context and concern and Audit's logger; Reports
+| reads their days through SeasonsQuery and their status enum. Nothing else depends on them.
+*/
+
+arch('seasons depend on no business module')
+    ->expect('App\Modules\Seasons')
+    ->not->toUse(['App\Modules\Catalog', 'App\Modules\Pricing', 'App\Modules\Inventory', 'App\Modules\Messaging', 'App\Modules\Customers', 'App\Modules\Orders', 'App\Modules\Collections', 'App\Modules\Expenses', 'App\Modules\Reports', 'App\Modules\Tenancy\Models', 'App\Modules\Audit\Models']);
+
+arch('only reports read seasons, and only through their query and status')
+    ->expect(['App\Modules\Seasons\Models', 'App\Modules\Seasons\Actions', 'App\Modules\Seasons\Services', 'App\Modules\Seasons\Data', 'App\Modules\Seasons\Http'])
+    ->toOnlyBeUsedIn(['App\Modules\Seasons', 'Database\Factories', 'Database\Seeders']);

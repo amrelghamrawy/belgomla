@@ -19,7 +19,7 @@ test('every advanced reports enum exposes labels for all cases', function (strin
 })->with([ReportName::class, ProductSort::class, CustomerView::class]);
 
 test('the advanced reports are sales, products, customers, inventory and collections', function (): void {
-    expect(ReportName::toArray())->toBe(['sales-analytics' => 'المبيعات', 'products' => 'المنتجات', 'customers' => 'العملاء', 'inventory' => 'المخزون', 'collections' => 'التحصيل', 'profit-and-loss' => 'الأرباح والخسائر']);
+    expect(ReportName::toArray())->toBe(['sales-analytics' => 'المبيعات', 'products' => 'المنتجات', 'customers' => 'العملاء', 'inventory' => 'المخزون', 'collections' => 'التحصيل', 'profit-and-loss' => 'الأرباح والخسائر', 'season' => 'الموسم']);
 });
 
 test('a report export is named after the report and its range', function (): void {
@@ -47,3 +47,7 @@ test('D58 the bucket expression truncates to the day, a saturday week or the mon
     'week' => [SalesGrouping::Week, "date_trunc('week', t + interval '2 days') - interval '2 days'"],
     'month' => [SalesGrouping::Month, "date_trunc('month', t)"],
 ]);
+
+test('D114 e every report but the season report exports', function (): void {
+    expect(ReportName::exportable())->toBe(array_values(array_filter(ReportName::cases(), fn (ReportName $report): bool => $report !== ReportName::Season)));
+});

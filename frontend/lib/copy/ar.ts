@@ -82,6 +82,7 @@ const errors: Record<ApiErrorCode, string> = {
   return_exceeds_delivered: "الكمية المرتجعة أكبر من المسلّمة",
   return_has_refund: "ألغِ رد المبلغ من التحصيلات قبل إلغاء المرتجع",
   return_not_allowed: "المرتجع للطلبات المسلّمة فقط",
+  season_overlap: "تتداخل هذه الفترة مع موسم آخر",
   server_error: "حدث خطأ غير متوقع، حاول مرة أخرى",
   stateful_request_required: "افتح الموقع من رابط المتجر وحاول مرة أخرى",
   store_unavailable: "المتجر غير متاح حاليًا",

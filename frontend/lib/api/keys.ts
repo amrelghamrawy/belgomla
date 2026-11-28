@@ -36,6 +36,10 @@ export const queryKeys = {
   dashboardAdvancedReport: (report: string, params: ListParams) =>
     ["dashboard", "reports", "advanced", report, params] as const,
   dashboardCategories: ["dashboard", "categories"] as const,
+  // D114: the seasons, and one season's report (under "reports", so a season change refreshes every report).
+  dashboardSeasons: ["dashboard", "seasons"] as const,
+  dashboardSeasonSettings: ["dashboard", "seasons", "settings"] as const,
+  dashboardSeasonReport: (id: number) => ["dashboard", "reports", "season", id] as const,
   dashboardUnits: ["dashboard", "units"] as const,
   dashboardFields: ["dashboard", "fields"] as const,
   dashboardProductsLists: ["dashboard", "products", "list"] as const,

@@ -43,6 +43,7 @@ Route::prefix('dashboard')->name('dashboard.')->middleware(['tenant', 'tenant.ac
     require __DIR__.'/api/dashboard/orders.php';
     require __DIR__.'/api/dashboard/collections.php';
     require __DIR__.'/api/dashboard/expenses.php';
+    require __DIR__.'/api/dashboard/seasons.php';
     require __DIR__.'/api/dashboard/reports.php';
     require __DIR__.'/api/dashboard/audit.php';
     require __DIR__.'/api/dashboard/messaging.php';

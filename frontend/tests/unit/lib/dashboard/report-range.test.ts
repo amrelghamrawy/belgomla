@@ -9,8 +9,10 @@ import {
   deltaPercent,
   formatDelta,
   presetRange,
+  presetRanges,
   REPORT_QUERY_KEYS,
   reportParams,
+  seasonRange,
 } from "@/lib/dashboard/report-range";
 
 const aging = (overrides: Record<string, string> = {}) => ({
@@ -49,14 +51,15 @@ describe("presetRange", () => {
     expect(presetRange("month", "2026-02-01")).toEqual({ from: "2026-02-01", to: "2026-02-01" });
   });
 
-  it("starts this season on 1 August of this year from August on", () => {
-    expect(presetRange("season", "2026-10-29")).toEqual({ from: "2026-08-01", to: "2026-10-29" });
-    expect(presetRange("season", "2026-08-01")).toEqual({ from: "2026-08-01", to: "2026-08-01" });
-  });
+  it("D114 f offers the week and the month, and the season only while one is current", () => {
+    const season = { from: "2026-09-15", to: "2026-10-29" };
 
-  it("starts this season on 1 August of last year before August", () => {
-    expect(presetRange("season", "2026-07-31")).toEqual({ from: "2025-08-01", to: "2026-07-31" });
-    expect(presetRange("season", "2026-01-10")).toEqual({ from: "2025-08-01", to: "2026-01-10" });
+    expect(presetRanges("2026-10-29").map(([preset]) => preset)).toEqual(["week", "month"]);
+    expect(presetRanges("2026-10-29", season)).toEqual([
+      ["week", { from: "2026-10-24", to: "2026-10-29" }],
+      ["month", { from: "2026-10-01", to: "2026-10-29" }],
+      ["season", season],
+    ]);
   });
 });
 
@@ -64,7 +67,11 @@ describe("activePreset", () => {
   it("names the preset the range matches, or none", () => {
     expect(activePreset("2026-10-24", "2026-10-29", "2026-10-29")).toBe("week");
     expect(activePreset("2026-10-01", "2026-10-29", "2026-10-29")).toBe("month");
-    expect(activePreset("2026-08-01", "2026-10-29", "2026-10-29")).toBe("season");
+    expect(activePreset("2026-08-01", "2026-10-29", "2026-10-29", { from: "2026-08-01", to: "2026-10-29" })).toBe(
+      "season",
+    );
+    // D114 f: no season is current, so 1 August is no longer a preset
+    expect(activePreset("2026-08-01", "2026-10-29", "2026-10-29")).toBeNull();
     expect(activePreset("2026-10-01", "2026-10-28", "2026-10-29")).toBeNull();
     expect(activePreset(undefined, undefined, "2026-10-29")).toBeNull();
   });
@@ -187,6 +194,7 @@ describe("reportParams", () => {
     expect(REPORT_QUERY_KEYS).toContain("dead_only");
     expect(REPORT_QUERY_KEYS).toContain("low_page");
     expect(REPORT_QUERY_KEYS).toContain("debt_page");
+    expect(REPORT_QUERY_KEYS).toContain("season_id");
     expect(new Set(REPORT_QUERY_KEYS).size).toBe(REPORT_QUERY_KEYS.length);
   });
 });
@@ -212,5 +220,24 @@ describe("daysValue", () => {
     expect(daysValue("0")).toBeNull();
     expect(daysValue("-3")).toBeNull();
     expect(daysValue("1.5")).toBeNull();
+  });
+});
+
+describe("seasonRange (D114 f)", () => {
+  const ended = { starts_on: "2025-08-01", effective_ends_on: "2026-07-31" };
+  const open = { starts_on: "2026-08-01", effective_ends_on: null };
+  const closed = { starts_on: "2026-08-01", effective_ends_on: "2026-12-31" };
+
+  it("is the current season from its first day to today", () => {
+    expect(seasonRange([open, ended], "2026-10-29")).toEqual({ from: "2026-08-01", to: "2026-10-29" });
+    expect(seasonRange([open, ended], "2026-08-01")).toEqual({ from: "2026-08-01", to: "2026-08-01" });
+    expect(seasonRange([closed], "2026-12-31")).toEqual({ from: "2026-08-01", to: "2026-12-31" });
+  });
+
+  it("is null between two seasons, before the first and after the last", () => {
+    expect(seasonRange([{ starts_on: "2027-02-01", effective_ends_on: null }, closed], "2027-01-10")).toBeNull();
+    expect(seasonRange([{ starts_on: "2027-08-01", effective_ends_on: null }], "2026-10-29")).toBeNull();
+    expect(seasonRange([closed], "2027-01-01")).toBeNull();
+    expect(seasonRange([], "2026-10-29")).toBeNull();
   });
 });

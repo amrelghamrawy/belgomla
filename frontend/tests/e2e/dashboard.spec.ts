@@ -289,6 +289,7 @@ test("no dashboard screen scrolls sideways, on a phone or a desktop (rules/03 §
     "/dashboard/products/new",
     "/dashboard/categories",
     "/dashboard/units",
+    "/dashboard/seasons",
     "/dashboard/fields",
     "/dashboard/inventory",
     "/dashboard/settings",

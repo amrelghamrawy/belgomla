@@ -15,6 +15,7 @@ use App\Modules\Reports\Http\Controllers\Dashboard\Reports\ProfitAndLossControll
 use App\Modules\Reports\Http\Controllers\Dashboard\Reports\ReportExportController;
 use App\Modules\Reports\Http\Controllers\Dashboard\Reports\SalesAnalyticsController;
 use App\Modules\Reports\Http\Controllers\Dashboard\Reports\SalesController;
+use App\Modules\Reports\Http\Controllers\Dashboard\Reports\SeasonReportController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -34,5 +35,6 @@ Route::middleware(['auth:tenant_user', 'session.tenant:tenant_user', 'permission
     Route::get('inventory', [InventoryAnalyticsController::class, 'show'])->name('inventory');
     Route::get('collections', [CollectionsReportController::class, 'show'])->name('collections');
     Route::get('profit-and-loss', [ProfitAndLossController::class, 'show'])->name('profit-and-loss'); // V2 Task 19, D100
-    Route::get('{report}/export', [ReportExportController::class, 'show'])->whereIn('report', array_column(ReportName::cases(), 'value'))->name('export');
+    Route::get('season/{season}', [SeasonReportController::class, 'show'])->whereNumber('season')->name('season'); // D114 e
+    Route::get('{report}/export', [ReportExportController::class, 'show'])->whereIn('report', array_column(ReportName::exportable(), 'value'))->name('export');
 });

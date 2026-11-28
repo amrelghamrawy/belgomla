@@ -11,63 +11,45 @@
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#f7f7f5">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#FFF8F0">
 <!-- <link rel="canonical" href="https://belgomla.app/"> -->
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&family=DM+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400..800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
 <link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
 <link rel="stylesheet" href="assets/layout/layout.css">
 <link rel="stylesheet" href="assets/icons/icon.css">
-<style>
-:root {
-  --p-bg: #f7f7f5; --p-surface: #ebebe8; --p-ink: #000000; --p-muted: #666662;
-  --p-accent: #d0106f; --p-accent-ink: #ffffff; --p-action: #d0106f; --p-action-ink: #ffffff;
-  --p-inv-bg: #000000; --p-inv-surface: #010101; --p-inv-ink: #f7f7f5; --p-inv-muted: #828280;
-  --p-inv-accent: #d0106f; --p-inv-accent-ink: #ffffff; --p-inv-action: #d0106f; --p-inv-action-ink: #ffffff;
-  --font-display: "Outfit", system-ui, sans-serif;
-  --font-text: "Outfit", system-ui, sans-serif;
-  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 400;
-  --display-tracking: -0.03em;
-  --display-tracking-xl: -0.04em;
-}
-</style>
-<!-- Arabic (D40, D104): Outfit has no Arabic glyphs, so IBM Plex Sans Arabic follows it for every Arabic letter;
-     negative tracking breaks Arabic joining, so it is zero here. The only change to the dealt :root. -->
-<style>
-:root {
-  --font-display: "Outfit", "IBM Plex Sans Arabic", system-ui, sans-serif;
-  --font-text: "Outfit", "IBM Plex Sans Arabic", system-ui, sans-serif;
-  --display-tracking: 0; --display-tracking-xl: 0; --display-weight: 500;
-}
-</style>
+<!-- The BelGomla identity (D115): colours and faces come from assets/brand/brand.css, generated from
+     brand-identity/source/brand.json by build_all.py. It replaces the dealt card-pastels :root. -->
+<link rel="stylesheet" href="assets/brand/brand.css">
 <link rel="stylesheet" href="assets/ui/base.css">
-<link rel="stylesheet" href="assets/ui/window/fragment.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<link rel="stylesheet" href="assets/viz/viz.css">
 <link rel="stylesheet" href="page.css">
 </head>
 <body>
 <!-- type: software
-     deal: hero triptych, nav nav-mega, close close-word, footer footer-columns, rhythm dark-band, buttons solid, mark stack, grounds paper (hero)
-     palette card-pastels: an off-white ground and one strong pink, far from the blue and red of the couriers and banks
-     wholesalers already use, one colour on light paper like an order pad.
+     deal: hero triptych, nav nav-mega, close close-word, footer footer-columns, rhythm dark-band, buttons solid, grounds paper (hero)
+     palette: the client's own (start.mjs brand), the BelGomla identity D115: a cream ground, dark grey ink and one orange,
+     the buttons in the deeper orange white reads on; the logo «الكرتونة» replaces the dealt mark.
      moments: word-highlight on #one-order (counter-rolls: no true figures; line-carries-colour hid the section mid-scroll, replaced). -->
 
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">انتقل للمحتوى</a>
-    <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>BelGomla</a>
+    <a class="nav__logo" href="#top"><img src="assets/brand/belgomla-horizontal-primary.svg" alt="بالجملة BelGomla" width="176" height="40"></a>
     <nav class="nav__links" aria-label="الرئيسية">
       <div class="nav__item">
         <a class="nav__link" href="#orders">البرنامج <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -105,67 +87,57 @@
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="span-3">
         <h1 id="hero-h">متجر جملة أونلاين لموزعي الكتب والأدوات المكتبية</h1>
-        <p class="hero__lead">المكتبات بتطلب من الموبايل بأسعارها هي. متجرك على <bdi dir="ltr">yourname.belgomla.app</bdi></p>
+        <p class="hero__lead">المكتبات بتطلب من الموبايل بأسعارها هي، ومتجرك على <bdi dir="ltr">yourname.belgomla.app</bdi> بيشتغل في 3 خطوات.</p>
       </div>
-      <div class="ly-collage span-6 start-4" role="img" aria-label="كارت منتج بأسعار الكميات، وطلب جديد ورسالة تأكيده على واتساب، ورصيد آجل لعميل">
-        <div class="ly-collage__set is-on">
-          <div class="ly-piece ly-photo" style="left: 4%; top: 62%; width: 46%; height: 32%"><img src="assets/img/photo-f99572060-960.webp" alt="" loading="eager" decoding="async" style="object-position:50% 50%" data-source="stand-in" data-subject="school notebooks"></div>
-          <div class="ly-piece pc-cart" style="left: 54%; top: 10%; width: 42%">
-            <b>السلة · 3 أصناف</b>
-            <div class="pc-line"><span>الأضواء علوم × 50</span><em>4,000.00</em></div>
-            <div class="pc-line"><span>كراسة 40 ورقة × 200</span><em>1,300.00</em></div>
-            <div class="pc-line"><span>ألوان خشب × 15</span><em>450.00</em></div>
+      <div class="ly-collage hero-viz span-6 start-4" data-viz data-confirm-loop data-ui-pause-host>
+        <p class="sr-only">موسم المدارس: صافي المبيعات 1,226,420.50 ج.م، 18.2% أكتر من نفس الفترة من الموسم السابق. 12 طلب النهارده، منهم طلب 1042 من مكتبة الفجر بـ 9,480.00 ج.م. ومكتبة الفجر مستحق عليها 4,250.00 من حد آجل 10,000.00 ج.م.</p>
+        <div class="hv-stage" aria-hidden="true">
+          <span class="hv-plate"></span>
+          <div class="viz-card hv hv--season" style="--i:0">
+            <div class="viz-head">
+              <div><p class="viz-label">موسم المدارس 2026 · صافي المبيعات أسبوعيًا</p>
+                <p class="viz-fig"><span data-count="1226420.50" data-dur="1800">1,226,420.50</span><small>ج.م</small></p></div>
+              <span class="hv-day">اليوم 70 من الموسم</span>
+            </div>
+            <p class="viz-delta is-up"><b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2.5M2.8 5.5 6 2.3l3.2 3.2"/></svg><bdi dir="ltr">+18.2%</bdi></b>عن نفس الفترة من الموسم السابق</p>
+            <div class="lc lc--mini" data-lc data-max="250000" data-unit="صافي المبيعات · ج.م">
+              <div class="lc__plot">
+                <svg class="lc__grid" viewBox="0 0 1000 300" preserveAspectRatio="none"><line x1="0" x2="1000" y1="60" y2="60"/><line x1="0" x2="1000" y1="180" y2="180"/><line class="is-base" x1="0" x2="1000" y1="299.5" y2="299.5"/></svg>
+                <svg class="lc__prev" viewBox="0 0 1000 300" preserveAspectRatio="none"><path d="M1000 250.8C962.96 245.08 925.93 241.48 888.89 233.64C851.85 225.80 814.82 222.78 777.78 203.76C740.74 184.74 703.71 139.26 666.67 119.52C629.63 99.78 592.60 88.20 555.56 85.32C518.52 82.44 481.48 82.44 444.44 82.44C407.40 82.44 370.37 138.78 333.33 155.28C296.29 171.78 259.26 171.26 222.22 181.44C185.18 191.62 148.15 208.90 111.11 216.38C74.07 223.86 37.04 223.01 0 226.32"/></svg>
+                <svg class="lc__cur" viewBox="0 0 1000 300" preserveAspectRatio="none"><defs><linearGradient id="hv-wash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--v-cur);stop-opacity:.22"/><stop offset="1" style="stop-color:var(--v-cur);stop-opacity:0"/></linearGradient></defs><path class="lc__area" d="M1000 254.16C962.96 244.86 925.93 237.98 888.89 226.26C851.85 214.54 814.82 208.01 777.78 183.84C740.74 159.67 703.71 104.81 666.67 81.24C629.63 57.67 592.60 42.42 555.56 42.42C518.52 42.42 481.48 42.42 444.44 52.92C407.40 63.42 370.37 115.29 333.33 133.92C296.29 152.55 259.26 156.29 222.22 164.7C185.18 173.11 148.15 177.73 111.11 184.36C74.07 190.99 37.04 197.77 0 204.48L0 300L1000 300Z" fill="url(#hv-wash)"/><path class="lc__line" d="M1000 254.16C962.96 244.86 925.93 237.98 888.89 226.26C851.85 214.54 814.82 208.01 777.78 183.84C740.74 159.67 703.71 104.81 666.67 81.24C629.63 57.67 592.60 42.42 555.56 42.42C518.52 42.42 481.48 42.42 444.44 52.92C407.40 63.42 370.37 115.29 333.33 133.92C296.29 152.55 259.26 156.29 222.22 164.7C185.18 173.11 148.15 177.73 111.11 184.36C74.07 190.99 37.04 197.77 0 204.48"/></svg>
+                <span class="lc__dot lc__dot--end" style="--x:0%;--y:68.160%"></span>
+              </div>
+              <div class="lc__x"><span style="--x:100%">الأسبوع 1</span><span style="--x:55.556%">الأسبوع 5</span><span style="--x:0%">الأسبوع 10</span></div>
+              <script type="application/json">{"d":["الأسبوع 1","الأسبوع 2","الأسبوع 3","الأسبوع 4","الأسبوع 5","الأسبوع 6","الأسبوع 7","الأسبوع 8","الأسبوع 9","الأسبوع 10"],"pd":["الموسم السابق","الموسم السابق","الموسم السابق","الموسم السابق","الموسم السابق","الموسم السابق","الموسم السابق","الموسم السابق","الموسم السابق","الموسم السابق"],"c":[38200,61450,96800,182300,214650,205900,138400,112750,96370.5,79600],"p":[41000,55300,80200,150400,178900,181300,120600,98800,69680.8,61400]}</script>
+            </div>
+            <ul class="viz-legend"><li><i class="k k--cur"></i>هذا الموسم</li><li><i class="k k--prev"></i>الموسم السابق</li></ul>
           </div>
-          <div class="ly-piece pc-product" style="left: 4%; top: 6%; width: 46%">
-            <span class="pc-tag">كتب خارجية · الصف الرابع</span>
-            <b class="pc-title">الأضواء علوم، الترم الأول</b>
-            <div class="pc-tier"><span>من 10 نسخ</span><em>85.00 <small>ج.م</small></em></div>
-            <div class="pc-tier is-on"><span>من 50 نسخة</span><em>80.00 <small>ج.م</small></em></div>
-            <div class="pc-tier"><span>من 100 نسخة</span><em>76.00 <small>ج.م</small></em></div>
-            <div class="pc-add"><span>− 50 +</span><i>أضف للسلة</i></div>
+
+          <div class="viz-card hv hv--credit" style="--i:2">
+            <p class="viz-label">حد الآجل · مكتبة الفجر</p>
+            <div class="ring" style="--v:42.5">
+              <svg viewBox="0 0 120 120"><circle class="ring__track" cx="60" cy="60" r="50" pathLength="100"/><circle class="ring__arc" cx="60" cy="60" r="50" pathLength="100"/></svg>
+              <div class="ring__mid"><b><span data-count="4250" data-dec="0">4,250</span></b><small>من 10,000 ج.م</small></div>
+            </div>
+            <p class="hv-foot"><span>متاح 5,750.00</span><span>سداد 30 يوم</span></p>
           </div>
-          <div class="ly-piece pc-note" style="left: 54%; top: 62%; width: 42%">
-            <span class="pc-dot"></span>
-            <div><b>باقي 640 ج.م</b><small>للحد الأدنى للطلب</small></div>
+
+          <div class="viz-card hv hv--orders" style="--i:1">
+            <div class="hv-orders__head">
+              <p class="viz-label"><span class="viz-live">طلبات النهارده</span></p>
+              <p class="viz-fig viz-fig--md"><span data-count="12" data-dec="0">12</span></p>
+            </div>
+            <ul class="hv-rows">
+              <li class="hv-row is-lead"><span class="ui-avatar" data-tone="1">ف</span><div><b>مكتبة الفجر</b><small><bdi dir="ltr">#1042</bdi> · 5 أصناف</small></div><em>9,480.00</em><span class="hv-st"><i class="hv-st__new">جديد</i><i class="hv-st__ok"><svg viewBox="0 0 12 12"><path d="m2.5 6.3 2.3 2.3 4.7-4.9"/></svg>اتأكد</i></span></li>
+              <li class="hv-row"><span class="ui-avatar" data-tone="3">ر</span><div><b>مكتبة الرحاب</b><small><bdi dir="ltr">#1041</bdi> · 7 أصناف</small></div><em>2,860.00</em><span class="hv-st"><i class="hv-st__new">جديد</i></span></li>
+              <li class="hv-row"><span class="ui-avatar" data-tone="4">س</span><div><b>دار السلام</b><small><bdi dir="ltr">#1040</bdi> · 31 صنف</small></div><em>14,325.50</em><span class="hv-st"><i class="hv-st__work">بيتجهز</i></span></li>
+            </ul>
           </div>
-        </div>
-        <div class="ly-collage__set" aria-hidden="true">
-          <div class="ly-piece pc-order" style="left: 4%; top: 8%; width: 52%">
-            <span class="pc-tag">طلب جديد</span>
-            <b class="pc-title" dir="ltr">#1042</b>
-            <div class="pc-line"><span>مكتبة الفجر · المنصورة</span></div>
-            <div class="pc-line"><span>12 صنف</span><em>9,480.00 <small>ج.م</small></em></div>
-            <div class="pc-actions"><i class="on">تأكيد</i><i>تعديل</i></div>
-          </div>
-          <div class="ly-piece ly-photo" style="left: 4%; top: 60%; width: 32%; height: 34%"><img src="assets/img/photo-f139907477-960.webp" alt="" loading="eager" decoding="async" style="object-position:50% 50%" data-source="stand-in" data-subject="stacked cartons"></div>
-          <div class="ly-piece pc-stock" style="left: 58%; top: 10%; width: 38%">
-            <b>المخزون</b>
-            <div class="pc-line"><span>كراسة 40 ورقة</span><em>120 متاح</em></div>
-            <div class="pc-line"><span>محجوز لطلبات</span><em>80</em></div>
-          </div>
-          <div class="ly-piece pc-chat" style="left: 40%; top: 58%; width: 56%">
-            <span class="pc-from">مكتبة النور</span>
-            <p>تم تأكيد طلبك رقم 1042 بإجمالي 9,480.00 ج.م. هنبلغك لما يخرج للتوصيل.</p>
+
+          <div class="hv-msg">
+            <span class="hv-msg__from">من رقم متجرك على واتساب</span>
+            <p>تم تأكيد طلبك رقم 1042 بإجمالي 9,480.00 ج.م.</p>
             <small dir="ltr">10:24 ✓✓</small>
-          </div>
-        </div>
-        <div class="ly-collage__set" aria-hidden="true">
-          <div class="ly-piece pc-balance" style="left: 4%; top: 10%; width: 50%">
-            <span class="pc-tag">مكتبة الفجر</span>
-            <div class="pc-big">4,250.00 <small>ج.م</small></div>
-            <small class="pc-muted">مستحق من حد 10,000.00 ج.م</small>
-            <div class="pc-bar"><i style="width: 42.5%"></i></div>
-          </div>
-          <div class="ly-piece pc-statement" style="left: 4%; top: 58%; width: 44%">
-            <b>كشف حساب</b>
-            <div class="pc-line"><span>طلب #1042</span><em>9,480.00</em></div>
-            <div class="pc-line"><span>تحصيل كاش</span><em>− 5,230.00</em></div>
-          </div>
-          <div class="ly-piece ly-photo" style="left: 52%; top: 4%; width: 44%; height: 26%"><img src="assets/img/photo-f2915474-960.webp" alt="" loading="eager" decoding="async" style="object-position:50% 50%" data-source="stand-in" data-subject="colouring pencils"></div>
-          <div class="ly-piece pc-pay" style="left: 52%; top: 34%; width: 44%">
-            <b>تحصيل جديد</b>
-            <div class="pc-line"><span>InstaPay</span><em>2,000.00 <small>ج.م</small></em></div>
-            <div class="pc-line"><span>رقم العملية</span><em dir="ltr">IP-77310</em></div>
           </div>
         </div>
       </div>
@@ -179,62 +151,44 @@
         <h2 id="orders-h" class="span-5">لوحة الطلبات اللي بتشتغل عليها كل يوم</h2>
         <p class="span-6 start-7 muted t-lead-sm">الطلبات على جنب، والطلب المفتوح قدامك بأصنافه وعنوانه. النقص في المخزون بيظهر قبل ما تأكد، والكمية المحجوزة ما بتتباعش مرتين. <a class="link" href="#start">إزاي بتبدأ</a></p>
       </div>
-      <div class="ui app fill" role="img" aria-label="لوحة الطلبات: قائمة طلبات المكتبات، وطلب رقم 1042 مفتوح بأصنافه وأزرار الحالة">
-        <div class="app__pane app__pane--list">
-          <div class="ui ui-panel ui-win" data-ui="window" data-open="جديد" data-work="بيتجهز" data-done="اتوصل">
-            <div class="ui-win__bar">
-              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="ui-win__crumb">الطلبات <i>/</i> <b>الكل</b></span>
-              <span class="ui-spacer"></span>
-              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">بحث</span></span>
-            </div>
-            <div class="ui-win__body">
-              <nav class="ui-win__side" aria-hidden="true">
-                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>الكل<em>38</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>جديد<em>2</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3 4.5h10v8H3z"/><path d="M3 7h10"/></svg>بيتجهز<em>2</em></span>
-                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>اتوصل</span>
-                <span class="ui-win__label">العملاء</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>آجل متأخر</span>
-                <span class="ui-win__nav"><span class="ui-win__hash">#</span>مرتجعات</span>
-              </nav>
-              <div class="ui-win__main">
-                <div class="ui-win__cols" aria-hidden="true"><span>العميل</span><span>الطلب</span><span>الحالة</span><span>من</span></div>
-                <ul class="ui-win__rows">
-                  <li class="ui-win__row is-sel" data-row><span class="ui-avatar" data-tone="1">ف</span><span class="ui-win__who">مكتبة الفجر</span><span class="ui-win__sub">#1042 · 12 صنف</span><span class="ui-win__st" data-st>جديد</span><span class="ui-win__age">2د</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">ر</span><span class="ui-win__who">مكتبة الرحاب</span><span class="ui-win__sub">#1041 · 7 أصناف</span><span class="ui-win__st" data-st>جديد</span><span class="ui-win__age">9د</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">س</span><span class="ui-win__who">دار السلام</span><span class="ui-win__sub">#1040 · 31 صنف</span><span class="ui-win__st is-you" data-st>بيتجهز</span><span class="ui-win__age">25د</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">ن</span><span class="ui-win__who">مكتبة النيل</span><span class="ui-win__sub">#1039 · شنطة الصف التالت</span><span class="ui-win__st is-you" data-st>بيتجهز</span><span class="ui-win__age">40د</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">م</span><span class="ui-win__who">مكتبة المعرفة</span><span class="ui-win__sub">#1038 · 4 أصناف</span><span class="ui-win__st is-done" data-st>اتوصل</span><span class="ui-win__age">1س</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">ه</span><span class="ui-win__who">مكتبة الهدى</span><span class="ui-win__sub">#1037 · 18 صنف</span><span class="ui-win__st is-done" data-st>اتوصل</span><span class="ui-win__age">2س</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">ق</span><span class="ui-win__who">مكتبة القلم</span><span class="ui-win__sub">#1036 · 9 أصناف</span><span class="ui-win__st is-done" data-st>اتوصل</span><span class="ui-win__age">3س</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">ع</span><span class="ui-win__who">مكتبة العلم</span><span class="ui-win__sub">#1035 · 22 صنف</span><span class="ui-win__st is-done" data-st>اتوصل</span><span class="ui-win__age">4س</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">ب</span><span class="ui-win__who">مكتبة البيان</span><span class="ui-win__sub">#1034 · 6 أصناف</span><span class="ui-win__st is-done" data-st>اتوصل</span><span class="ui-win__age">5س</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">ش</span><span class="ui-win__who">مكتبة الشروق</span><span class="ui-win__sub">#1033 · 14 صنف</span><span class="ui-win__st is-done" data-st>اتوصل</span><span class="ui-win__age">6س</span></li>
-                </ul>
-              </div>
-            </div>
+      <div class="viz-board ord-board" data-viz data-confirm-loop data-ui-pause-host>
+        <p class="sr-only">لوحة الطلبات: طلبات المكتبات بحالاتها، 2 جديد و2 بيتجهز. طلب 1042 من مكتبة الفجر مفتوح: 5 أصناف بإجمالي 9,480.00 ج.م، الدفع آجل 30 يوم، وكراسة 40 ورقة مطلوب منها 200 والمتاح 120.</p>
+        <div class="ord-stage" aria-hidden="true">
+          <div class="viz-bar">
+            <span class="viz-crumb">لوحة التحكم<i>/</i><b>الطلبات</b></span>
+            <span class="viz-seg"><span class="is-on">الكل 38</span><span>جديد 2</span><span>بيتجهز 2</span><span>اتوصل</span></span>
+            <span class="viz-bar__end"><span class="viz-chip ord-search"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>ابحث برقم الطلب</span></span>
           </div>
-        </div>
-        <div class="app__pane app__pane--open">
-          <div class="ui ui-panel od">
-            <div class="od__head">
-              <div><b dir="ltr">#1042</b><span>مكتبة الفجر · المنصورة</span></div>
-              <div class="od__btns"><i class="od__btn od__btn--main">تأكيد</i><i class="od__btn">خرج للتوصيل</i><i class="od__btn">تم التوصيل</i></div>
+          <div class="viz-grid">
+            <div class="viz-card ord-list" style="--span:5;--i:0">
+              <ul class="ord-rows">
+                <li class="ord-row is-sel is-lead" style="--j:0"><span class="ui-avatar" data-tone="1">ف</span><div><b>مكتبة الفجر</b><small><bdi dir="ltr">#1042</bdi> · 5 أصناف</small></div><em>9,480.00</em><span class="ord-st"><i class="st st--new"><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="2.4" class="fill"/></svg>جديد</i><i class="st st--ok"><svg viewBox="0 0 12 12"><path d="m2.5 6.3 2.3 2.3 4.7-4.9"/></svg>اتأكد</i></span><time>2د</time></li>
+                <li class="ord-row" style="--j:1"><span class="ui-avatar" data-tone="3">ر</span><div><b>مكتبة الرحاب</b><small><bdi dir="ltr">#1041</bdi> · 7 أصناف</small></div><em>2,860.00</em><span class="ord-st"><i class="st st--new"><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="2.4" class="fill"/></svg>جديد</i></span><time>9د</time></li>
+                <li class="ord-row" style="--j:2"><span class="ui-avatar" data-tone="4">س</span><div><b>دار السلام</b><small><bdi dir="ltr">#1040</bdi> · 31 صنف</small></div><em>14,325.50</em><span class="ord-st"><i class="st st--work"><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="3.6"/><path d="M6 2.4a3.6 3.6 0 0 1 0 7.2z" class="fill"/></svg>بيتجهز</i></span><time>25د</time></li>
+                <li class="ord-row" style="--j:3"><span class="ui-avatar" data-tone="2">ن</span><div><b>مكتبة النيل</b><small><bdi dir="ltr">#1039</bdi> · شنطة الصف التالت</small></div><em>6,740.00</em><span class="ord-st"><i class="st st--work"><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="3.6"/><path d="M6 2.4a3.6 3.6 0 0 1 0 7.2z" class="fill"/></svg>بيتجهز</i></span><time>40د</time></li>
+                <li class="ord-row" style="--j:4"><span class="ui-avatar" data-tone="5">م</span><div><b>مكتبة المعرفة</b><small><bdi dir="ltr">#1038</bdi> · 4 أصناف</small></div><em>1,215.00</em><span class="ord-st"><i class="st st--done"><svg viewBox="0 0 12 12"><path d="m2.5 6.3 2.3 2.3 4.7-4.9"/></svg>اتوصل</i></span><time>1س</time></li>
+                <li class="ord-row" style="--j:5"><span class="ui-avatar" data-tone="1">ه</span><div><b>مكتبة الهدى</b><small><bdi dir="ltr">#1037</bdi> · 18 صنف</small></div><em>8,930.00</em><span class="ord-st"><i class="st st--done"><svg viewBox="0 0 12 12"><path d="m2.5 6.3 2.3 2.3 4.7-4.9"/></svg>اتوصل</i></span><time>2س</time></li>
+              </ul>
             </div>
-            <div class="od__addr">التوصيل: شارع الجمهورية، المنصورة · الدفع آجل، 30 يوم</div>
-            <table class="od__lines">
-              <thead><tr><th>الصنف</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr></thead>
-              <tbody>
-                <tr><td>الأضواء علوم، الصف الرابع</td><td>50</td><td>80.00</td><td>4,000.00</td></tr>
-                <tr><td>الأضواء رياضيات، الصف الرابع</td><td>40</td><td>82.00</td><td>3,280.00</td></tr>
-                <tr class="od__short"><td>كراسة 40 ورقة مسطر <em>متاح 120 من 200</em></td><td>200</td><td>6.50</td><td>1,300.00</td></tr>
-                <tr><td>قلم جاف أزرق، علبة 50</td><td>10</td><td>45.00</td><td>450.00</td></tr>
-                <tr><td>ألوان خشب 12 لون</td><td>15</td><td>30.00</td><td>450.00</td></tr>
-                <tr><td>مسطرة 30 سم</td><td>0</td><td>—</td><td>—</td></tr>
-              </tbody>
-            </table>
-            <div class="od__total"><span>الإجمالي</span><b>9,480.00 <small>ج.م</small></b></div>
+            <div class="viz-card ord-open" style="--span:7;--i:1">
+              <div class="ord-head">
+                <div class="ord-who"><span class="ui-avatar" data-tone="1">ف</span><div><b><bdi dir="ltr">#1042</bdi></b><small>مكتبة الفجر · المنصورة · من دقيقتين</small></div></div>
+                <div class="ord-btns"><span class="ord-btn is-main"><i class="ord-btn__go">تأكيد</i><i class="ord-btn__done"><svg viewBox="0 0 12 12"><path d="m2.5 6.3 2.3 2.3 4.7-4.9"/></svg>اتأكد</i></span><span class="ord-btn">خرج للتوصيل</span><span class="ord-btn">تم التوصيل</span></div>
+              </div>
+              <ol class="ord-steps"><li>جديد</li><li>اتأكد</li><li>بيتجهز</li><li>خرج للتوصيل</li><li>اتوصل</li></ol>
+              <p class="ord-meta"><span>التوصيل: شارع الجمهورية، المنصورة</span><span>الدفع آجل، 30 يوم</span></p>
+              <table class="ord-lines">
+                <thead><tr><th>الصنف</th><th>الكمية</th><th class="ord-price">السعر</th><th>الإجمالي</th></tr></thead>
+                <tbody>
+                  <tr style="--j:0"><td><span class="ord-name">الأضواء علوم، الصف الرابع</span></td><td>50</td><td class="ord-price">80.00</td><td>4,000.00</td></tr>
+                  <tr style="--j:1"><td><span class="ord-name">الأضواء رياضيات، الصف الرابع</span></td><td>40</td><td class="ord-price">82.00</td><td>3,280.00</td></tr>
+                  <tr class="is-short" style="--j:2"><td><span class="ord-name">كراسة 40 ورقة مسطر</span><span class="ord-short"><span class="meter" style="--v:60%;--j:3"><i></i></span><small>متاح 120 من 200</small><b class="ord-flag">ناقص 80</b></span></td><td>200</td><td class="ord-price">6.50</td><td>1,300.00</td></tr>
+                  <tr style="--j:3"><td><span class="ord-name">قلم جاف أزرق، علبة 50</span></td><td>10</td><td class="ord-price">45.00</td><td>450.00</td></tr>
+                  <tr style="--j:4"><td><span class="ord-name">ألوان خشب 12 لون</span></td><td>15</td><td class="ord-price">30.00</td><td>450.00</td></tr>
+                </tbody>
+              </table>
+              <div class="ord-total"><span>الإجمالي · 5 أصناف</span><b><span data-count="9480" data-delay="500">9,480.00</span> <small>ج.م</small></b></div>
+            </div>
           </div>
         </div>
       </div>
@@ -254,10 +208,120 @@
         <h2 id="reports-h" class="span-5">تقارير ورسوم بيانية للمبيعات والأرباح</h2>
         <p class="span-6 start-7 muted t-lead-sm">صافي المبيعات يوم بيوم قدام الفترة اللي قبلها، والمبيعات حسب القسم ومجموعة العملاء. التقارير بتتحسب من الطلبات اللي اتسلمت، وتقدر تصدّرها ملف CSV.</p>
       </div>
-      <figure class="shot">
-        <div class="shot__bar" aria-hidden="true"><span class="ui-dots"><i></i><i></i><i></i></span><span class="shot__url" dir="ltr">alnoor.belgomla.app/dashboard/reports</span></div>
-        <img src="assets/shots/dash-chart.png" width="2272" height="824" alt="تقرير المبيعات في لوحة التحكم: رسم صافي المبيعات يوم بيوم مقارنة بالفترة السابقة" loading="lazy" decoding="async" data-source="client" data-subject="dashboard reports screen">
-      </figure>
+      <div class="viz-board" data-viz>
+        <div class="viz-bar" aria-hidden="true">
+          <span class="viz-crumb">التقارير<i>/</i><b>المبيعات</b></span>
+          <span class="viz-seg"><span>هذا الأسبوع</span><span>هذا الشهر</span><span>هذا الموسم</span></span>
+          <span class="viz-range">من 23 أكتوبر إلى 21 نوفمبر 2026</span>
+          <span class="viz-bar__end"><span class="viz-live">آخر تحديث 3:16 م</span><span class="viz-chip"><svg viewBox="0 0 16 16"><path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>ملف CSV</span></span>
+        </div>
+        <div class="viz-grid">
+          <figure class="viz-card" style="--span:8;--i:0">
+            <figcaption class="viz-head">
+              <div><h3 class="viz-title">صافي المبيعات مقارنة بالفترة السابقة</h3><p class="viz-sub">الطلبات المسلّمة ناقص المرتجعات، بتوقيت القاهرة.</p></div>
+              <ul class="viz-legend"><li><i class="k k--cur"></i>الفترة الحالية</li><li><i class="k k--prev"></i>الفترة السابقة</li></ul>
+            </figcaption>
+            <div class="lc" data-lc data-max="75000" tabindex="0" role="group" aria-label="رسم صافي المبيعات يوم بيوم من 23 أكتوبر إلى 21 نوفمبر 2026 مع الفترة السابقة. الأسهم بتنقل بين الأيام، والأرقام كلها في الجدول بعد الرسم.">
+              <div class="lc__y" aria-hidden="true"><span style="--y:0%">0</span><span style="--y:33.333%">25K</span><span style="--y:66.667%">50K</span><span style="--y:100%">75K</span></div>
+              <div class="lc__plot" aria-hidden="true">
+                <svg class="lc__grid" viewBox="0 0 1000 300" preserveAspectRatio="none"><line x1="0" x2="1000" y1="0.5" y2="0.5"/><line x1="0" x2="1000" y1="100" y2="100"/><line x1="0" x2="1000" y1="200" y2="200"/><line class="is-base" x1="0" x2="1000" y1="299.5" y2="299.5"/></svg>
+                <svg class="lc__prev" viewBox="0 0 1000 300" preserveAspectRatio="none"><path d="M1000 184.4C988.51 184.07 977.01 183.40 965.52 183.4C954.03 183.40 942.52 300.00 931.03 300C919.54 300.00 908.04 300.00 896.55 300C885.06 300.00 873.56 300.00 862.07 300C850.58 300.00 839.08 219.40 827.59 219.4C816.10 219.40 804.59 300.00 793.1 300C781.61 300.00 770.11 209.60 758.62 209.6C747.13 209.60 735.63 300.00 724.14 300C712.65 300.00 701.15 300.00 689.66 300C678.17 300.00 666.66 251.40 655.17 251.4C643.68 251.40 632.18 300.00 620.69 300C609.20 300.00 597.70 177.60 586.21 177.6C574.72 177.60 563.21 238.40 551.72 238.4C540.23 238.40 528.73 196.40 517.24 196.4C505.75 196.40 494.25 300.00 482.76 300C471.27 300.00 459.77 300.00 448.28 300C436.79 300.00 425.28 300.00 413.79 300C402.30 300.00 390.80 300.00 379.31 300C367.82 300.00 356.32 300.00 344.83 300C333.34 300.00 321.83 224.67 310.34 202.8C298.85 180.93 287.35 183.87 275.86 168.8C264.37 153.73 252.87 112.40 241.38 112.4C229.89 112.40 218.39 300.00 206.9 300C195.41 300.00 183.90 250.27 172.41 228.8C160.92 207.33 149.42 171.20 137.93 171.2C126.44 171.20 114.94 300.00 103.45 300C91.96 300.00 80.46 235.60 68.97 235.6C57.48 235.60 45.97 300.00 34.48 300C22.99 300.00 11.49 253.44 0 230.16"/></svg>
+                <svg class="lc__cur" viewBox="0 0 1000 300" preserveAspectRatio="none"><defs><linearGradient id="lc-wash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--v-cur);stop-opacity:.18"/><stop offset="1" style="stop-color:var(--v-cur);stop-opacity:0"/></linearGradient></defs><path class="lc__area" d="M1000 220.61C988.51 211.86 977.01 194.35 965.52 194.35C954.03 194.35 942.52 300.00 931.03 300C919.54 300.00 908.04 266.85 896.55 253.57C885.06 240.29 873.56 220.32 862.07 220.32C850.58 220.32 839.08 300.00 827.59 300C816.10 300.00 804.59 142.36 793.1 142.36C781.61 142.36 770.11 184.46 758.62 210.73C747.13 237.00 735.63 300.00 724.14 300C712.65 300.00 701.15 300.00 689.66 300C678.17 300.00 666.66 207.58 655.17 207.58C643.68 207.58 632.18 225.72 620.69 241.12C609.20 256.52 597.70 300.00 586.21 300C574.72 300.00 563.21 248.85 551.72 235.04C540.23 221.23 528.73 221.22 517.24 217.16C505.75 213.09 494.25 210.65 482.76 210.65C471.27 210.65 459.77 300.00 448.28 300C436.79 300.00 425.28 300.00 413.79 300C402.30 300.00 390.80 300.00 379.31 300C367.82 300.00 356.32 300.00 344.83 300C333.34 300.00 321.83 280.34 310.34 232.38C298.85 184.42 287.35 12.24 275.86 12.24C264.37 12.24 252.87 57.56 241.38 105.52C229.89 153.48 218.39 300.00 206.9 300C195.41 300.00 183.90 127.27 172.41 127.27C160.92 127.27 149.42 300.00 137.93 300C126.44 300.00 114.94 300.00 103.45 300C91.96 300.00 80.46 277.56 68.97 277.56C57.48 277.56 45.97 300.00 34.48 300C22.99 300.00 11.49 274.72 0 262.08L0 300L1000 300Z"/><path class="lc__line" d="M1000 220.61C988.51 211.86 977.01 194.35 965.52 194.35C954.03 194.35 942.52 300.00 931.03 300C919.54 300.00 908.04 266.85 896.55 253.57C885.06 240.29 873.56 220.32 862.07 220.32C850.58 220.32 839.08 300.00 827.59 300C816.10 300.00 804.59 142.36 793.1 142.36C781.61 142.36 770.11 184.46 758.62 210.73C747.13 237.00 735.63 300.00 724.14 300C712.65 300.00 701.15 300.00 689.66 300C678.17 300.00 666.66 207.58 655.17 207.58C643.68 207.58 632.18 225.72 620.69 241.12C609.20 256.52 597.70 300.00 586.21 300C574.72 300.00 563.21 248.85 551.72 235.04C540.23 221.23 528.73 221.22 517.24 217.16C505.75 213.09 494.25 210.65 482.76 210.65C471.27 210.65 459.77 300.00 448.28 300C436.79 300.00 425.28 300.00 413.79 300C402.30 300.00 390.80 300.00 379.31 300C367.82 300.00 356.32 300.00 344.83 300C333.34 300.00 321.83 280.34 310.34 232.38C298.85 184.42 287.35 12.24 275.86 12.24C264.37 12.24 252.87 57.56 241.38 105.52C229.89 153.48 218.39 300.00 206.9 300C195.41 300.00 183.90 127.27 172.41 127.27C160.92 127.27 149.42 300.00 137.93 300C126.44 300.00 114.94 300.00 103.45 300C91.96 300.00 80.46 277.56 68.97 277.56C57.48 277.56 45.97 300.00 34.48 300C22.99 300.00 11.49 274.72 0 262.08"/></svg>
+                <span class="lc__dot lc__dot--peak" style="--x:27.586%;--y:4.08%"></span>
+                <span class="lc__note" style="--x:27.586%;--y:4.08%"><small>أعلى يوم · 13 نوفمبر</small><b>71,940.00 ج.م</b></span>
+                <span class="lc__dot lc__dot--end" style="--x:0%;--y:87.36%"></span>
+              </div>
+              <div class="lc__x" aria-hidden="true"><span style="--x:100%">23 أكتوبر</span><span style="--x:79.31%">29 أكتوبر</span><span style="--x:58.621%">4 نوفمبر</span><span style="--x:37.931%">10 نوفمبر</span><span style="--x:17.241%">16 نوفمبر</span><span style="--x:0%">21 نوفمبر</span></div>
+              <script type="application/json">{"d":["23 أكتوبر","24 أكتوبر","25 أكتوبر","26 أكتوبر","27 أكتوبر","28 أكتوبر","29 أكتوبر","30 أكتوبر","31 أكتوبر","1 نوفمبر","2 نوفمبر","3 نوفمبر","4 نوفمبر","5 نوفمبر","6 نوفمبر","7 نوفمبر","8 نوفمبر","9 نوفمبر","10 نوفمبر","11 نوفمبر","12 نوفمبر","13 نوفمبر","14 نوفمبر","15 نوفمبر","16 نوفمبر","17 نوفمبر","18 نوفمبر","19 نوفمبر","20 نوفمبر","21 نوفمبر"],"pd":["23 سبتمبر","24 سبتمبر","25 سبتمبر","26 سبتمبر","27 سبتمبر","28 سبتمبر","29 سبتمبر","30 سبتمبر","1 أكتوبر","2 أكتوبر","3 أكتوبر","4 أكتوبر","5 أكتوبر","6 أكتوبر","7 أكتوبر","8 أكتوبر","9 أكتوبر","10 أكتوبر","11 أكتوبر","12 أكتوبر","13 أكتوبر","14 أكتوبر","15 أكتوبر","16 أكتوبر","17 أكتوبر","18 أكتوبر","19 أكتوبر","20 أكتوبر","21 أكتوبر","22 أكتوبر"],"c":[19846.5,26412,0,11608.25,19920,0,39410.4,22318,0,0,23105.75,14720,0,16240.5,20711,22336.6,0,0,0,0,16905,71940,48620,0,43183.06,0,0,5610,0,9480],"p":[28900,29150,0,0,0,20150,0,22600,0,0,12150,0,30600,15400,25900,0,0,0,0,0,24300,32800,46900,0,17800,32200,0,16100,0,17459.18]}</script>
+            </div>
+            <div class="sr-only"><table><caption>صافي المبيعات يوم بيوم بالجنيه، والفترة السابقة من 23 سبتمبر إلى 22 أكتوبر</caption><thead><tr><th scope="col">اليوم</th><th scope="col">الفترة الحالية</th><th scope="col">الفترة السابقة</th></tr></thead><tbody><tr><th scope="row">23 أكتوبر</th><td>19,846.50</td><td>28,900.00</td></tr>
+<tr><th scope="row">24 أكتوبر</th><td>26,412.00</td><td>29,150.00</td></tr>
+<tr><th scope="row">25 أكتوبر</th><td>0.00</td><td>0.00</td></tr>
+<tr><th scope="row">26 أكتوبر</th><td>11,608.25</td><td>0.00</td></tr>
+<tr><th scope="row">27 أكتوبر</th><td>19,920.00</td><td>0.00</td></tr>
+<tr><th scope="row">28 أكتوبر</th><td>0.00</td><td>20,150.00</td></tr>
+<tr><th scope="row">29 أكتوبر</th><td>39,410.40</td><td>0.00</td></tr>
+<tr><th scope="row">30 أكتوبر</th><td>22,318.00</td><td>22,600.00</td></tr>
+<tr><th scope="row">31 أكتوبر</th><td>0.00</td><td>0.00</td></tr>
+<tr><th scope="row">1 نوفمبر</th><td>0.00</td><td>0.00</td></tr>
+<tr><th scope="row">2 نوفمبر</th><td>23,105.75</td><td>12,150.00</td></tr>
+<tr><th scope="row">3 نوفمبر</th><td>14,720.00</td><td>0.00</td></tr>
+<tr><th scope="row">4 نوفمبر</th><td>0.00</td><td>30,600.00</td></tr>
+<tr><th scope="row">5 نوفمبر</th><td>16,240.50</td><td>15,400.00</td></tr>
+<tr><th scope="row">6 نوفمبر</th><td>20,711.00</td><td>25,900.00</td></tr>
+<tr><th scope="row">7 نوفمبر</th><td>22,336.60</td><td>0.00</td></tr>
+<tr><th scope="row">8 نوفمبر</th><td>0.00</td><td>0.00</td></tr>
+<tr><th scope="row">9 نوفمبر</th><td>0.00</td><td>0.00</td></tr>
+<tr><th scope="row">10 نوفمبر</th><td>0.00</td><td>0.00</td></tr>
+<tr><th scope="row">11 نوفمبر</th><td>0.00</td><td>0.00</td></tr>
+<tr><th scope="row">12 نوفمبر</th><td>16,905.00</td><td>24,300.00</td></tr>
+<tr><th scope="row">13 نوفمبر</th><td>71,940.00</td><td>32,800.00</td></tr>
+<tr><th scope="row">14 نوفمبر</th><td>48,620.00</td><td>46,900.00</td></tr>
+<tr><th scope="row">15 نوفمبر</th><td>0.00</td><td>0.00</td></tr>
+<tr><th scope="row">16 نوفمبر</th><td>43,183.06</td><td>17,800.00</td></tr>
+<tr><th scope="row">17 نوفمبر</th><td>0.00</td><td>32,200.00</td></tr>
+<tr><th scope="row">18 نوفمبر</th><td>0.00</td><td>0.00</td></tr>
+<tr><th scope="row">19 نوفمبر</th><td>5,610.00</td><td>16,100.00</td></tr>
+<tr><th scope="row">20 نوفمبر</th><td>0.00</td><td>0.00</td></tr>
+<tr><th scope="row">21 نوفمبر</th><td>9,480.00</td><td>17,459.18</td></tr></tbody></table></div>
+          </figure>
+          <div class="viz-stack" style="--span:4">
+            <article class="viz-card" style="--i:1">
+              <p class="viz-label">صافي المبيعات</p>
+              <p class="viz-fig"><span data-count="432367.06">432,367.06</span><small>ج.م</small></p>
+              <p class="viz-delta is-up"><b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2.5M2.8 5.5 6 2.3l3.2 3.2"/></svg><bdi dir="ltr">+16.1%</bdi></b>عن الفترة السابقة</p>
+              <dl class="viz-calc">
+                <div><dt>المبيعات</dt><dd>436,715.76</dd></div>
+                <div><dt>الخصومات</dt><dd><bdi dir="ltr">− 135.02</bdi></dd></div>
+                <div><dt>المرتجعات</dt><dd><bdi dir="ltr">− 4,213.68</bdi></dd></div>
+              </dl>
+            </article>
+            <div class="viz-pair">
+              <article class="viz-card" style="--i:2">
+                <p class="viz-label">عدد الطلبات</p>
+                <p class="viz-fig viz-fig--md"><span data-count="31" data-dec="0">31</span></p>
+                <p class="viz-delta is-up"><b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2.5M2.8 5.5 6 2.3l3.2 3.2"/></svg><bdi dir="ltr">+55%</bdi></b></p>
+              </article>
+              <article class="viz-card" style="--i:3">
+                <p class="viz-label">متوسط الطلب</p>
+                <p class="viz-fig viz-fig--md"><span data-count="14083.25">14,083.25</span></p>
+                <p class="viz-delta is-down"><b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2v7.5M2.8 6.5 6 9.7l3.2-3.2"/></svg><bdi dir="ltr">−24.6%</bdi></b></p>
+              </article>
+            </div>
+          </div>
+          <figure class="viz-card" data-dist style="--span:7;--i:4">
+            <figcaption class="viz-head">
+              <div><h3 class="viz-title">صافي المبيعات حسب</h3><p class="viz-sub">نفس الفترة ونفس الطلبات المسلّمة.</p></div>
+              <div class="viz-toggle" role="group" aria-label="التوزيع"><button type="button" data-set-btn="sec" aria-pressed="true">نوع القسم</button><button type="button" data-set-btn="grp" aria-pressed="false">مجموعة العملاء</button></div>
+            </figcaption>
+            <ol class="rb" data-set="sec" aria-label="حسب نوع القسم">
+              <li style="--v:100%;--j:0"><span class="rb__name">كتب خارجية</span><b class="rb__val">268,067.58</b><span class="rb__pct">62%</span><span class="rb__bar" aria-hidden="true"><i></i></span></li>
+              <li style="--v:33.87%;--j:1"><span class="rb__name">أدوات مكتبية</span><b class="rb__val">90,797.08</b><span class="rb__pct">21%</span><span class="rb__bar" aria-hidden="true"><i></i></span></li>
+              <li style="--v:17.74%;--j:2"><span class="rb__name">كراسات وكشاكيل</span><b class="rb__val">47,560.38</b><span class="rb__pct">11%</span><span class="rb__bar" aria-hidden="true"><i></i></span></li>
+              <li style="--v:9.68%;--j:3"><span class="rb__name">ألعاب</span><b class="rb__val">25,942.02</b><span class="rb__pct">6%</span><span class="rb__bar" aria-hidden="true"><i></i></span></li>
+            </ol>
+            <ol class="rb" data-set="grp" aria-label="حسب مجموعة العملاء" hidden>
+              <li style="--v:100%;--j:0"><span class="rb__name">مكتبات المدارس</span><b class="rb__val">250,772.89</b><span class="rb__pct">58%</span><span class="rb__bar" aria-hidden="true"><i></i></span></li>
+              <li style="--v:46.55%;--j:1"><span class="rb__name">مكتبات الجملة</span><b class="rb__val">116,739.11</b><span class="rb__pct">27%</span><span class="rb__bar" aria-hidden="true"><i></i></span></li>
+              <li style="--v:25.86%;--j:2"><span class="rb__name">بدون مجموعة</span><b class="rb__val">64,855.06</b><span class="rb__pct">15%</span><span class="rb__bar" aria-hidden="true"><i></i></span></li>
+            </ol>
+          </figure>
+          <figure class="viz-card" style="--span:5;--i:5">
+            <figcaption><h3 class="viz-title">نسبة التحصيل</h3><p class="viz-sub">صافي التحصيل ÷ صافي المبيعات المسلّمة في الفترة.</p></figcaption>
+            <div class="ring-row">
+              <div class="ring" style="--v:78" role="img" aria-label="نسبة التحصيل 78%">
+                <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring__track" cx="60" cy="60" r="50" pathLength="100"/><circle class="ring__arc" cx="60" cy="60" r="50" pathLength="100"/></svg>
+                <div class="ring__mid" aria-hidden="true"><b><span data-count="78" data-dec="0">78</span>%</b><small>اتحصّل</small></div>
+              </div>
+              <dl class="viz-calc">
+                <div><dt>صافي التحصيل</dt><dd>337,246.31</dd></div>
+                <div><dt>صافي المبيعات</dt><dd>432,367.06</dd></div>
+                <div class="is-sum"><dt>لسه ما اتحصّلش</dt><dd>95,120.75</dd></div>
+              </dl>
+            </div>
+          </figure>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -269,10 +333,13 @@
             <h2 id="prices-h">سعر الجملة بتاع كل عميل، من غير ما تحسبه بإيدك</h2>
             <p class="muted">اختار عميل وشوف المتجر بيعرضله إيه.</p>
           </div>
-          <div class="tabs" role="tablist" aria-label="العملاء">
-            <button class="tab" role="tab" id="t-1" aria-selected="true" aria-controls="tab-1 screen-1">مكتبة جديدة</button>
-            <button class="tab" role="tab" id="t-2" aria-selected="false" aria-controls="tab-2 screen-2">مكتبات المدارس</button>
-            <button class="tab" role="tab" id="t-3" aria-selected="false" aria-controls="tab-3 screen-3">مكتبة الفجر</button>
+          <div class="tabs-row">
+            <div class="tabs" role="tablist" aria-label="العملاء" id="pr-tabs" data-rotate="3000">
+              <button class="tab" role="tab" id="t-1" aria-selected="true" aria-controls="tab-1 screen-1">مكتبة جديدة</button>
+              <button class="tab" role="tab" id="t-2" aria-selected="false" aria-controls="tab-2 screen-2">مكتبات المدارس</button>
+              <button class="tab" role="tab" id="t-3" aria-selected="false" aria-controls="tab-3 screen-3">مكتبة الفجر</button>
+            </div>
+            <button class="tab-auto" type="button" data-rotate-toggle="pr-tabs" data-label-on="إيقاف التقليب التلقائي" data-label-off="تشغيل التقليب التلقائي" aria-label="إيقاف التقليب التلقائي" hidden><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="2.5" y="2" width="2.4" height="8" rx=".6"/><rect x="7.1" y="2" width="2.4" height="8" rx=".6"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.2v7.6L9.8 6z"/></svg></button>
           </div>
           <div class="tab-panels">
             <div role="tabpanel" id="tab-1" aria-labelledby="t-1"><p>السعر الأساسي، وكل ما الكمية تزيد السعر بينزل لوحده: من 10، ومن 50، ومن 100 نسخة.</p></div>
@@ -280,32 +347,89 @@
             <div role="tabpanel" id="tab-3" aria-labelledby="t-3" hidden><p>سعر متفق عليه لعميل واحد على صنف واحد، بيكسب على الشرائح والمجموعة.</p></div>
           </div>
         </div>
-        <div class="frame frame--split span-6 start-7">
-          <div class="stage stage--fade-br">
-            <div class="at-rise to-edge pr" id="screen-1">
-              <div class="ui ui-panel pr__card">
-                <span class="pc-tag">الأضواء علوم، الصف الرابع</span>
-                <div class="pr__row"><span>من 10 نسخ</span><b>85.00 <small>ج.م</small></b></div>
-                <div class="pr__row"><span>من 50 نسخة</span><b>80.00 <small>ج.م</small></b></div>
-                <div class="pr__row"><span>من 100 نسخة</span><b>76.00 <small>ج.م</small></b></div>
-                <div class="pr__note">حد أدنى للطلب 3,000.00 ج.م</div>
+        <div class="viz-board pr-board span-6 start-7">
+          <div class="viz-panel pr-panel" id="screen-1" data-viz role="img" aria-label="مكتبة جديدة بتشوف السعر الأساسي: 85.00 ج.م من 10 نسخ، و80.00 من 50 نسخة، و76.00 من 100 نسخة، وحد أدنى للطلب 3,000.00 ج.م">
+            <div class="viz-bar" aria-hidden="true"><span class="viz-crumb">سعر الصنف في المتجر<i>/</i><b>مكتبة جديدة</b></span></div>
+            <div class="viz-card pr-card" style="--i:0">
+              <div class="viz-head">
+                <div><p class="viz-label">كتب خارجية · الصف الرابع</p><p class="viz-title">الأضواء علوم، الترم الأول</p></div>
+                <span class="pr-who"><span class="ui-avatar" data-tone="2">ج</span>مكتبة جديدة</span>
               </div>
+              <div class="pr-price">
+                <p class="viz-fig">85.00<small>ج.م</small></p>
+                <p class="pr-price__note">من 10 نسخ، وبينزل مع الكمية</p>
+                
+              </div>
+              <div class="lc lc--mini pl">
+                <div class="lc__plot">
+                  <svg class="lc__grid" viewBox="0 0 1000 300" preserveAspectRatio="none"><line x1="0" x2="1000" y1="75" y2="75"/><line x1="0" x2="1000" y1="150" y2="150"/><line x1="0" x2="1000" y1="225" y2="225"/><line class="is-base" x1="0" x2="1000" y1="299.5" y2="299.5"/></svg>
+                  <svg class="lc__prev" viewBox="0 0 1000 300" preserveAspectRatio="none"><path d="M933.33 75.0H666.67V150.0H333.33V210.0H0.0"/></svg>
+                  <svg class="lc__cur" viewBox="0 0 1000 300" preserveAspectRatio="none"><defs><linearGradient id="pl-wash-1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--v-cur);stop-opacity:.16"/><stop offset="1" style="stop-color:var(--v-cur);stop-opacity:0"/></linearGradient></defs><path class="lc__area" d="M933.33 75.0H666.67V150.0H333.33V210.0H0.0V300H933.33Z" style="fill:url(#pl-wash-1)"/><path class="lc__line" d="M933.33 75.0H666.67V150.0H333.33V210.0H0.0"/></svg>
+                  <span class="pl__val" style="--x:80.00%;--y:25.00%">85.00</span><span class="lc__dot" style="--x:93.33%;--y:25.00%"></span><span class="pl__val" style="--x:50.00%;--y:50.00%">80.00</span><span class="lc__dot" style="--x:66.67%;--y:50.00%"></span><span class="pl__val" style="--x:16.67%;--y:70.00%">76.00</span><span class="lc__dot" style="--x:33.33%;--y:70.00%"></span>
+                </div>
+                <div class="lc__x"><span style="--x:93.33%">10 نسخ</span><span style="--x:66.67%">50</span><span style="--x:33.33%">100</span><span style="--x:0%">الكمية</span></div>
+              </div>
+              <ul class="viz-legend"><li><i class="k k--cur"></i>سعر مكتبة جديدة</li><li><i class="k k--prev"></i>السعر الأساسي</li></ul>
             </div>
-            <div class="at-rise to-edge pr" id="screen-2" hidden>
-              <div class="ui ui-panel pr__card">
-                <span class="pc-tag">الأضواء علوم، الصف الرابع</span>
-                <div class="pr__row"><span>سعر مكتبات المدارس</span><b>78.00 <small>ج.م</small></b></div>
-                <div class="pr__row"><span>من 100 نسخة</span><b>74.00 <small>ج.م</small></b></div>
-                <div class="pr__note">المجموعة: مكتبات المدارس · 14 عميل</div>
-              </div>
+            <div class="viz-card pr-rule" style="--i:1">
+              <span class="pr-rule__mark"><svg viewBox="0 0 16 16"><path d="M8.6 2.5H13.5V7.4L7.4 13.5 2.5 8.6z"/><circle cx="10.8" cy="5.2" r="1"/></svg></span>
+              <div><b>السعر الأساسي بشرايح الكمية</b><small>من 10، ومن 50، ومن 100 نسخة · حد أدنى للطلب 3,000.00 ج.م</small></div>
             </div>
-            <div class="at-rise to-edge pr" id="screen-3" hidden>
-              <div class="ui ui-panel pr__card">
-                <span class="pc-tag">الأضواء علوم، الصف الرابع</span>
-                <div class="pr__row"><span>السعر المتفق عليه</span><b>72.50 <small>ج.م</small></b></div>
-                <div class="pr__row pr__row--old"><span>بدل</span><s>80.00 ج.م</s></div>
-                <div class="pr__note">لمكتبة الفجر بس</div>
+          </div>
+          <div class="viz-panel pr-panel" id="screen-2" data-viz hidden role="img" aria-label="مكتبات المدارس بتشوف سعر المجموعة: 78.00 ج.م، و74.00 من 100 نسخة، يعني 8.2% أقل من السعر الأساسي 85.00">
+            <div class="viz-bar" aria-hidden="true"><span class="viz-crumb">سعر الصنف في المتجر<i>/</i><b>مكتبات المدارس</b></span></div>
+            <div class="viz-card pr-card" style="--i:0">
+              <div class="viz-head">
+                <div><p class="viz-label">كتب خارجية · الصف الرابع</p><p class="viz-title">الأضواء علوم، الترم الأول</p></div>
+                <span class="pr-who"><span class="ui-avatar" data-tone="4">م</span>مكتبات المدارس</span>
               </div>
+              <div class="pr-price">
+                <p class="viz-fig"><span data-count="78" data-from="85">78.00</span><small>ج.م</small></p>
+                <p class="pr-price__note">سعر المجموعة، و74.00 من 100 نسخة</p>
+                <p class="viz-delta is-flat"><b><bdi dir="ltr">−8.2%</bdi></b>عن السعر الأساسي</p>
+              </div>
+              <div class="lc lc--mini pl">
+                <div class="lc__plot">
+                  <svg class="lc__grid" viewBox="0 0 1000 300" preserveAspectRatio="none"><line x1="0" x2="1000" y1="75" y2="75"/><line x1="0" x2="1000" y1="150" y2="150"/><line x1="0" x2="1000" y1="225" y2="225"/><line class="is-base" x1="0" x2="1000" y1="299.5" y2="299.5"/></svg>
+                  <svg class="lc__prev" viewBox="0 0 1000 300" preserveAspectRatio="none"><path d="M933.33 75.0H666.67V150.0H333.33V210.0H0.0"/></svg>
+                  <svg class="lc__cur" viewBox="0 0 1000 300" preserveAspectRatio="none"><defs><linearGradient id="pl-wash-2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--v-cur);stop-opacity:.16"/><stop offset="1" style="stop-color:var(--v-cur);stop-opacity:0"/></linearGradient></defs><path class="lc__area" d="M933.33 180.0H333.33V240.0H0.0V300H933.33Z" style="fill:url(#pl-wash-2)"/><path class="lc__line" d="M933.33 180.0H333.33V240.0H0.0"/></svg>
+                  <span class="pl__val is-below" style="--x:63.33%;--y:60.00%">78.00</span><span class="lc__dot" style="--x:93.33%;--y:60.00%"></span><span class="pl__val is-below" style="--x:16.67%;--y:80.00%">74.00</span><span class="lc__dot" style="--x:33.33%;--y:80.00%"></span>
+                </div>
+                <div class="lc__x"><span style="--x:93.33%">10 نسخ</span><span style="--x:66.67%">50</span><span style="--x:33.33%">100</span><span style="--x:0%">الكمية</span></div>
+              </div>
+              <ul class="viz-legend"><li><i class="k k--cur"></i>سعر مكتبات المدارس</li><li><i class="k k--prev"></i>السعر الأساسي</li></ul>
+            </div>
+            <div class="viz-card pr-rule" style="--i:1">
+              <span class="pr-rule__mark"><svg viewBox="0 0 16 16"><path d="M8.6 2.5H13.5V7.4L7.4 13.5 2.5 8.6z"/><circle cx="10.8" cy="5.2" r="1"/></svg></span>
+              <div><b>مجموعة مكتبات المدارس</b><small>14 عميل · سعر أقل على قسم الكتب الخارجية كله</small></div>
+            </div>
+          </div>
+          <div class="viz-panel pr-panel" id="screen-3" data-viz hidden role="img" aria-label="مكتبة الفجر بتشوف سعر متفق عليه: 72.50 ج.م بدل 80.00، على الصنف ده بس">
+            <div class="viz-bar" aria-hidden="true"><span class="viz-crumb">سعر الصنف في المتجر<i>/</i><b>مكتبة الفجر</b></span></div>
+            <div class="viz-card pr-card" style="--i:0">
+              <div class="viz-head">
+                <div><p class="viz-label">كتب خارجية · الصف الرابع</p><p class="viz-title">الأضواء علوم، الترم الأول</p></div>
+                <span class="pr-who"><span class="ui-avatar" data-tone="1">ف</span>مكتبة الفجر</span>
+              </div>
+              <div class="pr-price">
+                <p class="viz-fig"><span data-count="72.5" data-from="80">72.50</span><small>ج.م</small></p>
+                <p class="pr-price__note">سعر متفق عليه على الصنف ده</p>
+                <p class="viz-delta is-flat"><b>بدل <s>80.00</s></b>لمكتبة الفجر بس</p>
+              </div>
+              <div class="lc lc--mini pl">
+                <div class="lc__plot">
+                  <svg class="lc__grid" viewBox="0 0 1000 300" preserveAspectRatio="none"><line x1="0" x2="1000" y1="75" y2="75"/><line x1="0" x2="1000" y1="150" y2="150"/><line x1="0" x2="1000" y1="225" y2="225"/><line class="is-base" x1="0" x2="1000" y1="299.5" y2="299.5"/></svg>
+                  <svg class="lc__prev" viewBox="0 0 1000 300" preserveAspectRatio="none"><path d="M933.33 75.0H666.67V150.0H333.33V210.0H0.0"/></svg>
+                  <svg class="lc__cur" viewBox="0 0 1000 300" preserveAspectRatio="none"><defs><linearGradient id="pl-wash-3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--v-cur);stop-opacity:.16"/><stop offset="1" style="stop-color:var(--v-cur);stop-opacity:0"/></linearGradient></defs><path class="lc__area" d="M933.33 262.5H0.0V300H933.33Z" style="fill:url(#pl-wash-3)"/><path class="lc__line" d="M933.33 262.5H0.0"/></svg>
+                  <span class="pl__val" style="--x:46.67%;--y:87.50%">72.50</span><span class="lc__dot" style="--x:93.33%;--y:87.50%"></span>
+                </div>
+                <div class="lc__x"><span style="--x:93.33%">10 نسخ</span><span style="--x:66.67%">50</span><span style="--x:33.33%">100</span><span style="--x:0%">الكمية</span></div>
+              </div>
+              <ul class="viz-legend"><li><i class="k k--cur"></i>سعر مكتبة الفجر</li><li><i class="k k--prev"></i>السعر الأساسي</li></ul>
+            </div>
+            <div class="viz-card pr-rule" style="--i:1">
+              <span class="pr-rule__mark"><svg viewBox="0 0 16 16"><path d="M8.6 2.5H13.5V7.4L7.4 13.5 2.5 8.6z"/><circle cx="10.8" cy="5.2" r="1"/></svg></span>
+              <div><b>سعر متفق عليه لعميل واحد</b><small>على صنف واحد، وبيكسب على الشرايح والمجموعة</small></div>
             </div>
           </div>
         </div>
@@ -316,21 +440,7 @@
   <section class="section" id="whatsapp" aria-labelledby="whatsapp-h">
     <div class="wrap">
       <div class="grid grid--top">
-        <div class="frame frame--split span-6">
-          <div class="stage stage--fade-b">
-            <div class="at-rise to-edge wa">
-              <div class="ui ui-panel wa__phone">
-                <div class="wa__head"><span class="ui-avatar" data-tone="2">ن</span><div><b>مكتبة النور</b><small>حساب تجاري</small></div></div>
-                <div class="wa__body">
-                  <p class="wa__msg">رمز التحقق في مكتبة النور: 482913<br>صالح لمدة 10 دقائق. لا تشاركه مع أحد.</p>
-                  <p class="wa__msg">تم تأكيد طلبك رقم 1042 بإجمالي 9,480.00 ج.م. هنبلغك لما يخرج للتوصيل.</p>
-                  <p class="wa__msg">طلبك رقم 1042 خرج للتوصيل وفي الطريق ليك.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="span-5 start-8">
+        <div class="span-5">
           <h2 id="whatsapp-h">رسايل الواتساب بتطلع من رقم متجرك</h2>
           <p class="t-lead-sm">بتربط واتساب المتجر من الإعدادات بمسح QR، زي WhatsApp Web. من بعدها العميل بيشوف اسم متجرك في كل رسالة.</p>
           <ul class="facts">
@@ -338,6 +448,30 @@
             <li>تأكيد الطلب وخروجه وتوصيله، وإنت بتختار الحالات</li>
             <li>دعوة عميل جديد برابط يحط منه كلمة السر</li>
           </ul>
+        </div>
+        <div class="viz-board wa-board span-6 start-7" data-viz>
+          <p class="sr-only">رسايل متجر مكتبة النور زي ما بتوصل لمكتبة الفجر على واتساب: رمز التحقق، وتأكيد طلب 1042 بإجمالي 9,480.00 ج.م، وخروجه للتوصيل. وفي إعدادات واتساب المتجر: متصل، ورسايل تأكيد الطلب وخروجه وتوصيله شغالة، ورسالة إلغاء الطلب مقفولة.</p>
+          <div class="wa-stage" aria-hidden="true">
+            <div class="viz-card wa-chat" style="--i:0">
+              <div class="wa-head"><span class="wa-logo">ن</span><div><b>مكتبة النور</b><small>حساب تجاري · رقم المتجر</small></div><span class="wa-head__on">على موبايل مكتبة الفجر</span></div>
+              <div class="wa-thread">
+                <span class="wa-day">النهارده</span>
+                <div class="wa-msg" style="--j:0"><p>رمز التحقق في مكتبة النور: <b dir="ltr">482913</b><br>صالح لمدة 10 دقائق. لا تشاركه مع أحد.</p><small><bdi dir="ltr">10:02</bdi><svg viewBox="0 0 16 10"><path d="m1 5.2 2.6 2.6L9.2 2"/><path d="m6.6 7.4.4.4L12.6 2"/></svg></small></div>
+                <div class="wa-msg" style="--j:1"><p>تم تأكيد طلبك رقم 1042 بإجمالي 9,480.00 ج.م. هنبلغك لما يخرج للتوصيل.</p><small><bdi dir="ltr">10:24</bdi><svg viewBox="0 0 16 10"><path d="m1 5.2 2.6 2.6L9.2 2"/><path d="m6.6 7.4.4.4L12.6 2"/></svg></small></div>
+                <div class="wa-msg" style="--j:2"><p>طلبك رقم 1042 خرج للتوصيل وفي الطريق ليك.</p><small><bdi dir="ltr">13:40</bdi><svg viewBox="0 0 16 10"><path d="m1 5.2 2.6 2.6L9.2 2"/><path d="m6.6 7.4.4.4L12.6 2"/></svg></small></div>
+              </div>
+            </div>
+            <div class="viz-card wa-set" style="--i:1">
+              <div class="wa-set__head"><div><b>واتساب المتجر</b><small>اتربط من الإعدادات بمسح QR</small></div><span class="viz-live">متصل</span></div>
+              <p class="viz-label">الرسايل اللي بتطلع للعميل</p>
+              <ul class="wa-set__list">
+                <li style="--j:0"><span>تأكيد الطلب</span><i class="sw is-on"></i></li>
+                <li style="--j:1"><span>خرج للتوصيل</span><i class="sw is-on"></i></li>
+                <li style="--j:2"><span>تم التوصيل</span><i class="sw is-on"></i></li>
+                <li style="--j:3"><span>إلغاء الطلب</span><i class="sw"></i></li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -378,11 +512,16 @@
             <h2 id="accounts-h">حسابات المحل: المشتريات والمصروفات والربح</h2>
             <p class="muted">نظام محاسبي صغير جوه نفس اللوحة، من غير برنامج تاني.</p>
           </div>
-          <div class="tabs" role="tablist" aria-label="الحسابات">
-            <button class="tab" role="tab" id="a-1" aria-selected="true" aria-controls="acc-1 acc-screen-1">استلام بضاعة</button>
-            <button class="tab" role="tab" id="a-2" aria-selected="false" aria-controls="acc-2 acc-screen-2">تسجيل مصروف</button>
-            <button class="tab" role="tab" id="a-3" aria-selected="false" aria-controls="acc-3 acc-screen-3">حساب الربح</button>
+          <div class="tabs-row">
+            <div class="tabs" role="tablist" aria-label="الحسابات" id="acc-tabs" data-rotate="3000">
+              <button class="tab" role="tab" id="a-1" aria-selected="true" aria-controls="acc-1 acc-screen-1">استلام بضاعة</button>
+              <button class="tab" role="tab" id="a-2" aria-selected="false" aria-controls="acc-2 acc-screen-2">تسجيل مصروف</button>
+              <button class="tab" role="tab" id="a-3" aria-selected="false" aria-controls="acc-3 acc-screen-3">حساب الربح</button>
+            </div>
+            <button class="tab-auto" type="button" data-rotate-toggle="acc-tabs" data-label-on="إيقاف التقليب التلقائي" data-label-off="تشغيل التقليب التلقائي" aria-label="إيقاف التقليب التلقائي" hidden><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="2.5" y="2" width="2.4" height="8" rx=".6"/><rect x="7.1" y="2" width="2.4" height="8" rx=".6"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.2v7.6L9.8 6z"/></svg></button>
           </div>
+        </div>
+        <div class="span-6 start-7">
           <div class="tab-panels">
             <div role="tabpanel" id="acc-1" aria-labelledby="a-1"><p>بتسجل البضاعة اللي استلمتها بسعر الشرا، والسيستم بيحسب متوسط تكلفة كل صنف. والجرد والكسر والتالف بيتسجلوا بسببهم.</p></div>
             <div role="tabpanel" id="acc-2" aria-labelledby="a-2" hidden><p>الإيجار والمرتبات والنقل والكهربا والتغليف، كل مصروف ببنده وتاريخه، وتقدر تلغيه بسبب.</p></div>
@@ -390,10 +529,129 @@
           </div>
           <p class="t-small muted acc-limit">مفيش حسابات موردين ولا أوامر شرا: بتسجل اللي وصلك وتكلفته.</p>
         </div>
-        <div class="frame frame--split span-6 start-7 acc-frame">
-          <img id="acc-screen-1" class="frame__img" src="assets/shots/dash-inventory.png" width="2880" height="1800" alt="صفحة المخزون: الرصيد والمحجوز والمتاح ومتوسط التكلفة وزر استلام بضاعة لكل صنف" loading="lazy" decoding="async" data-source="client" data-subject="inventory screen">
-          <img id="acc-screen-2" class="frame__img" src="assets/shots/dash-expenses.png" width="2880" height="1800" alt="صفحة المصروفات: كل مصروف بتاريخه وبنده ومبلغه" loading="lazy" decoding="async" data-source="client" data-subject="expenses screen" hidden>
-          <img id="acc-screen-3" class="frame__img" src="assets/shots/dash-sales.png" width="2880" height="1800" alt="تقرير المبيعات: صافي المبيعات وتكلفة البضاعة المباعة" loading="lazy" decoding="async" data-source="client" data-subject="sales report screen" hidden>
+      </div>
+      <div class="viz-board acc-board">
+        <div class="viz-panel" id="acc-screen-1" data-viz>
+          <div class="viz-bar" aria-hidden="true">
+            <span class="viz-crumb">لوحة التحكم<i>/</i><b>المخزون</b></span>
+            <span class="viz-bar__end"><span class="viz-chip viz-chip--action"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>استلام بضاعة</span></span>
+          </div>
+          <div class="viz-grid">
+            <figure class="viz-card" style="--span:7;--i:0">
+              <figcaption class="viz-head">
+                <div><h3 class="viz-title">المخزون</h3><p class="viz-sub">المحجوز لطلبات لسه ما اتسلّمتش، والمتاح هو اللي يتباع.</p></div>
+                <ul class="viz-legend"><li><i class="k k--sq"></i>محجوز</li><li><i class="k k--sq" style="--k:var(--v-rest)"></i>متاح</li></ul>
+              </figcaption>
+              <ul class="stk">
+                <li class="stk-row" style="--j:0"><b>الأضواء عربي، أولى إعدادي<code>BK-001</code></b><em>متاح <strong>1,230</strong> من 1,300</em><span class="stk-seg" aria-hidden="true"><i class="is-res" style="--v:5.38%"></i><i class="is-free"></i></span><span class="stk-meta"><span>محجوز 70</span><span>متوسط التكلفة 62.5947 ج.م</span></span></li>
+                <li class="stk-row" style="--j:1"><b>الأضواء إنجليزي، أولى إعدادي<code>BK-004</code></b><em>متاح <strong>940</strong> من 1,000</em><span class="stk-seg" aria-hidden="true"><i class="is-res" style="--v:6%"></i><i class="is-free"></i></span><span class="stk-meta"><span>محجوز 60</span><span>متوسط التكلفة 79.4138 ج.م</span></span></li>
+                <li class="stk-row" style="--j:2"><b>المعلم رياضيات، أولى إعدادي<code>BK-008</code></b><em><span class="viz-flag"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2.5v4M6 9h.01"/></svg>منخفض</span> متاح <strong>25</strong> من 825</em><span class="stk-seg" aria-hidden="true"><i class="is-res" style="--v:96.97%"></i><i class="is-free"></i></span><span class="stk-meta"><span>محجوز 800</span><span>متوسط التكلفة 102.4435 ج.م</span></span></li>
+                <li class="stk-row" style="--j:3"><b>كراسة 40 ورقة مسطر<code>NB-040</code></b><em>متاح <strong>120</strong> من 200</em><span class="stk-seg" aria-hidden="true"><i class="is-res" style="--v:40%"></i><i class="is-free"></i></span><span class="stk-meta"><span>محجوز 80</span><span>متوسط التكلفة 4.8500 ج.م</span></span></li>
+                <li class="stk-row" style="--j:4"><b>قلم جاف أزرق، علبة 50<code>PN-050</code></b><em>متاح <strong>290</strong> من 300</em><span class="stk-seg" aria-hidden="true"><i class="is-res" style="--v:3.33%"></i><i class="is-free"></i></span><span class="stk-meta"><span>محجوز 10</span><span>متوسط التكلفة 38.2000 ج.م</span></span></li>
+              </ul>
+            </figure>
+            <div class="viz-stack" style="--span:5">
+              <figure class="viz-card" style="--i:1">
+                <figcaption class="viz-head">
+                  <div><h3 class="viz-title">استلام بضاعة</h3><p class="viz-sub">الأضواء عربي، أولى إعدادي · <bdi dir="ltr">BK-001</bdi></p></div>
+                  <span class="viz-flag viz-flag--ok"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 6.3 2.3 2.3 4.7-4.9"/></svg>اتسجل</span>
+                </figcaption>
+                <div class="rcv">
+                  <p class="rcv__line"><span>الكمية</span><strong>200 قطعة</strong></p>
+                  <p class="rcv__line"><span>سعر الشرا للقطعة</span><strong>64.00 ج.م</strong></p>
+                  <div class="rcv__step">
+                    <div><small>الرصيد</small><b>1,100</b></div>
+                    <svg class="rcv__arrow" viewBox="0 0 28 12" aria-hidden="true"><path d="M2 6h23M20 1.5 25 6l-5 4.5"/></svg>
+                    <div><small>بعد الاستلام</small><b data-count="1300" data-from="1100" data-dec="0" data-delay="700">1,300</b></div>
+                  </div>
+                  <div class="rcv__step">
+                    <div><small>متوسط التكلفة</small><b>62.3392</b></div>
+                    <svg class="rcv__arrow" viewBox="0 0 28 12" aria-hidden="true"><path d="M2 6h23M20 1.5 25 6l-5 4.5"/></svg>
+                    <div><small>المتوسط الجديد</small><b data-count="62.5947" data-from="62.3392" data-dec="4" data-delay="900" data-dur="1800">62.5947</b></div>
+                  </div>
+                  <p class="rcv__formula"><bdi dir="ltr">(1,100 × 62.3392 + 200 × 64.00) ÷ 1,300</bdi></p>
+                </div>
+              </figure>
+              <figure class="viz-card" style="--i:2">
+                <figcaption><h3 class="viz-title">تسويات المخزون</h3><p class="viz-sub">كل تسوية بسببها.</p></figcaption>
+                <ul class="xp">
+                  <li class="xp-row" style="--j:0"><span class="xp-tag">كسر أو تلف</span><div><b>ألوان خشب 12 لون</b></div><em class="qty-out"><bdi dir="ltr">−6</bdi></em></li>
+                  <li class="xp-row" style="--j:1"><span class="xp-tag">جرد</span><div><b>قلم جاف أزرق، علبة 50</b></div><em class="qty-out"><bdi dir="ltr">−4</bdi></em></li>
+                  <li class="xp-row" style="--j:2"><span class="xp-tag">بضاعة وُجدت</span><div><b>مسطرة 30 سم</b></div><em class="qty-in"><bdi dir="ltr">+2</bdi></em></li>
+                </ul>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="viz-panel" id="acc-screen-2" data-viz hidden>
+          <div class="viz-bar" aria-hidden="true">
+            <span class="viz-crumb">لوحة التحكم<i>/</i><b>المصروفات</b></span>
+            <span class="viz-range">من 23 أكتوبر إلى 21 نوفمبر 2026</span>
+            <span class="viz-bar__end"><span class="viz-chip viz-chip--action"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>تسجيل مصروف</span></span>
+          </div>
+          <div class="viz-grid">
+            <figure class="viz-card" style="--span:7;--i:0">
+              <figcaption class="viz-head"><div><h3 class="viz-title">المصروفات حسب البند</h3><p class="viz-sub">اللي بيصرفه المحل عشان يشتغل. تمن البضاعة ما بيتسجلش هنا.</p></div></figcaption>
+              <p class="viz-fig"><span data-count="53500">53,500.00</span><small>ج.م</small></p>
+              <ol class="rb" aria-label="المصروفات حسب البند">
+                <li style="--v:100%;--j:0"><span class="rb__name">رواتب وأجور</span><b class="rb__val">24,000.00</b><span class="rb__pct">44.9%</span><span class="rb__bar" aria-hidden="true"><i></i></span></li>
+                <li style="--v:75%;--j:1"><span class="rb__name">إيجار</span><b class="rb__val">18,000.00</b><span class="rb__pct">33.6%</span><span class="rb__bar" aria-hidden="true"><i></i></span></li>
+                <li style="--v:26.67%;--j:2"><span class="rb__name">نقل وشحن</span><b class="rb__val">6,400.00</b><span class="rb__pct">12.0%</span><span class="rb__bar" aria-hidden="true"><i></i></span></li>
+                <li style="--v:8.75%;--j:3"><span class="rb__name">كهرباء ومياه وإنترنت</span><b class="rb__val">2,100.00</b><span class="rb__pct">3.9%</span><span class="rb__bar" aria-hidden="true"><i></i></span></li>
+                <li style="--v:7.42%;--j:4"><span class="rb__name">تغليف ومستلزمات</span><b class="rb__val">1,780.00</b><span class="rb__pct">3.3%</span><span class="rb__bar" aria-hidden="true"><i></i></span></li>
+                <li style="--v:2.67%;--j:5"><span class="rb__name">رسوم وضرائب</span><b class="rb__val">640.00</b><span class="rb__pct">1.2%</span><span class="rb__bar" aria-hidden="true"><i></i></span></li>
+                <li style="--v:2.42%;--j:6"><span class="rb__name">أخرى</span><b class="rb__val">580.00</b><span class="rb__pct">1.1%</span><span class="rb__bar" aria-hidden="true"><i></i></span></li>
+              </ol>
+            </figure>
+            <figure class="viz-card" style="--span:5;--i:1">
+              <figcaption><h3 class="viz-title">آخر المصروفات</h3><p class="viz-sub">كل مصروف ببنده وتاريخه، والإلغاء بسبب.</p></figcaption>
+              <ul class="xp">
+                <li class="xp-row is-new" style="--j:0"><time datetime="2026-11-17">17 نوفمبر</time><div><b>نقل وشحن</b><small>نقل طلبيات للمحافظات</small></div><em>490.00</em></li>
+                <li class="xp-row" style="--j:1"><time datetime="2026-11-14">14 نوفمبر</time><div><b>نقل وشحن</b><small>نقل طلبيات للمحافظات</small></div><em>600.00</em></li>
+                <li class="xp-row" style="--j:2"><time datetime="2026-11-13">13 نوفمبر</time><div><b>تغليف ومستلزمات</b><small>كراتين وشريط لاصق</small></div><em>380.00</em></li>
+                <li class="xp-row" style="--j:3"><time datetime="2026-11-10">10 نوفمبر</time><div><b>رسوم وضرائب</b><small>مصاريف الحساب البنكي</small></div><em>85.00</em></li>
+                <li class="xp-row" style="--j:4"><time datetime="2026-11-05">5 نوفمبر</time><div><b>كهرباء ومياه وإنترنت</b><small>كهربا ومياه</small></div><em>1,050.00</em></li>
+                <li class="xp-row is-void" style="--j:5"><time datetime="2026-11-03">3 نوفمبر</time><div><b>نقل وشحن</b><small>ملغي: اتسجل مرتين</small></div><em><s>350.00</s></em></li>
+              </ul>
+            </figure>
+          </div>
+        </div>
+
+        <div class="viz-panel" id="acc-screen-3" data-viz hidden>
+          <div class="viz-bar" aria-hidden="true">
+            <span class="viz-crumb">التقارير<i>/</i><b>الأرباح والخسائر</b></span>
+            <span class="viz-range">من 23 أكتوبر إلى 21 نوفمبر 2026</span>
+          </div>
+          <div class="viz-grid">
+            <figure class="viz-card" style="--span:8;--i:0">
+              <figcaption><h3 class="viz-title">من صافي المبيعات لصافي الربح</h3><p class="viz-sub">الربح على أساس التسليم مش النقد: بيشمل اللي لسه ما اتحصّلش من العملاء.</p></figcaption>
+              <div class="wf" aria-hidden="true">
+                <div class="wf__plot">
+                  <div class="wf__col" style="--b:0%;--h:100%;--j:0"><i class="wf__bar"></i><span class="wf__val"><span class="f">432,367.06</span><span class="s">432.4K</span></span><span class="wf__link" style="--top:100%"></span></div>
+                  <div class="wf__col is-minus" style="--b:26.462%;--h:73.538%;--j:1"><i class="wf__bar"></i><span class="wf__val"><bdi dir="ltr"><span class="f">− 317,952.04</span><span class="s">−318K</span></bdi></span><span class="wf__link" style="--top:26.462%"></span></div>
+                  <div class="wf__col" style="--b:0%;--h:26.462%;--j:2"><i class="wf__bar"></i><span class="wf__val"><span class="f">114,415.02</span><span class="s">114.4K</span></span><span class="wf__link" style="--top:26.462%"></span></div>
+                  <div class="wf__col is-minus" style="--b:14.089%;--h:12.374%;--j:3"><i class="wf__bar"></i><span class="wf__val"><bdi dir="ltr"><span class="f">− 53,500.00</span><span class="s">−53.5K</span></bdi></span><span class="wf__link" style="--top:14.089%"></span></div>
+                  <div class="wf__col is-minus" style="--b:13.802%;--h:0.287%;--j:4"><i class="wf__bar"></i><span class="wf__val"><bdi dir="ltr"><span class="f">− 1,240.00</span><span class="s">−1.2K</span></bdi></span><span class="wf__link" style="--top:13.802%"></span></div>
+                  <div class="wf__col is-net" style="--b:0%;--h:13.802%;--j:5"><i class="wf__bar"></i><span class="wf__val"><span class="f">59,675.02</span><span class="s">59.7K</span></span></div>
+                </div>
+                <div class="wf__names"><span class="is-key">صافي المبيعات</span><span>تكلفة البضاعة المباعة</span><span class="is-key">مجمل الربح</span><span>المصروفات</span><span>خسائر المخزون</span><span class="is-key">صافي الربح</span></div>
+              </div>
+              <div class="sr-only"><table><caption>الأرباح والخسائر بالجنيه</caption><tbody><tr><th scope="row">صافي المبيعات</th><td>432,367.06</td></tr><tr><th scope="row">تكلفة البضاعة المباعة</th><td>− 317,952.04</td></tr><tr><th scope="row">مجمل الربح</th><td>114,415.02</td></tr><tr><th scope="row">المصروفات</th><td>− 53,500.00</td></tr><tr><th scope="row">خسائر المخزون</th><td>− 1,240.00</td></tr><tr><th scope="row">صافي الربح</th><td>59,675.02</td></tr></tbody></table></div>
+            </figure>
+            <figure class="viz-card" style="--span:4;--i:1">
+              <figcaption><h3 class="viz-title">هامش صافي الربح</h3><p class="viz-sub">صافي الربح ÷ صافي المبيعات.</p></figcaption>
+              <div class="ring" style="--v:13.8" role="img" aria-label="هامش صافي الربح 13.8%، صافي الربح 59,675.02 ج.م">
+                <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring__track" cx="60" cy="60" r="50" pathLength="100"/><circle class="ring__arc" cx="60" cy="60" r="50" pathLength="100"/></svg>
+                <div class="ring__mid" aria-hidden="true"><b><span data-count="13.8" data-dec="1">13.8</span>%</b><small>59,675.02 ج.م</small></div>
+              </div>
+              <dl class="viz-calc">
+                <div><dt>مجمل الربح</dt><dd>114,415.02</dd></div>
+                <div><dt>هامش مجمل الربح</dt><dd>26.5%</dd></div>
+              </dl>
+              <div class="meter" style="--v:26.5%;--j:2" aria-hidden="true"><i></i></div>
+            </figure>
+          </div>
         </div>
       </div>
     </div>
@@ -402,25 +660,47 @@
   <section class="section" id="start" aria-labelledby="start-h">
     <div class="wrap">
       <div class="section-head"><h2 id="start-h">متجرك بيشتغل في 3 خطوات</h2></div>
-      <div class="grid steps3">
-        <article class="card card--row span-4">
-          <span class="step-num">1</span>
-          <h3>ابعت الفورم</h3>
-          <p>بنعملك المتجر على اسمك، ونبعتلك دخول لوحة التحكم.</p>
-          <div class="panel st"><div class="st__url" dir="ltr">alfajr.belgomla.app</div></div>
-        </article>
-        <article class="card card--row span-4">
-          <span class="step-num">2</span>
-          <h3>ارفع منتجاتك</h3>
-          <p>من ملف Excel فيه الأصناف والأسعار والمخزون، أو واحد واحد.</p>
-          <div class="panel st st--photo"><img class="frame__img" src="assets/img/photo-f191550026-500.webp" alt="رفوف كتب خارجية متكدسة في مخزن" loading="lazy" decoding="async" data-source="stand-in" data-subject="stacked books"><div class="st__file"><b>products.xlsx</b><span>420 صنف · جاهز للاستيراد</span></div></div>
-        </article>
-        <article class="card card--row span-4">
-          <span class="step-num">3</span>
-          <h3>ادعي عملاءك</h3>
-          <p>كل عميل بتوصله دعوة على الواتساب، ويطلب من الموبايل.</p>
-          <div class="panel st"><div class="st__invite"><b>دعوة اتبعتت</b><span>مكتبة الرحاب · <bdi dir="ltr">0100 *** **12</bdi></span></div></div>
-        </article>
+      <div class="viz-board steps-board" data-viz>
+        <div class="viz-grid">
+          <article class="viz-card step" style="--span:4;--i:0">
+            <span class="step__n" style="--j:0">1</span>
+            <h3 class="viz-title">ابعت الفورم</h3>
+            <p class="viz-sub">بنعملك المتجر على اسمك، ونبعتلك دخول لوحة التحكم.</p>
+            <div class="step__ui" aria-hidden="true">
+              <span class="sp__url"><svg viewBox="0 0 12 12"><rect x="2.5" y="5.5" width="7" height="5" rx="1.2"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/></svg><bdi dir="ltr">alfajr.belgomla.app</bdi></span>
+              <div class="s1-store"><span class="sp__logo">ف</span><div><b>مكتبة الفجر</b><small>كتب خارجية وأدوات مكتبية بالجملة</small></div><span class="viz-flag viz-flag--ok"><svg viewBox="0 0 12 12"><path d="m2.5 6.3 2.3 2.3 4.7-4.9"/></svg>شغال</span></div>
+              <div class="s1-login"><span>دخول لوحة التحكم</span><bdi dir="ltr">alfajr.belgomla.app/dashboard</bdi></div>
+            </div>
+          </article>
+          <article class="viz-card step" style="--span:4;--i:1">
+            <span class="step__n" style="--j:1">2</span>
+            <h3 class="viz-title">ارفع منتجاتك</h3>
+            <p class="viz-sub">من ملف Excel فيه الأصناف والأسعار والمخزون، أو واحد واحد.</p>
+            <div class="step__ui" aria-hidden="true">
+              <div class="s2-file"><span class="s2-ext">XLSX</span><div><b dir="ltr">products.xlsx</b><small>الأصناف والأسعار والمخزون</small></div></div>
+              <div class="s2-rows">
+                <div class="s2-row s2-row--head"><span>الصنف</span><span>السعر</span><span>المخزون</span></div>
+                <div class="s2-row" style="--j:0"><span>الأضواء علوم، الصف الرابع</span><span>85.00</span><span>1,000</span></div>
+                <div class="s2-row" style="--j:1"><span>كراسة 40 ورقة مسطر</span><span>6.50</span><span>200</span></div>
+                <div class="s2-row" style="--j:2"><span>قلم جاف أزرق، علبة 50</span><span>45.00</span><span>300</span></div>
+              </div>
+              <div class="s2-done"><span class="meter" style="--v:100%;--j:4"><i></i></span><p><b><span data-count="420" data-dec="0" data-delay="600">420</span> صنف</b> جاهز للاستيراد</p></div>
+            </div>
+          </article>
+          <article class="viz-card step" style="--span:4;--i:2">
+            <span class="step__n" style="--j:2">3</span>
+            <h3 class="viz-title">ادعي عملاءك</h3>
+            <p class="viz-sub">كل عميل بتوصله دعوة على الواتساب، ويطلب من الموبايل.</p>
+            <div class="step__ui" aria-hidden="true">
+              <ul class="s3-list">
+                <li style="--j:0"><span class="ui-avatar" data-tone="3">ر</span><div><b>مكتبة الرحاب</b><small><bdi dir="ltr">0100 *** **12</bdi></small></div><i class="inv inv--sent"><svg viewBox="0 0 12 12"><path d="m2.5 6.3 2.3 2.3 4.7-4.9"/></svg>اتبعتت</i></li>
+                <li style="--j:1"><span class="ui-avatar" data-tone="2">ن</span><div><b>مكتبة النيل</b><small><bdi dir="ltr">0111 *** **47</bdi></small></div><i class="inv inv--sent"><svg viewBox="0 0 12 12"><path d="m2.5 6.3 2.3 2.3 4.7-4.9"/></svg>اتبعتت</i></li>
+                <li style="--j:2"><span class="ui-avatar" data-tone="4">س</span><div><b>دار السلام</b><small><bdi dir="ltr">0122 *** **03</bdi></small></div><i class="inv inv--wait">بتتبعت</i></li>
+              </ul>
+              <p class="s3-note"><svg viewBox="0 0 16 16"><path d="M6.8 9.2a2.6 2.6 0 0 0 3.7 0l2.2-2.2a2.6 2.6 0 0 0-3.7-3.7l-.7.7"/><path d="M9.2 6.8a2.6 2.6 0 0 0-3.7 0L3.3 9a2.6 2.6 0 0 0 3.7 3.7l.7-.7"/></svg>كل دعوة فيها رابط يحط منه العميل كلمة السر</p>
+            </div>
+          </article>
+        </div>
       </div>
     </div>
   </section>
@@ -449,6 +729,23 @@
         <div class="span-5">
           <h2 id="request-h">اطلب متجرك</h2>
           <p class="t-lead-sm">سيب اسمك ورقمك، وهنكلمك على الواتساب نجهّز المتجر على اسمك.</p>
+          <div class="sp-viz" data-viz role="img" aria-label="متجر مكتبة الفجر على alfajr.belgomla.app: الأضواء علوم من 10 نسخ بـ 85.00 ج.م ومن 50 نسخة بـ 80.00، وكراسة 40 ورقة من 200 كراسة بـ 6.50 ج.م، وسلة فيها 3 أصناف بـ 2,360.00 ج.م باقي لها 640.00 ج.م للحد الأدنى للطلب">
+            <div class="viz-card sp" style="--i:0">
+              <div class="sp__bar"><span class="sp__url"><svg viewBox="0 0 12 12"><rect x="2.5" y="5.5" width="7" height="5" rx="1.2"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5"/></svg><bdi dir="ltr">alfajr.belgomla.app</bdi></span></div>
+              <div class="sp__head"><span class="sp__logo">ف</span><div><b>مكتبة الفجر</b><small>كتب خارجية وأدوات مكتبية بالجملة</small></div></div>
+              <div class="sp__search"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>ابحث في الأصناف</div>
+              <div class="sp__cats"><span class="is-on">كتب خارجية</span><span>أدوات مكتبية</span><span>ألعاب</span></div>
+              <ul class="sp__items">
+                <li class="sp__item" style="--j:0"><div><b>الأضواء علوم، الترم الأول</b><small>من 10 نسخ · من 50 نسخة 80.00</small></div><em>85.00 <small>ج.م</small></em><i class="sp__add">+</i></li>
+                <li class="sp__item" style="--j:1"><div><b>كراسة 40 ورقة مسطر</b><small>من 200 كراسة</small></div><em>6.50 <small>ج.م</small></em><i class="sp__add">+</i></li>
+              </ul>
+            </div>
+            <div class="viz-card sp-cart" style="--i:1">
+              <div class="sp-cart__head"><p class="viz-label">السلة · 3 أصناف</p><p class="sp-cart__sum"><span data-count="2360" data-delay="650">2,360.00</span> <small>ج.م</small></p></div>
+              <div class="meter" style="--v:78.67%;--j:2"><i></i></div>
+              <p class="sp-cart__note">باقي <b>640.00 ج.م</b> للحد الأدنى للطلب 3,000.00</p>
+            </div>
+          </div>
         </div>
         <form class="form span-6 start-7" action="/api/store-inquiries" method="post" data-endpoint="/api/store-inquiries" data-sent="وصلنا طلبك. هنكلمك على الواتساب على الرقم اللي كتبته." data-sending="جاري الإرسال…" data-failed="ما اتبعتش، اتأكد من النت وجرّب تاني. اللي كتبته لسه موجود." data-fix="راجع {n} من الخانات." novalidate>
           <div class="field"><label for="f-name">اسمك</label>
@@ -480,12 +777,12 @@
         <div><h2 id="close-h">متجرك على <bdi dir="ltr">belgomla.app</bdi></h2><p class="t-lead">المكتبات تطلب من الموبايل، وإنت تتابع من لوحة واحدة.</p></div>
         <a class="btn btn--primary" href="#request">اطلب متجرك<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
-      <p class="close__word" aria-hidden="true">BelGomla</p>
+      <p class="close__word" aria-hidden="true"><img src="assets/brand/belgomla-wordmark-ar-primary.svg" alt="" width="3775" height="1217"></p>
     </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>BelGomla</a>
+          <a class="nav__logo" href="#top"><img src="assets/brand/belgomla-horizontal-primary.svg" alt="بالجملة BelGomla" width="176" height="40"></a>
           <p class="footer__lede">متجر جملة أونلاين لموزعي الكتب والأدوات المكتبية في مصر.</p>
         </div>
         <div class="span-2 footer__col"><h3>البرنامج</h3><ul><li><a href="#orders">الطلبات</a></li><li><a href="#prices">أسعار العملاء</a></li></ul></div>
@@ -495,7 +792,6 @@
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 BelGomla &nbsp; <a href="terms.html">شروط الاستخدام</a> &nbsp; <a href="privacy.html">سياسة الخصوصية</a></span>
-        <a class="credits" href="credits.html">الصور: Wikimedia Commons</a>
       </div>
     </div>
   </div>
@@ -504,5 +800,6 @@
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/viz/viz.js"></script>
 </body>
 </html>

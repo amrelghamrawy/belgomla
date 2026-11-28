@@ -742,6 +742,21 @@ An expense: `{ id, spent_on, amount, category, category_label, note, created_by,
 
 ---
 
+## 10c. Dashboard — Seasons (D114)
+
+| Method | Path | Permission | Notes |
+| ------ | ---- | ---------- | ----- |
+| GET    | `/api/dashboard/seasons/settings` | `reports.view` | `{ enabled }` (D114 h, off by default) |
+| PUT    | `/api/dashboard/seasons/settings` | `settings.manage` | `{ enabled }`; audit `settings.updated` |
+| GET    | `/api/dashboard/seasons` | `reports.view` | every season, the latest first |
+| POST   | `/api/dashboard/seasons` | `settings.manage` | `{ name, starts_on, ends_on? }` → 201; `409 duplicate_name` / `409 season_overlap` (field in `details`); audit `season.created` |
+| PUT    | `/api/dashboard/seasons/{id}` | `settings.manage` | same body and conflicts; another tenant's id 404; audit `season.updated` |
+| DELETE | `/api/dashboard/seasons/{id}` | `settings.manage` | 204; audit `season.deleted` |
+
+A season: `{ id, name, starts_on, ends_on, effective_ends_on, status, status_label }` (`status` = `upcoming` | `current` | `ended`).
+
+---
+
 ## 11. Dashboard — Reports (D5, V2 Task 16 D94)
 
 | Method | Path                                 | Returns                                                                                    |
@@ -758,6 +773,7 @@ An expense: `{ id, spent_on, amount, category, category_label, note, created_by,
 | GET    | `/api/dashboard/reports/inventory`   | V2 Task 16: per SKU stock value, days of cover, dead stock, movements (paginated + summary) |
 | GET    | `/api/dashboard/reports/collections` | V2 Task 16: collected by method per bucket vs delivered, collection rate, aging |
 | GET    | `/api/dashboard/reports/{name}/export` | V2 Task 16: one of the five as XLSX/CSV (`format`) |
+| GET    | `/api/dashboard/reports/season/{id}` | D114 e: one season to its last day or today against the season before over as many days; weeks; top 10 products and customers (no export) |
 
 Delivered in Task 7. All days are business days in Africa/Cairo (D60).
 

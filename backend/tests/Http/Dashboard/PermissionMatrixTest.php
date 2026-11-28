@@ -118,6 +118,12 @@ const DASHBOARD_ROUTES = [
     'expenses categories' => ['GET', '/api/dashboard/expenses/categories', 'expenses.manage'],
     'expenses record' => ['POST', '/api/dashboard/expenses', 'expenses.manage'],
     'expenses void' => ['POST', '/api/dashboard/expenses/1/void', 'expenses.manage'],
+    'seasons list' => ['GET', '/api/dashboard/seasons', 'reports.view'],
+    'seasons settings show' => ['GET', '/api/dashboard/seasons/settings', 'reports.view'],
+    'seasons settings update' => ['PUT', '/api/dashboard/seasons/settings', 'settings.manage'],
+    'seasons create' => ['POST', '/api/dashboard/seasons', 'settings.manage'],
+    'seasons update' => ['PUT', '/api/dashboard/seasons/1', 'settings.manage'],
+    'seasons delete' => ['DELETE', '/api/dashboard/seasons/1', 'settings.manage'],
     'collections record' => ['POST', '/api/dashboard/orders/1/collections', 'collections.manage'],
     'collections void' => ['POST', '/api/dashboard/collections/1/void', 'collections.manage'],
     'customer statement' => ['GET', '/api/dashboard/customers/1/statement', 'customers.manage,customers.credit,collections.manage'],
@@ -141,6 +147,7 @@ const DASHBOARD_ROUTES = [
     'reports collections export' => ['GET', '/api/dashboard/reports/collections/export', 'reports.view'],
     'reports profit and loss' => ['GET', '/api/dashboard/reports/profit-and-loss', 'reports.view'],
     'reports profit and loss export' => ['GET', '/api/dashboard/reports/profit-and-loss/export', 'reports.view'],
+    'reports season' => ['GET', '/api/dashboard/reports/season/1', 'reports.view'],
     'audit log' => ['GET', '/api/dashboard/audit', 'audit.view'],
 ];
 

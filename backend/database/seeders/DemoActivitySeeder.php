@@ -75,7 +75,10 @@ use App\Modules\Pricing\Data\PromotionData;
 use App\Modules\Pricing\Enums\DiscountType;
 use App\Modules\Pricing\Enums\PromotionStatus;
 use App\Modules\Pricing\Models\Promotion;
+use App\Modules\Seasons\Actions\CreateSeason;
+use App\Modules\Seasons\Data\SeasonData;
 use App\Modules\Tenancy\Actions\CreateTenantUser;
+use App\Modules\Tenancy\Actions\SetSeasonsEnabled;
 use App\Modules\Tenancy\Data\TenantUserData;
 use App\Modules\Tenancy\Enums\TenantUserRole;
 use App\Modules\Tenancy\Models\Tenant;
@@ -213,6 +216,8 @@ final class DemoActivitySeeder extends Seeder
         private readonly RecordExpense $recordExpense,
         private readonly VoidExpense $voidExpense,
         private readonly MarkNotificationsRead $markRead,
+        private readonly CreateSeason $createSeason,
+        private readonly SetSeasonsEnabled $enableSeasons,
     ) {}
 
     /**
@@ -259,6 +264,7 @@ final class DemoActivitySeeder extends Seeder
                     $this->staff[TenantUserRole::Owner->value] = $owner;
                 }
                 $this->costs();
+                $this->seasons($today);
                 $customers = $this->customers($start);
                 $this->pricing($customers, $skus->all());
                 $this->storeEvents($today, $orderable, $customers);
@@ -862,6 +868,19 @@ final class DemoActivitySeeder extends Seeder
         $this->promotion('عرض الترم الثاني', '12.00', $today->addDays(25), $today->addDays(40), array_slice($books, 0, 15), $manager);
         $toys = Sku::query()->where('code', 'like', 'TY-%')->orderBy('code')->get()->all();
         $this->promotion('تصفية ألعاب', '15.00', $today->addDays(5), $today->addDays(15), $toys === [] ? array_slice($books, 15, 5) : array_values($toys), $manager, PromotionStatus::Draft);
+    }
+
+    /**
+     * D114: the demo seasons fall on its two months of orders, so the season report has a season before it to compare
+     * with: the first 30 days of history (ended), the last 30 days up to today (open, the current season), and one that
+     * starts after the school break (upcoming). The demo store has seasons turned on (D114 h).
+     */
+    private function seasons(CarbonImmutable $today): void
+    {
+        $this->enableSeasons->handle(true);
+        $this->createSeason->handle(new SeasonData('موسم بداية العام الدراسي', $today->subDays(self::DAYS)->toDateString(), $today->subDays(31)->toDateString()));
+        $this->createSeason->handle(new SeasonData('موسم نص الترم', $today->subDays(30)->toDateString(), null));
+        $this->createSeason->handle(new SeasonData('موسم الترم الثاني', $today->addDays(70)->toDateString(), null));
     }
 
     /** Half the total, rounded down to 50 pounds, as a bookshop pays a first instalment. */

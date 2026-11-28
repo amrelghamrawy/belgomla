@@ -1,0 +1,62 @@
+{
+  "_how_to_change": "Edit the three hex values under colors, then run: python build_all.py (in this folder). Every logo, pattern, stationery item, sign and the guidelines are rebuilt from these values; tints, text-safe shades and the contrast table are recomputed. Update print (CMYK / Pantone) by hand after a colour change: they cannot be derived from a screen colour. When a colour changes its hue, also update its words under names (hue: masculine, hue_f: feminine, hue_def: with al-, hue_adv: adverbial), which the guidelines and sign specs use.",
+  "colors": {
+    "paper": "#FFF8F0",
+    "ink": "#2B2B2B",
+    "nuqta": "#E8590C"
+  },
+  "names": {
+    "paper": {
+      "ar": "ورق",
+      "en": "Paper",
+      "hue": "كريمي"
+    },
+    "ink": {
+      "ar": "حبر",
+      "en": "Ink",
+      "hue": "رمادي داكن"
+    },
+    "nuqta": {
+      "ar": "نقطة",
+      "en": "Nuqta",
+      "hue": "برتقالي",
+      "hue_f": "برتقالية",
+      "hue_def": "البرتقالي",
+      "hue_adv": "برتقالياً"
+    }
+  },
+  "proportions": {
+    "paper": 60,
+    "ink": 30,
+    "nuqta": 10
+  },
+  "print": {
+    "paper": {
+      "cmyk": [
+        0,
+        2,
+        5,
+        0
+      ],
+      "pantone": "بلا حبر: ورق غير مصقول بلون كريمي فاتح، أو الدرجة بالـ CMYK على ورق أبيض"
+    },
+    "ink": {
+      "cmyk": [
+        0,
+        0,
+        0,
+        90
+      ],
+      "pantone": "PANTONE 426 C (أقرب درجة، للمراجعة)"
+    },
+    "nuqta": {
+      "cmyk": [
+        0,
+        75,
+        100,
+        0
+      ],
+      "pantone": "PANTONE 166 C (أقرب درجة، للمراجعة)"
+    }
+  }
+}

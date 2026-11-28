@@ -17,12 +17,13 @@ import { useCan } from "@/lib/dashboard/permissions";
 import {
   activePreset,
   cairoToday,
-  presetRange,
-  RANGE_PRESETS,
+  presetRanges,
   REPORT_KEYS,
   reportParams,
+  seasonRange,
 } from "@/lib/dashboard/report-range";
 import { useExportReport } from "@/lib/dashboard/reports";
+import { useSeasonSettings, useSeasons } from "@/lib/dashboard/seasons";
 import { formatDateTime, formatDay } from "@/lib/format/date";
 
 import { FilterPanel } from "../common/FilterPanel";
@@ -53,7 +54,12 @@ export function ReportToolbar({ report, query, setQuery, range, generatedAt, chi
   const allowed = useCan();
   const keys = REPORT_KEYS[report];
   const today = cairoToday();
-  const pressed = activePreset(query.from, query.to, today);
+  // D114 f h: «هذا الموسم» only for a store that uses seasons, and only while one of them is current.
+  const settings = useSeasonSettings(allowed("reports.view"));
+  const seasonsOn = settings.data?.enabled === true;
+  const seasons = useSeasons(seasonsOn);
+  const season = seasonsOn ? seasonRange(seasons.data ?? [], today) : null;
+  const pressed = activePreset(query.from, query.to, today, season);
   const categories = useDashboardCategories(keys.includes("category_id") && allowed("orders.view"));
   const groups = useCustomerGroups(keys.includes("customer_group_id") && allowed("pricing.customers"));
 
@@ -68,13 +74,13 @@ export function ReportToolbar({ report, query, setQuery, range, generatedAt, chi
             role="group"
             aria-label={copy.period}
           >
-            {RANGE_PRESETS.map((preset) => (
+            {presetRanges(today, season).map(([preset, presetValue]) => (
               <Button
                 key={preset}
                 variant={pressed === preset ? "default" : "ghost"}
                 size="sm"
                 aria-pressed={pressed === preset}
-                onClick={() => setQuery(presetRange(preset, today))}
+                onClick={() => setQuery(presetValue)}
               >
                 {copy.presets[preset]}
               </Button>

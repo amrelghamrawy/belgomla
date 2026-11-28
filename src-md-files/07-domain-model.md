@@ -751,6 +751,20 @@ Invariant (app, inside a transaction with the order row locked): `Σ live paymen
 
 Never edited or deleted (D100 c). Module `Expenses` (model `Expense`).
 
+### `seasons` (D114)
+
+| Column      | Type        | Notes |
+| ----------- | ----------- | ----- |
+| id          | bigint PK   | |
+| tenant_id   | FK          | unique `(tenant_id, starts_on)` |
+| name        | varchar(60) | unique `(tenant_id, lower(name))` |
+| starts_on   | date        | a business day (D60) |
+| ends_on     | date        | nullable = open (D114 a); check `ends_on >= starts_on` |
+
+No two seasons of a store overlap (D114 b, checked by `Seasons\Services\SeasonCalendar` under a per-store advisory lock).
+`effective_ends_on` is not stored: `SeasonsQuery` works it out as `coalesce(ends_on, next start − 1)`. Deleted, not
+archived (D114 d). Module `Seasons` (model `Season`); Reports reads it only through `SeasonsQuery`. Whether a store uses seasons is `tenant_settings.seasons_enabled` (boolean, default false, D114 h).
+
 ## 9. Notifications and Messaging
 
 ### `notifications` (BR-N02)
@@ -953,6 +967,8 @@ app/Modules/
   Customers/    customers, addresses, otp, invitations, carts
   Orders/       orders, items, history, CheckoutService, OrderStateMachine
   Collections/  collections, CollectionService
+  Expenses/     expenses (D100)
+  Seasons/      selling seasons (D114)
   Messaging/    Messenger, MessageDriver (Hypersender WhatsApp/SMS, Log), RecordDeliveryStatus, webhooks
   Notifications/
   Audit/

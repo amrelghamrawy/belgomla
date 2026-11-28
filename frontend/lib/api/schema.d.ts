@@ -2503,6 +2503,77 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/dashboard/seasons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** D114: every season of the store, the latest first (reports.view) */
+        get: operations["dashboardSeasons"];
+        put?: never;
+        /** D114: a new season; the end is optional (settings.manage) */
+        post: operations["dashboardCreateSeason"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/dashboard/seasons/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** D114 h: whether the store uses seasons (reports.view) */
+        get: operations["dashboardSeasonSettings"];
+        /** D114 h: turn seasons on or off (settings.manage); audited settings.updated */
+        put: operations["dashboardUpdateSeasonSettings"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/dashboard/seasons/{season}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                season: number;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["dashboardUpdateSeason"];
+        post?: never;
+        delete: operations["dashboardDeleteSeason"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/dashboard/reports/season/{season}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** D114 e: one season from its first day to its last or today, against the season before over as many days; cached 10 minutes (D94) */
+        get: operations["dashboardReportSeason"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/dashboard/reports/{report}/export": {
         parameters: {
             query?: never;
@@ -2546,7 +2617,7 @@ export interface components {
          * @description Every `error.code` the API emits (08 §0). A customer who is not active gets its status as the code.
          * @enum {string}
          */
-        ErrorCode: "address_locked" | "already_voided" | "below_collected" | "blocked" | "cannot_disable_self" | "cart_empty" | "cart_line_invalid" | "category_cycle" | "checkout_failed" | "count_outdated" | "cover_price_required" | "credit_applied" | "credit_voided" | "csrf_token_mismatch" | "customer_blocked" | "customer_not_active" | "discount_over_limit" | "discount_too_large" | "duplicate_code" | "duplicate_key" | "duplicate_label" | "duplicate_name" | "duplicate_relation" | "email_taken" | "exceeds_balance" | "exceeds_credit" | "export_not_ready" | "field_type_locked" | "forbidden" | "gallery_full" | "group_archived" | "has_collections" | "http_error" | "idempotency_in_progress" | "idempotency_key_reused" | "import_expired" | "in_use" | "insufficient_stock" | "invalid_credentials" | "invalid_idempotency_key" | "invalid_phone" | "invalid_subdomain" | "invalid_tiers" | "invalid_transition" | "invalid_vertical" | "inventory_below_reserved" | "invited" | "is_bundle" | "is_preorder" | "last_active_user" | "last_owner" | "not_found" | "order_cancelled" | "order_locked" | "otp_attempts_exceeded" | "otp_expired" | "otp_invalid" | "pending_approval" | "pending_verification" | "phone_not_verified" | "phone_taken" | "prices_hidden" | "product_not_active" | "promotion_locked" | "rate_limited" | "refund_required" | "reserved_subdomain" | "return_exceeds_delivered" | "return_has_refund" | "return_not_allowed" | "server_error" | "stateful_request_required" | "store_unavailable" | "subdomain_taken" | "tenant_suspended" | "unauthenticated" | "use_invitation" | "user_disabled" | "validation_failed" | "void_refund_first" | "wa_gateway_capacity" | "wa_gateway_unavailable" | "whatsapp_already_connected";
+        ErrorCode: "address_locked" | "already_voided" | "below_collected" | "blocked" | "cannot_disable_self" | "cart_empty" | "cart_line_invalid" | "category_cycle" | "checkout_failed" | "count_outdated" | "cover_price_required" | "credit_applied" | "credit_voided" | "csrf_token_mismatch" | "customer_blocked" | "customer_not_active" | "discount_over_limit" | "discount_too_large" | "duplicate_code" | "duplicate_key" | "duplicate_label" | "duplicate_name" | "duplicate_relation" | "email_taken" | "exceeds_balance" | "exceeds_credit" | "export_not_ready" | "field_type_locked" | "forbidden" | "gallery_full" | "group_archived" | "has_collections" | "http_error" | "idempotency_in_progress" | "idempotency_key_reused" | "import_expired" | "in_use" | "insufficient_stock" | "invalid_credentials" | "invalid_idempotency_key" | "invalid_phone" | "invalid_subdomain" | "invalid_tiers" | "invalid_transition" | "invalid_vertical" | "inventory_below_reserved" | "invited" | "is_bundle" | "is_preorder" | "last_active_user" | "last_owner" | "not_found" | "order_cancelled" | "order_locked" | "otp_attempts_exceeded" | "otp_expired" | "otp_invalid" | "pending_approval" | "pending_verification" | "phone_not_verified" | "phone_taken" | "prices_hidden" | "product_not_active" | "promotion_locked" | "rate_limited" | "refund_required" | "reserved_subdomain" | "return_exceeds_delivered" | "return_has_refund" | "return_not_allowed" | "season_overlap" | "server_error" | "stateful_request_required" | "store_unavailable" | "subdomain_taken" | "tenant_suspended" | "unauthenticated" | "use_invitation" | "user_disabled" | "validation_failed" | "void_refund_first" | "wa_gateway_capacity" | "wa_gateway_unavailable" | "whatsapp_already_connected";
         ErrorEnvelope: {
             error: {
                 code: components["schemas"]["ErrorCode"];
@@ -4648,6 +4719,101 @@ export interface components {
             uncosted_lines: number;
             uncosted_adjustments: number;
         };
+        SeasonSettings: {
+            /** @description D114 h; off by default */
+            enabled: boolean;
+        };
+        /** @enum {string} */
+        SeasonStatus: "upcoming" | "current" | "ended";
+        Season: {
+            id: number;
+            name: string;
+            /** Format: date */
+            starts_on: string;
+            /**
+             * Format: date
+             * @description As entered; null = open (D114 a)
+             */
+            ends_on: string | null;
+            /**
+             * Format: date
+             * @description The last day it covers: its end, or the day before the next season; null while an open season runs on
+             */
+            effective_ends_on: string | null;
+            status: components["schemas"]["SeasonStatus"];
+            status_label: string;
+        };
+        SeasonFigures: {
+            orders: number;
+            gross: components["schemas"]["Money"];
+            discounts: components["schemas"]["Money"];
+            returns: components["schemas"]["Money"];
+            net: components["schemas"]["Money"];
+            average_order: components["schemas"]["Money"] | null;
+            return_rate: components["schemas"]["Money"] | null;
+            cost_of_goods: components["schemas"]["Money"];
+            gross_profit: components["schemas"]["Money"] | null;
+            expenses: components["schemas"]["Money"];
+            net_profit: components["schemas"]["Money"] | null;
+            net_margin: components["schemas"]["Money"] | null;
+            collected: components["schemas"]["Money"];
+            collection_rate: components["schemas"]["Money"] | null;
+            /** @description Customers with a delivery in the range */
+            customers: number;
+            /** @description Of them, those with no delivery before the range */
+            new_customers: number;
+        };
+        SeasonWeek: {
+            /** Format: date */
+            period_start: string;
+            net: components["schemas"]["Money"];
+        };
+        SeasonComparison: {
+            season: {
+                id: number;
+                name: string;
+            };
+            /** Format: date */
+            from: string;
+            /** Format: date */
+            to: string;
+            figures: components["schemas"]["SeasonFigures"];
+            weeks: components["schemas"]["SeasonWeek"][];
+        };
+        SeasonReport: {
+            season: components["schemas"]["Season"];
+            /** Format: date */
+            from: string;
+            /** Format: date */
+            to: string;
+            /** @description 0 for a season that has not started */
+            days: number;
+            /** Format: date-time */
+            generated_at: string;
+            current: components["schemas"]["SeasonFigures"];
+            weeks: components["schemas"]["SeasonWeek"][];
+            previous: components["schemas"]["SeasonComparison"] | null;
+            top_products: {
+                sku_id: number;
+                product_id: number;
+                product_name: string;
+                sku_code: string;
+                sku_name: string | null;
+                quantity_base: number;
+                revenue: components["schemas"]["Money"];
+                return_rate: components["schemas"]["Money"] | null;
+            }[];
+            top_customers: {
+                customer: {
+                    id: number;
+                    name: string;
+                    phone: string;
+                };
+                orders: number;
+                revenue: components["schemas"]["Money"];
+                outstanding: components["schemas"]["Money"];
+            }[];
+        };
         ProfitAndLossReport: {
             /** Format: date */
             from: string;
@@ -4814,6 +4980,28 @@ export interface components {
             content: {
                 "application/json": {
                     data: components["schemas"]["DashboardCategory"][];
+                };
+            };
+        };
+        /** @description Whether the store uses seasons */
+        SeasonSettings: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": {
+                    data: components["schemas"]["SeasonSettings"];
+                };
+            };
+        };
+        /** @description The season */
+        Season: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": {
+                    data: components["schemas"]["Season"];
                 };
             };
         };
@@ -5005,6 +5193,20 @@ export interface components {
         UserId: number;
     };
     requestBodies: {
+        Season: {
+            content: {
+                "application/json": {
+                    name: string;
+                    /** Format: date */
+                    starts_on: string;
+                    /**
+                     * Format: date
+                     * @description Optional (D114 a); not before starts_on
+                     */
+                    ends_on?: string | null;
+                };
+            };
+        };
         Unit: {
             content: {
                 "application/json": {
@@ -9882,6 +10084,166 @@ export interface operations {
             401: components["responses"]["Error"];
             403: components["responses"]["Error"];
             422: components["responses"]["Error"];
+        };
+    };
+    dashboardSeasons: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The seasons */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["Season"][];
+                    };
+                };
+            };
+            401: components["responses"]["Error"];
+            403: components["responses"]["Error"];
+        };
+    };
+    dashboardCreateSeason: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: components["requestBodies"]["Season"];
+        responses: {
+            201: components["responses"]["Season"];
+            401: components["responses"]["Error"];
+            403: components["responses"]["Error"];
+            /** @description duplicate_name or season_overlap (D114 b), the field in details */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            422: components["responses"]["Error"];
+        };
+    };
+    dashboardSeasonSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: components["responses"]["SeasonSettings"];
+            401: components["responses"]["Error"];
+            403: components["responses"]["Error"];
+        };
+    };
+    dashboardUpdateSeasonSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    enabled: boolean;
+                };
+            };
+        };
+        responses: {
+            200: components["responses"]["SeasonSettings"];
+            401: components["responses"]["Error"];
+            403: components["responses"]["Error"];
+            422: components["responses"]["Error"];
+        };
+    };
+    dashboardUpdateSeason: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                season: number;
+            };
+            cookie?: never;
+        };
+        requestBody: components["requestBodies"]["Season"];
+        responses: {
+            200: components["responses"]["Season"];
+            401: components["responses"]["Error"];
+            403: components["responses"]["Error"];
+            404: components["responses"]["Error"];
+            /** @description duplicate_name or season_overlap (D114 b) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            422: components["responses"]["Error"];
+        };
+    };
+    dashboardDeleteSeason: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                season: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted (D114 d) */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Error"];
+            403: components["responses"]["Error"];
+            404: components["responses"]["Error"];
+        };
+    };
+    dashboardReportSeason: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                season: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The season report */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SeasonReport"];
+                    };
+                };
+            };
+            401: components["responses"]["Error"];
+            403: components["responses"]["Error"];
+            404: components["responses"]["Error"];
         };
     };
     dashboardReportExport: {

@@ -82,7 +82,7 @@ const salesAnalytics = {
 };
 
 describe("ReportsPage (V2 Task 16)", () => {
-  it("opens on the overview tab with the V1 cards and offers the six reports as tabs", async () => {
+  it("opens on the overview tab with the V1 cards and offers the reports as tabs, the season second", async () => {
     searchParams.value = new URLSearchParams();
     stubApi({
       "GET /api/dashboard/reports/overview": json(200, { data: overviewReport() }),
@@ -98,13 +98,16 @@ describe("ReportsPage (V2 Task 16)", () => {
         },
       }),
       "GET /api/dashboard/reports/outstanding": json(200, page([])),
+      "GET /api/dashboard/seasons/settings": json(200, { data: { enabled: true } }),
     });
 
     renderWithQuery(<ReportsPage />);
 
     expect(screen.getByRole("heading", { level: 1, name: "التقارير" })).toBeInTheDocument();
+    await screen.findByRole("tab", { name: "الموسم" });
     expect(screen.getAllByRole("tab").map((tab) => tab.textContent)).toEqual([
       "نظرة عامة",
+      "الموسم",
       "المبيعات",
       "المنتجات",
       "العملاء",
@@ -114,6 +117,32 @@ describe("ReportsPage (V2 Task 16)", () => {
     ]);
     expect(screen.getByRole("tab", { name: "نظرة عامة" })).toHaveAttribute("aria-selected", "true");
     expect(await screen.findByRole("link", { name: /طلبات اليوم/ })).toBeInTheDocument();
+  });
+
+  it("D114 h has no season tab while seasons are off, even when the URL asks for it", async () => {
+    searchParams.value = new URLSearchParams("tab=season");
+    const fetchMock = stubApi({
+      "GET /api/dashboard/reports/overview": json(200, { data: overviewReport() }),
+      "GET /api/dashboard/orders": json(200, page([])),
+      "GET /api/dashboard/reports/low-stock": json(200, page([])),
+      "GET /api/dashboard/reports/sales": json(200, {
+        data: {
+          from: "2026-09-30",
+          to: "2026-10-29",
+          group: "day",
+          buckets: [],
+          totals: { orders: 0, gross: "0.00", returns: "0.00", net: "0.00" },
+        },
+      }),
+      "GET /api/dashboard/reports/outstanding": json(200, page([])),
+      "GET /api/dashboard/seasons/settings": json(200, { data: { enabled: false } }),
+    });
+
+    renderWithQuery(<ReportsPage />);
+
+    await waitFor(() => expect(callsTo(fetchMock, "GET /api/dashboard/seasons/settings")).toHaveLength(1));
+    expect(screen.queryByRole("tab", { name: "الموسم" })).not.toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "نظرة عامة" })).toHaveAttribute("aria-selected", "true");
   });
 
   it("keeps the tab in the URL", async () => {
@@ -192,7 +221,7 @@ describe("SalesTab", () => {
     expect(setQuery).toHaveBeenCalledWith({ from: "2026-09-05" });
   });
 
-  it("D58 sets the range from a preset: the week from Saturday, the month, the season from 1 August", async () => {
+  it("D58 sets the range from a preset: the week from Saturday, the month; no season preset without seasons", async () => {
     stubApi({ "GET /api/dashboard/reports/sales-analytics": json(200, { data: salesAnalytics }), ...pickers });
     const setQuery = vi.fn();
     const user = userEvent.setup();
@@ -204,8 +233,7 @@ describe("SalesTab", () => {
     expect(screen.getByRole("button", { name: "هذا الأسبوع" })).toHaveAttribute("aria-pressed", "false");
     await user.click(screen.getByRole("button", { name: "هذا الأسبوع" }));
     expect(setQuery).toHaveBeenCalledWith(presetRange("week", today));
-    await user.click(screen.getByRole("button", { name: "هذا الموسم" }));
-    expect(setQuery).toHaveBeenCalledWith(presetRange("season", today));
+    expect(screen.queryByRole("button", { name: "هذا الموسم" })).not.toBeInTheDocument();
   });
 
   it("D94 k exports every row with the same filters as Excel or CSV", async () => {

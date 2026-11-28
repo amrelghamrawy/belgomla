@@ -194,3 +194,9 @@ test('the export of an unknown report is not found', function (): void {
         ->assertNotFound()
         ->assertJsonPath('error.code', 'not_found');
 });
+
+test('D114 e the season report has no export', function (): void {
+    $this->tenantJson('GET', '/api/dashboard/reports/season/export')
+        ->assertNotFound()
+        ->assertJsonPath('error.code', 'not_found');
+});

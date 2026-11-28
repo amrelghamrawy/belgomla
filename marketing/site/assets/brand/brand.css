@@ -1,0 +1,22 @@
+/* BelGomla identity for belgomla.app (D115). Generated from brand-identity/source/brand.json
+   by build_site.py: edit there and run build_all.py, not here. */
+:root {
+  /* the kit's palette tokens: Paper ground, Ink text, the orange as accent;
+     buttons fill with the deeper orange that white reads on (4.64:1) */
+  --p-bg: #FFF8F0; --p-surface: #EFE7DD; --p-ink: #2B2B2B; --p-muted: #555452;
+  --p-accent: #E8590C; --p-accent-ink: #FFFFFF; --p-action: #C84D0A; --p-action-ink: #FFFFFF;
+  --p-accent-text: #C04C0E;  /* small orange text on light grounds */
+  --p-line: #DCD4C8;          /* rules and borders on light grounds */
+  --p-inv-bg: #2B2B2B; --p-inv-surface: #444443; --p-inv-ink: #FFF8F0; --p-inv-muted: #BDB8B3;
+  --p-inv-accent: #E8590C; --p-inv-accent-ink: #FFFFFF; --p-inv-action: #C84D0A; --p-inv-action-ink: #FFFFFF;
+  /* type: Alexandria for headings, IBM Plex Sans Arabic for text and figures; no negative
+     tracking, it breaks Arabic joining */
+  --font-display: "Alexandria", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-text: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-mono: "IBM Plex Sans Arabic", ui-monospace, monospace;
+  --display-weight: 600;
+  --display-tracking: 0; --display-tracking-xl: 0;
+  /* the legal pages (legal.css) */
+  --bg: var(--p-bg); --surface: var(--p-surface); --ink: var(--p-ink); --muted: var(--p-muted);
+  --accent: #C04C0E; --line: #DCD4C8;
+}

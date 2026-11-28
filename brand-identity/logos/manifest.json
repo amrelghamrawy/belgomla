@@ -1,0 +1,144 @@
+{
+ "colorways": {
+  "primary": [
+   "#2B2B2B",
+   "#E8590C",
+   "#FFF8F0"
+  ],
+  "reversed": [
+   "#FFF8F0",
+   "#E8590C",
+   "#2B2B2B"
+  ],
+  "ink": [
+   "#2B2B2B",
+   "#2B2B2B",
+   "#FFF8F0"
+  ],
+  "paper": [
+   "#FFF8F0",
+   "#FFF8F0",
+   "#2B2B2B"
+  ],
+  "black": [
+   "#000000",
+   "#000000",
+   "#FFFFFF"
+  ],
+  "white": [
+   "#FFFFFF",
+   "#FFFFFF",
+   "#000000"
+  ]
+ },
+ "lockups": {
+  "mark": {
+   "label": "رمز الشعار «الكرتونة»",
+   "aspect": 1.0,
+   "files": {
+    "primary": "svg/belgomla-mark-primary.svg",
+    "reversed": "svg/belgomla-mark-reversed.svg",
+    "ink": "svg/belgomla-mark-ink.svg",
+    "paper": "svg/belgomla-mark-paper.svg",
+    "black": "svg/belgomla-mark-black.svg",
+    "white": "svg/belgomla-mark-white.svg"
+   }
+  },
+  "tile": {
+   "label": "الرمز داخل المربع (أيقونة)",
+   "aspect": 1.0,
+   "files": {
+    "primary": "svg/belgomla-tile-primary.svg",
+    "reversed": "svg/belgomla-tile-reversed.svg",
+    "ink": "svg/belgomla-tile-ink.svg",
+    "paper": "svg/belgomla-tile-paper.svg",
+    "black": "svg/belgomla-tile-black.svg",
+    "white": "svg/belgomla-tile-white.svg"
+   }
+  },
+  "wordmark-ar": {
+   "label": "الشعار النصي العربي",
+   "aspect": 3.1015,
+   "files": {
+    "primary": "svg/belgomla-wordmark-ar-primary.svg",
+    "reversed": "svg/belgomla-wordmark-ar-reversed.svg",
+    "ink": "svg/belgomla-wordmark-ar-ink.svg",
+    "paper": "svg/belgomla-wordmark-ar-paper.svg",
+    "black": "svg/belgomla-wordmark-ar-black.svg",
+    "white": "svg/belgomla-wordmark-ar-white.svg"
+   }
+  },
+  "wordmark-en": {
+   "label": "الشعار النصي اللاتيني",
+   "aspect": 6.4487,
+   "files": {
+    "primary": "svg/belgomla-wordmark-en-primary.svg",
+    "reversed": "svg/belgomla-wordmark-en-reversed.svg",
+    "ink": "svg/belgomla-wordmark-en-ink.svg",
+    "paper": "svg/belgomla-wordmark-en-paper.svg",
+    "black": "svg/belgomla-wordmark-en-black.svg",
+    "white": "svg/belgomla-wordmark-en-white.svg"
+   }
+  },
+  "horizontal": {
+   "label": "الشعار الأساسي — أفقي",
+   "aspect": 4.4015,
+   "files": {
+    "primary": "svg/belgomla-horizontal-primary.svg",
+    "reversed": "svg/belgomla-horizontal-reversed.svg",
+    "ink": "svg/belgomla-horizontal-ink.svg",
+    "paper": "svg/belgomla-horizontal-paper.svg",
+    "black": "svg/belgomla-horizontal-black.svg",
+    "white": "svg/belgomla-horizontal-white.svg"
+   }
+  },
+  "horizontal-bilingual": {
+   "label": "الشعار الأساسي — أفقي ثنائي اللغة",
+   "aspect": 3.514,
+   "files": {
+    "primary": "svg/belgomla-horizontal-bilingual-primary.svg",
+    "reversed": "svg/belgomla-horizontal-bilingual-reversed.svg",
+    "ink": "svg/belgomla-horizontal-bilingual-ink.svg",
+    "paper": "svg/belgomla-horizontal-bilingual-paper.svg",
+    "black": "svg/belgomla-horizontal-bilingual-black.svg",
+    "white": "svg/belgomla-horizontal-bilingual-white.svg"
+   }
+  },
+  "stacked": {
+   "label": "الشعار الرأسي",
+   "aspect": 1.3477,
+   "files": {
+    "primary": "svg/belgomla-stacked-primary.svg",
+    "reversed": "svg/belgomla-stacked-reversed.svg",
+    "ink": "svg/belgomla-stacked-ink.svg",
+    "paper": "svg/belgomla-stacked-paper.svg",
+    "black": "svg/belgomla-stacked-black.svg",
+    "white": "svg/belgomla-stacked-white.svg"
+   }
+  },
+  "stacked-bilingual": {
+   "label": "الشعار الرأسي ثنائي اللغة",
+   "aspect": 1.1477,
+   "files": {
+    "primary": "svg/belgomla-stacked-bilingual-primary.svg",
+    "reversed": "svg/belgomla-stacked-bilingual-reversed.svg",
+    "ink": "svg/belgomla-stacked-bilingual-ink.svg",
+    "paper": "svg/belgomla-stacked-bilingual-paper.svg",
+    "black": "svg/belgomla-stacked-bilingual-black.svg",
+    "white": "svg/belgomla-stacked-bilingual-white.svg"
+   }
+  },
+  "wordmark-bilingual": {
+   "label": "الشعار النصي ثنائي اللغة",
+   "aspect": 2.214,
+   "files": {
+    "primary": "svg/belgomla-wordmark-bilingual-primary.svg",
+    "reversed": "svg/belgomla-wordmark-bilingual-reversed.svg",
+    "ink": "svg/belgomla-wordmark-bilingual-ink.svg",
+    "paper": "svg/belgomla-wordmark-bilingual-paper.svg",
+    "black": "svg/belgomla-wordmark-bilingual-black.svg",
+    "white": "svg/belgomla-wordmark-bilingual-white.svg"
+   }
+  }
+ }
+}

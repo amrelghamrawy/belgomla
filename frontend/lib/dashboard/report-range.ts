@@ -1,4 +1,4 @@
-import type { ReportAging, ReportName } from "@/lib/api/types";
+import type { ReportAging, ReportName, Season } from "@/lib/api/types";
 
 import type { ListQuery } from "./list-query";
 
@@ -32,11 +32,28 @@ function parts(day: Day): [number, number, number] {
 
 const pad = (value: number) => String(value).padStart(2, "0");
 
+export type DayRange = { from: Day; to: Day };
+
 /**
- * The range of a preset, ending today: this week from the Saturday on or before today (D58), this month from the
- * 1st, this season from 1 August of the current school year (before August, the previous year's).
+ * D114 f: the range of «هذا الموسم»: the current season (today on or after its first day and on or before its last),
+ * from its first day to today; null when no season is current, between two seasons too, so the preset is not offered.
  */
-export function presetRange(preset: RangePreset, today: Day): { from: Day; to: Day } {
+export function seasonRange(
+  seasons: readonly Pick<Season, "starts_on" | "effective_ends_on">[],
+  today: Day,
+): DayRange | null {
+  const current = seasons.find(
+    (season) => season.starts_on <= today && (season.effective_ends_on === null || today <= season.effective_ends_on),
+  );
+
+  return current === undefined ? null : { from: current.starts_on, to: today };
+}
+
+/**
+ * The range of a calendar preset, ending today: this week from the Saturday on or before today (D58), this month from
+ * the 1st.
+ */
+export function presetRange(preset: Exclude<RangePreset, "season">, today: Day): DayRange {
   const [year, month, date] = parts(today);
 
   if (preset === "week") {
@@ -47,22 +64,27 @@ export function presetRange(preset: RangePreset, today: Day): { from: Day; to: D
     return { from: day.toISOString().slice(0, 10), to: today };
   }
 
-  if (preset === "month") {
-    return { from: `${year}-${pad(month)}-01`, to: today };
-  }
+  return { from: `${year}-${pad(month)}-01`, to: today };
+}
 
-  return { from: `${month >= 8 ? year : year - 1}-08-01`, to: today };
+/** The presets offered, with their ranges: the week and the month, and the season while one is current (D114 f). */
+export function presetRanges(today: Day, season: DayRange | null = null): [RangePreset, DayRange][] {
+  const presets: [RangePreset, DayRange][] = [
+    ["week", presetRange("week", today)],
+    ["month", presetRange("month", today)],
+  ];
+
+  return season === null ? presets : [...presets, ["season", season]];
 }
 
 /** Which preset the range is, if any (the pressed button). */
-export function activePreset(from: Day | undefined, to: Day | undefined, today: Day): RangePreset | null {
-  return (
-    RANGE_PRESETS.find((preset) => {
-      const range = presetRange(preset, today);
-
-      return range.from === from && range.to === to;
-    }) ?? null
-  );
+export function activePreset(
+  from: Day | undefined,
+  to: Day | undefined,
+  today: Day,
+  season: DayRange | null = null,
+): RangePreset | null {
+  return presetRanges(today, season).find(([, range]) => range.from === from && range.to === to)?.[0] ?? null;
 }
 
 /** The change from `previous` to `current` in %, one decimal; null when there was nothing before to compare. */
@@ -131,6 +153,7 @@ export const REPORT_KEYS: Record<ReportName, readonly string[]> = {
 /** Every key the reports page keeps in the URL. */
 export const REPORT_QUERY_KEYS: readonly string[] = [
   "tab",
+  "season_id", // the season tab (D114 e)
   ...Array.from(new Set(Object.values(REPORT_KEYS).flat())),
   "low_page",
   "debt_page",

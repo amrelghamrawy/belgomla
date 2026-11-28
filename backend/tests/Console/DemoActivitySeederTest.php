@@ -31,7 +31,11 @@ use App\Modules\Orders\Models\OrderReturn;
 use App\Modules\Pricing\Enums\PriceSource;
 use App\Modules\Pricing\Enums\PromotionStatus;
 use App\Modules\Pricing\Models\Promotion;
+use App\Modules\Seasons\Models\Season;
+use App\Modules\Seasons\Queries\SeasonsQuery;
 use App\Modules\Tenancy\Models\TenantUser;
+use App\Modules\Tenancy\Queries\CurrentTenantSettingsQuery;
+use App\Support\BusinessCalendar;
 use Carbon\CarbonImmutable;
 use Database\Seeders\DemoActivitySeeder;
 use Database\Seeders\StorefrontDemoSeeder;
@@ -282,4 +286,34 @@ test('D36 the low-stock titles run low through a pending school order, the stock
 
     expect($school)->toBe(OrderStatus::Pending)
         ->and(array_filter($stocktake, fn (int $quantity): bool => abs($quantity) >= 20))->toBe([]);
+});
+
+test('D114 the demo store has an ended, a current and an upcoming season on its two months of orders', function (): void {
+    $this->seed(DemoActivitySeeder::class);
+
+    expect($this->inTenant(fn (): bool => app(CurrentTenantSettingsQuery::class)->seasonsEnabled()))->toBeTrue();
+
+    // today 2026-10-10: −60 days = 2026-08-11, −31 = 2026-09-09, −30 = 2026-09-10, +70 = 2026-12-19
+    $seasons = $this->inTenant(fn (): array => app(SeasonsQuery::class)->get()
+        ->map(fn (Season $season): array => [$season->name, $season->starts_on->toDateString(), $season->ends_on?->toDateString(), $season->effective_ends_on])
+        ->all());
+
+    expect($seasons)->toBe([
+        ['موسم الترم الثاني', '2026-12-19', null, null],
+        ['موسم نص الترم', '2026-09-10', null, '2026-12-18'],
+        ['موسم بداية العام الدراسي', '2026-08-11', '2026-09-09', '2026-09-09'],
+    ]);
+});
+
+test('D114 e the current demo season and the first 31 days of the season before both have delivered orders', function (): void {
+    $this->seed(DemoActivitySeeder::class);
+
+    // current: 2026-09-10..2026-10-10 (31 days); before: day 1..31 of 2026-08-11 = 2026-08-11..2026-09-09 (its last day)
+    $delivered = fn (string $from, string $to): int => $this->inTenant(fn (): int => Order::query()
+        ->where('status', OrderStatus::Delivered)
+        ->whereBetween('delivered_at', [BusinessCalendar::dayStart($from, 'Africa/Cairo'), BusinessCalendar::dayEnd($to, 'Africa/Cairo')])
+        ->count());
+
+    expect($delivered('2026-09-10', '2026-10-10'))->toBeGreaterThan(0)
+        ->and($delivered('2026-08-11', '2026-09-09'))->toBeGreaterThan(0);
 });

@@ -49,6 +49,7 @@ use App\Modules\Platform\Models\VerticalSection;
 use App\Modules\Pricing\Models\BundlePricing;
 use App\Modules\Pricing\Models\Promotion;
 use App\Modules\Pricing\Models\SkuPriceTier;
+use App\Modules\Seasons\Models\Season;
 use App\Modules\Tenancy\Concerns\BelongsToTenant;
 use App\Modules\Tenancy\Models\Tenant;
 use App\Modules\Tenancy\Models\TenantSetting;
@@ -138,6 +139,7 @@ test('the module model list is explicit so new models are reviewed', function ()
         BundlePricing::class,
         Promotion::class,
         SkuPriceTier::class,
+        Season::class,
         Tenant::class,
         TenantSetting::class,
         TenantUser::class,

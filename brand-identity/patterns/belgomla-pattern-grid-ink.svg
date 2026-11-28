@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+<defs><pattern id="grid-ink" width="100.8" height="100.8" patternUnits="userSpaceOnUse"><g transform="scale(0.06)"><rect width="1680" height="1680" fill="#2B2B2B"/><path fill="#444443" d="M0 -210L210 0L0 210L-210 0ZM1680 -210L1890 0L1680 210L1470 0ZM0 1470L210 1680L0 1890L-210 1680ZM1680 1470L1890 1680L1680 1890L1470 1680ZM840 630L1050 840L840 1050L630 840Z"/></g></pattern></defs>
+<rect width="1600" height="1000" fill="#2B2B2B"/>
+<rect width="1600" height="1000" fill="url(#grid-ink)"/>
+</svg>

@@ -1,0 +1,436 @@
+{
+ "name": "BelGomla colour system",
+ "generated_from": "source/brand.json",
+ "proportions": {
+  "paper": 60,
+  "ink": 30,
+  "nuqta": 10
+ },
+ "on_accent": "white",
+ "print_note": "CMYK and Pantone are starting values for the core colours: check them against a printed swatch book and proof on the real stock.",
+ "colors": [
+  {
+   "token": "paper",
+   "group": "core",
+   "hex": "#FFF8F0",
+   "rgb": [
+    255,
+    248,
+    240
+   ],
+   "print": {
+    "cmyk": [
+     0,
+     2,
+     5,
+     0
+    ],
+    "pantone": "بلا حبر: ورق غير مصقول بلون كريمي فاتح، أو الدرجة بالـ CMYK على ورق أبيض"
+   },
+   "name_ar": "ورق",
+   "name_en": "Paper",
+   "role": "الأرضية: خلفيات الصفحات والمطبوعات والشاشات",
+   "on_paper": 1.0,
+   "on_ink": 13.44
+  },
+  {
+   "token": "ink",
+   "group": "core",
+   "hex": "#2B2B2B",
+   "rgb": [
+    43,
+    43,
+    43
+   ],
+   "print": {
+    "cmyk": [
+     0,
+     0,
+     0,
+     90
+    ],
+    "pantone": "PANTONE 426 C (أقرب درجة، للمراجعة)"
+   },
+   "name_ar": "حبر",
+   "name_en": "Ink",
+   "role": "لون العلامة: النصوص والشعار والأسطح الداكنة",
+   "on_paper": 13.44,
+   "on_ink": 1.0
+  },
+  {
+   "token": "nuqta",
+   "group": "core",
+   "hex": "#E8590C",
+   "rgb": [
+    232,
+    89,
+    12
+   ],
+   "print": {
+    "cmyk": [
+     0,
+     75,
+     100,
+     0
+    ],
+    "pantone": "PANTONE 166 C (أقرب درجة، للمراجعة)"
+   },
+   "name_ar": "نقطة",
+   "name_en": "Nuqta",
+   "role": "اللمسة: النقطة والإجراء الأهم وإشارة واحدة في كل مساحة",
+   "on_paper": 3.4,
+   "on_ink": 3.95
+  },
+  {
+   "token": "ink-950",
+   "group": "ink",
+   "hex": "#1F1F1F",
+   "rgb": [
+    31,
+    31,
+    31
+   ],
+   "print": null,
+   "name_ar": "حبر ٩٥٠",
+   "name_en": "Ink 950",
+   "role": "أعمق سطح داكن، ظل اللافتات",
+   "on_paper": 15.65,
+   "on_ink": 1.16
+  },
+  {
+   "token": "ink-900",
+   "group": "ink",
+   "hex": "#2B2B2B",
+   "rgb": [
+    43,
+    43,
+    43
+   ],
+   "print": null,
+   "name_ar": "حبر ٩٠٠",
+   "name_en": "Ink 900",
+   "role": "اللون الأساسي",
+   "on_paper": 13.44,
+   "on_ink": 1.0
+  },
+  {
+   "token": "ink-800",
+   "group": "ink",
+   "hex": "#444443",
+   "rgb": [
+    68,
+    68,
+    67
+   ],
+   "print": null,
+   "name_ar": "حبر ٨٠٠",
+   "name_en": "Ink 800",
+   "role": "سطح ثانٍ فوق الحبر، ولون النمط على الحبر",
+   "on_paper": 9.26,
+   "on_ink": 1.45
+  },
+  {
+   "token": "ink-600",
+   "group": "ink",
+   "hex": "#666462",
+   "rgb": [
+    102,
+    100,
+    98
+   ],
+   "print": null,
+   "name_ar": "حبر ٦٠٠",
+   "name_en": "Ink 600",
+   "role": "النص الثانوي على الورق",
+   "on_paper": 5.59,
+   "on_ink": 2.4
+  },
+  {
+   "token": "ink-400",
+   "group": "ink",
+   "hex": "#8F8B88",
+   "rgb": [
+    143,
+    139,
+    136
+   ],
+   "print": null,
+   "name_ar": "حبر ٤٠٠",
+   "name_en": "Ink 400",
+   "role": "حدود الحقول والأيقونات غير النشطة، ليس للنص",
+   "on_paper": 3.21,
+   "on_ink": 4.19
+  },
+  {
+   "token": "ink-200",
+   "group": "ink",
+   "hex": "#D5CFC9",
+   "rgb": [
+    213,
+    207,
+    201
+   ],
+   "print": null,
+   "name_ar": "حبر ٢٠٠",
+   "name_en": "Ink 200",
+   "role": "الفواصل وخطوط الجداول",
+   "on_paper": 1.47,
+   "on_ink": 9.17
+  },
+  {
+   "token": "ink-100",
+   "group": "ink",
+   "hex": "#EEE8E0",
+   "rgb": [
+    238,
+    232,
+    224
+   ],
+   "print": null,
+   "name_ar": "حبر ١٠٠",
+   "name_en": "Ink 100",
+   "role": "تظليل خفيف للصفوف والأقسام",
+   "on_paper": 1.16,
+   "on_ink": 11.63
+  },
+  {
+   "token": "white",
+   "group": "paper",
+   "hex": "#FFFFFF",
+   "rgb": [
+    255,
+    255,
+    255
+   ],
+   "print": null,
+   "name_ar": "أبيض",
+   "name_en": "White",
+   "role": "البطاقات والألواح فوق الورق، وورق الطباعة العادي",
+   "on_paper": 1.05,
+   "on_ink": 14.16
+  },
+  {
+   "token": "paper-50",
+   "group": "paper",
+   "hex": "#FFFCF8",
+   "rgb": [
+    255,
+    252,
+    248
+   ],
+   "print": null,
+   "name_ar": "ورق ٥٠",
+   "name_en": "Paper 50",
+   "role": "سطح مرفوع فوق الورق",
+   "on_paper": 1.03,
+   "on_ink": 13.84
+  },
+  {
+   "token": "paper-100",
+   "group": "paper",
+   "hex": "#FFF8F0",
+   "rgb": [
+    255,
+    248,
+    240
+   ],
+   "print": null,
+   "name_ar": "ورق ١٠٠",
+   "name_en": "Paper 100",
+   "role": "الأرضية الأساسية",
+   "on_paper": 1.0,
+   "on_ink": 13.44
+  },
+  {
+   "token": "paper-200",
+   "group": "paper",
+   "hex": "#EFE7DD",
+   "rgb": [
+    239,
+    231,
+    221
+   ],
+   "print": null,
+   "name_ar": "ورق ٢٠٠",
+   "name_en": "Paper 200",
+   "role": "المساحات المظللة، ولون النمط على الورق",
+   "on_paper": 1.16,
+   "on_ink": 11.56
+  },
+  {
+   "token": "paper-300",
+   "group": "paper",
+   "hex": "#DCD4C8",
+   "rgb": [
+    220,
+    212,
+    200
+   ],
+   "print": null,
+   "name_ar": "ورق ٣٠٠",
+   "name_en": "Paper 300",
+   "role": "الخطوط على الورق",
+   "on_paper": 1.39,
+   "on_ink": 9.64
+  },
+  {
+   "token": "nuqta-100",
+   "group": "nuqta",
+   "hex": "#FBDFCC",
+   "rgb": [
+    251,
+    223,
+    204
+   ],
+   "print": null,
+   "name_ar": "نقطة ١٠٠",
+   "name_en": "Nuqta 100",
+   "role": "خلفية ناعمة لشارة أو تنبيه",
+   "on_paper": 1.21,
+   "on_ink": 11.14
+  },
+  {
+   "token": "nuqta-500",
+   "group": "nuqta",
+   "hex": "#E8590C",
+   "rgb": [
+    232,
+    89,
+    12
+   ],
+   "print": null,
+   "name_ar": "نقطة ٥٠٠",
+   "name_en": "Nuqta 500",
+   "role": "اللمسة الأساسية",
+   "on_paper": 3.4,
+   "on_ink": 3.95
+  },
+  {
+   "token": "nuqta-600",
+   "group": "nuqta",
+   "hex": "#D15310",
+   "rgb": [
+    209,
+    83,
+    16
+   ],
+   "print": null,
+   "name_ar": "نقطة ٦٠٠",
+   "name_en": "Nuqta 600",
+   "role": "زر برتقالي عند المرور أو الضغط",
+   "on_paper": 4.02,
+   "on_ink": 3.34
+  },
+  {
+   "token": "nuqta-700",
+   "group": "nuqta",
+   "hex": "#C04C0E",
+   "rgb": [
+    192,
+    76,
+    14
+   ],
+   "print": null,
+   "name_ar": "نقطة ٧٠٠",
+   "name_en": "Nuqta 700",
+   "role": "نص أو رابط برتقالي على الورق",
+   "on_paper": 4.66,
+   "on_ink": 2.89
+  },
+  {
+   "token": "nuqta-fill",
+   "group": "nuqta",
+   "hex": "#C84D0A",
+   "rgb": [
+    200,
+    77,
+    10
+   ],
+   "print": null,
+   "name_ar": "نقطة: تعبئة",
+   "name_en": "Nuqta fill",
+   "role": "تعبئة الأزرار والشارات، والنص عليها أبيض",
+   "on_paper": 4.41,
+   "on_ink": 3.05
+  }
+ ],
+ "pairs": [
+  {
+   "fg": "ink",
+   "bg": "paper",
+   "use": "النص الأساسي على الورق",
+   "ratio": 13.44,
+   "required": 4.5
+  },
+  {
+   "fg": "ink",
+   "bg": "white",
+   "use": "النص على البطاقات البيضاء",
+   "ratio": 14.16,
+   "required": 4.5
+  },
+  {
+   "fg": "ink-600",
+   "bg": "paper",
+   "use": "النص الثانوي على الورق",
+   "ratio": 5.59,
+   "required": 4.5
+  },
+  {
+   "fg": "paper",
+   "bg": "ink",
+   "use": "النص على الحبر",
+   "ratio": 13.44,
+   "required": 4.5
+  },
+  {
+   "fg": "nuqta",
+   "bg": "ink",
+   "use": "البرتقالي على الحبر: أشكال ونص كبير",
+   "ratio": 3.95,
+   "required": 3.0
+  },
+  {
+   "fg": "white",
+   "bg": "nuqta-fill",
+   "use": "النص على زر برتقالي",
+   "ratio": 4.64,
+   "required": 4.5
+  },
+  {
+   "fg": "nuqta-700",
+   "bg": "paper",
+   "use": "رابط برتقالي على الورق",
+   "ratio": 4.66,
+   "required": 4.5
+  },
+  {
+   "fg": "ink-400",
+   "bg": "paper",
+   "use": "حد حقل أو أيقونة غير نشطة",
+   "ratio": 3.21,
+   "required": 3.0
+  },
+  {
+   "fg": "white",
+   "bg": "nuqta",
+   "use": "الأبيض على البرتقالي نفسه",
+   "ratio": 3.58,
+   "required": null
+  },
+  {
+   "fg": "ink",
+   "bg": "nuqta",
+   "use": "الحبر على البرتقالي نفسه",
+   "ratio": 3.95,
+   "required": null
+  },
+  {
+   "fg": "nuqta",
+   "bg": "paper",
+   "use": "البرتقالي على الورق: للنقطة والأشكال الكبيرة فقط",
+   "ratio": 3.4,
+   "required": null
+  }
+ ]
+}
