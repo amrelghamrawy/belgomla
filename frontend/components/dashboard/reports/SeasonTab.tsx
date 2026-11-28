@@ -3,7 +3,6 @@
 import { CalendarRangeIcon } from "lucide-react";
 import Link from "next/link";
 
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { NativeSelect } from "@/components/ui/native-select";
@@ -17,7 +16,9 @@ import { defaultSeasonId, useSeasonReport, useSeasons } from "@/lib/dashboard/se
 import { formatDateTime, formatDay } from "@/lib/format/date";
 import { formatMoney, formatPercent } from "@/lib/format/money";
 
+import { Money } from "../common/Money";
 import { EmptyBlock, ErrorBlock, LoadingBlock } from "../common/States";
+import { SeasonStatusBadge } from "../seasons/SeasonStatusBadge";
 import { KpiTile } from "./KpiTile";
 import type { SetQuery } from "./ReportToolbar";
 import { TrendChart } from "./SalesTrendChart";
@@ -76,9 +77,7 @@ export function SeasonTab({ query, setQuery }: { query: ListQuery; setQuery: Set
         </NativeSelect>
         {report.data !== undefined && (
           <>
-            <Badge variant={report.data.season.status === "current" ? "default" : "secondary"}>
-              {report.data.season.status_label}
-            </Badge>
+            <SeasonStatusBadge status={report.data.season.status}>{report.data.season.status_label}</SeasonStatusBadge>
             <div className="text-muted-foreground flex min-w-0 flex-col text-xs leading-relaxed">
               <span>{copy.rangeLabel(formatDay(report.data.from), formatDay(report.data.to))}</span>
               <span data-testid="generated-at">{copy.generatedAt(formatDateTime(report.data.generated_at))}</span>
@@ -140,7 +139,12 @@ function Kpis({ current, before }: { current: SeasonFigures; before: SeasonFigur
 
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-      <KpiTile label={season.net} value={formatMoney(current.net)} delta={delta((f) => f.net)} testId="season-net" />
+      <KpiTile
+        label={season.net}
+        value={<Money value={current.net} figure />}
+        delta={delta((f) => f.net)}
+        testId="season-net"
+      />
       <KpiTile
         label={season.orders}
         value={current.orders}
@@ -152,21 +156,21 @@ function Kpis({ current, before }: { current: SeasonFigures; before: SeasonFigur
       />
       <KpiTile
         label={season.netProfit}
-        value={current.net_profit === null ? season.unknown : formatMoney(current.net_profit)}
+        value={current.net_profit === null ? season.unknown : <Money value={current.net_profit} figure />}
         delta={delta((f) => f.net_profit)}
         hint={percent(current.net_margin, season.margin)}
         testId="season-profit"
       />
       <KpiTile
         label={season.collected}
-        value={formatMoney(current.collected)}
+        value={<Money value={current.collected} figure />}
         delta={delta((f) => f.collected)}
         hint={percent(current.collection_rate, season.collectionRate)}
         testId="season-collected"
       />
       <KpiTile
         label={season.returns}
-        value={formatMoney(current.returns)}
+        value={<Money value={current.returns} figure />}
         delta={delta((f) => f.returns)}
         upIsGood={false}
         hint={percent(current.return_rate, season.returnRate)}

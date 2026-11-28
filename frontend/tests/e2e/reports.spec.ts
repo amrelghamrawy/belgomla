@@ -1,6 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 
-import { loginAsOwner } from "./helpers";
+import { api, loginAsOwner } from "./helpers";
 
 // V2 Task 16 (D94): the reports page's tabs on the demo store (alnoor has about two months of delivered orders).
 // Read-only: it changes no data. Every tab must load its table, say when it was computed, export a file and fit the
@@ -30,11 +30,15 @@ test("the owner opens every report tab on the demo store and exports each report
   await expect(page.getByTestId("status")).toBeVisible();
   await noSidewaysScroll(page, "overview");
 
-  // المبيعات: the season preset widens the range for every tab (it stays in the URL).
+  // المبيعات: the season preset widens the range for every tab (it stays in the URL). D114 f: it runs from the
+  // current season's first day; the demo seasons are dated from today, so the spec reads the day from the API.
+  const seasons = await api<{ data: { status: string; starts_on: string }[] }>(page, "GET", "/api/dashboard/seasons");
+  const current = seasons.body.data.find((season) => season.status === "current");
+  expect(current, "the demo store has a current season").toBeDefined();
   await page.getByRole("tab", { name: "المبيعات" }).click();
   await page.getByRole("button", { name: "هذا الموسم" }).click();
   await expect(page).toHaveURL(/tab=sales/);
-  await expect(page).toHaveURL(/from=\d{4}-08-01/);
+  await expect(page).toHaveURL(new RegExp(`from=${current?.starts_on}`));
   await expect(page.getByRole("button", { name: "هذا الموسم" })).toHaveAttribute("aria-pressed", "true");
   // D104: the period rows fold under the chart; open them.
   await page.getByText(/عرض الجدول التفصيلي/).click();

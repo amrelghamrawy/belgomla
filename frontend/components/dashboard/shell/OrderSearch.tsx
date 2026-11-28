@@ -11,7 +11,7 @@ const copy = ar.dashboard.nav;
 
 /**
  * D104: the top bar's search, for the first daily job: type an order number (or part of it) and land on the
- * orders list filtered by it. An empty search does nothing.
+ * orders list filtered by it. An empty search does nothing. D116: a borderless Paper pill, 256px from 1024px.
  */
 export function OrderSearch() {
   const router = useRouter();
@@ -38,7 +38,7 @@ export function OrderSearch() {
         placeholder={copy.search}
         value={q}
         onChange={(event) => setQ(event.target.value)}
-        className="bg-muted h-10 rounded-full border-0 ps-9! shadow-none"
+        className="bg-paper h-10 rounded-full border-0 ps-9! shadow-none"
       />
     </form>
   );

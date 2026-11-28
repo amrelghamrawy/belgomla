@@ -14,9 +14,12 @@ import {
 
 import type { SalesReport } from "@/lib/api/types";
 import { ar } from "@/lib/copy/ar";
+import { useEntranceMotion } from "@/lib/dashboard/motion";
 import { formatDate } from "@/lib/format/date";
 import { formatMoney } from "@/lib/format/money";
 import { cn } from "@/lib/utils";
+
+import { AXIS_TICK, CHART_COLORS, COLUMN } from "./chart-theme";
 
 const copy = ar.dashboard.reports;
 
@@ -43,30 +46,35 @@ function SalesTooltip({ active, payload }: TooltipContentProps<TooltipValueType,
   }
 
   return (
-    <div className="bg-popover text-popover-foreground rounded-md border px-3 py-2 text-xs shadow-md">
-      <p className="font-medium">{point.label}</p>
-      <p>
-        {copy.net}: {formatMoney(point.netMoney)}
+    <div className="bg-popover shadow-menu grid min-w-40 gap-1 rounded-xl border border-[rgb(43_43_43/0.07)] px-3 py-2.5 text-xs">
+      <p className="text-muted-foreground font-medium">{point.label}</p>
+      <p className="flex items-center gap-2">
+        <span aria-hidden className="bg-nuqta inline-block size-2.5 shrink-0 rounded-[3px]" />
+        <strong className="text-sm font-semibold tabular-nums">{formatMoney(point.netMoney)}</strong>
+        <span className="text-muted-foreground ms-auto">{copy.net}</span>
       </p>
       {point.returns > 0 && (
-        <p className="text-destructive">
-          {copy.returns}: {formatMoney(point.returnsMoney)}
+        <p className="flex items-center gap-2">
+          <span aria-hidden className="bg-destructive inline-block size-2.5 shrink-0 rounded-[3px]" />
+          <strong className="text-sm font-semibold tabular-nums">{formatMoney(point.returnsMoney)}</strong>
+          <span className="text-muted-foreground ms-auto">{copy.returns}</span>
         </p>
       )}
       <p className="text-muted-foreground">
-        {copy.orders}: {point.orders}
+        {copy.orders}: <span className="tabular-nums">{point.orders}</span>
       </p>
     </div>
   );
 }
 
 /**
- * Net sales per period as columns in the brand color, with the period's returns (BR-R05) as a second, muted
- * series beside them and a two-entry legend; thin columns with a rounded cap on a recessive grid; a hover tooltip
- * per column; time runs right to left in RTL (the axis is reversed and the value axis sits on the right). The
- * table view carries the same numbers.
+ * D116 «Sales chart (overview)»: net sales per period as nuqta columns with the period's returns (BR-R05) in Danger
+ * beside them, 4px top corners and a 2px gap between neighbours, a two-entry legend, a Hairline grid and a tooltip
+ * per period; time runs right to left in RTL (the axis is reversed and the value axis sits on the right). The table
+ * view carries the same numbers.
  */
 export function SalesChart({ report, className = "h-72" }: { report: SalesReport; className?: string }) {
+  const motion = useEntranceMotion();
   const points: Point[] = report.buckets.map((bucket) => ({
     label: formatDate(bucket.period_start),
     net: Number(bucket.net),
@@ -79,27 +87,28 @@ export function SalesChart({ report, className = "h-72" }: { report: SalesReport
   return (
     <figure
       aria-label={copy.chartLabel(formatDate(report.from), formatDate(report.to))}
-      className={cn("flex w-full flex-col gap-1", className)}
+      className={cn("flex w-full flex-col gap-2", className)}
     >
-      <figcaption className="text-muted-foreground flex gap-4 text-xs">
-        <span className="flex items-center gap-1">
-          <span aria-hidden className="bg-primary inline-block size-2.5 rounded-sm" />
+      <figcaption className="text-muted-foreground flex gap-4 text-[0.8125rem]">
+        <span className="flex items-center gap-1.5">
+          <span aria-hidden className="bg-nuqta inline-block size-2.5 rounded-[3px]" />
           {copy.net}
         </span>
-        <span className="flex items-center gap-1">
-          <span aria-hidden className="bg-destructive/60 inline-block size-2.5 rounded-sm" />
+        <span className="flex items-center gap-1.5">
+          <span aria-hidden className="bg-destructive inline-block size-2.5 rounded-[3px]" />
           {copy.returns}
         </span>
       </figcaption>
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={points} margin={{ top: 8, right: 8, bottom: 8, left: 8 }} barCategoryGap={2}>
-          <CartesianGrid vertical={false} stroke="var(--border)" strokeWidth={1} />
+        <BarChart data={points} margin={{ top: 8, right: 4, bottom: 4, left: 10 }} barGap={2} barCategoryGap="18%">
+          <CartesianGrid vertical={false} stroke={CHART_COLORS.grid} strokeWidth={1} />
           <XAxis
             dataKey="label"
             reversed
             tickLine={false}
-            axisLine={{ stroke: "var(--border)" }}
-            tick={{ fill: "var(--muted-foreground)", fontSize: 11 }}
+            axisLine={{ stroke: CHART_COLORS.base }}
+            tick={AXIS_TICK}
+            tickMargin={8}
             minTickGap={16}
           />
           <YAxis
@@ -107,18 +116,27 @@ export function SalesChart({ report, className = "h-72" }: { report: SalesReport
             tickLine={false}
             axisLine={false}
             width={48}
-            tick={{ fill: "var(--muted-foreground)", fontSize: 11 }}
+            tick={AXIS_TICK}
             tickFormatter={compact}
           />
-          <Tooltip content={SalesTooltip} cursor={{ fill: "var(--muted)", opacity: 0.6 }} />
-          <Bar dataKey="net" fill="var(--primary)" maxBarSize={24} radius={[4, 4, 0, 0]} isAnimationActive={false} />
+          <Tooltip content={SalesTooltip} cursor={{ fill: "var(--paper)" }} />
+          <Bar
+            dataKey="net"
+            fill={CHART_COLORS.current}
+            maxBarSize={COLUMN.maxBarSize}
+            radius={COLUMN.radius}
+            isAnimationActive={motion}
+            animationDuration={900}
+            animationEasing="ease-out"
+          />
           <Bar
             dataKey="returns"
-            fill="var(--destructive)"
-            fillOpacity={0.6}
-            maxBarSize={24}
-            radius={[4, 4, 0, 0]}
-            isAnimationActive={false}
+            fill={CHART_COLORS.danger}
+            maxBarSize={COLUMN.maxBarSize}
+            radius={COLUMN.radius}
+            isAnimationActive={motion}
+            animationDuration={900}
+            animationEasing="ease-out"
           />
         </BarChart>
       </ResponsiveContainer>

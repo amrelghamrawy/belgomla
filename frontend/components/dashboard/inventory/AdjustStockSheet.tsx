@@ -94,7 +94,7 @@ export function AdjustForm({ row, onDone }: { row: InventoryRow; onDone: () => v
         ).map(([label, value]) => (
           <div key={label} className="rounded-md border p-2">
             <dt className="text-muted-foreground text-xs">{label}</dt>
-            <dd className="text-lg font-bold">{value}</dd>
+            <dd className="text-lg font-semibold">{value}</dd>
           </div>
         ))}
       </dl>

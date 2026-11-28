@@ -62,7 +62,7 @@ export function InventoryPage() {
         title={copy.title}
         description={copy.description}
         actions={
-          <Button variant={bulk ? "default" : "outline"} onClick={() => setBulk(!bulk)} aria-pressed={bulk}>
+          <Button variant="outline" onClick={() => setBulk(!bulk)} aria-pressed={bulk}>
             {copy.bulk}
           </Button>
         }

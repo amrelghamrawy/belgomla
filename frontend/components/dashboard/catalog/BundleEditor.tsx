@@ -257,7 +257,7 @@ export function BundleForm({ product, units, categories }: FormProps) {
       </div>
 
       <fieldset className="flex min-w-0 flex-col gap-3 rounded-xl border p-4" data-testid="bundle-components">
-        <legend className="px-1 font-bold">{copy.components}</legend>
+        <legend className="px-1 font-semibold">{copy.components}</legend>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-muted-foreground text-sm">{copy.componentsHint}</p>
           <BundleComponentPicker
@@ -353,7 +353,7 @@ export function BundleForm({ product, units, categories }: FormProps) {
       </fieldset>
 
       <fieldset className="grid grid-cols-1 gap-4 rounded-xl border p-4 md:grid-cols-2">
-        <legend className="px-1 font-bold">{copy.pricing}</legend>
+        <legend className="px-1 font-semibold">{copy.pricing}</legend>
         <Field>
           <FieldLabel htmlFor="bundle-pricing-mode">{copy.mode}</FieldLabel>
           <NativeSelect id="bundle-pricing-mode" {...form.register("pricing.mode")}>
@@ -379,11 +379,11 @@ export function BundleForm({ product, units, categories }: FormProps) {
           <dt className="text-muted-foreground">{copy.sum}</dt>
           <dd data-testid="bundle-sum">{formatMoney(totals.sum)}</dd>
           <dt className="text-muted-foreground">{copy.price}</dt>
-          <dd className="font-bold" data-testid="bundle-price">
+          <dd className="font-semibold" data-testid="bundle-price">
             {totals.price === null ? "—" : formatMoney(totals.price)}
           </dd>
           <dt className="text-muted-foreground">{copy.saving}</dt>
-          <dd className="text-primary font-semibold" data-testid="bundle-saving">
+          <dd className="text-ok font-semibold" data-testid="bundle-saving">
             {totals.saving === null ? "—" : formatMoney(totals.saving)}
           </dd>
         </dl>

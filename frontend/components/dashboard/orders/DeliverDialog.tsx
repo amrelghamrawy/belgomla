@@ -152,7 +152,7 @@ function DeliverForm({
         </ul>
       )}
       {partial && (
-        <p className="text-sm font-bold" data-testid="delivered-total">
+        <p className="text-sm font-semibold" data-testid="delivered-total">
           {copy.total(formatMoney(deliveredItemsTotal(order, delivered)))}
         </p>
       )}

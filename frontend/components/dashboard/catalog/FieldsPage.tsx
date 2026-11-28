@@ -30,6 +30,7 @@ import {
 import { applyServerErrors } from "@/lib/forms/server-errors";
 
 import { EmptyBlock, ErrorBlock, LoadingBlock, PageHeader } from "../common/States";
+import { StateBadge } from "../common/StateBadge";
 
 const copy = ar.dashboard.fields;
 const KINDS: readonly CategoryKind[] = ["books", "stationery", "toys", "general"];
@@ -460,7 +461,9 @@ function OptionRow({ fieldId, option }: { fieldId: number; option?: FieldOption 
           onChange={(event) => setOrder(event.target.value)}
         />
         {archived ? (
-          <Badge variant="secondary">{ar.dashboard.archived}</Badge>
+          <StateBadge tone="done" icon={ArchiveIcon}>
+            {ar.dashboard.archived}
+          </StateBadge>
         ) : (
           <Button
             type="submit"

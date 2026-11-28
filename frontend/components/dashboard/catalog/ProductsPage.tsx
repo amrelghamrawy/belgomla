@@ -1,6 +1,6 @@
 "use client";
 
-import { CopyIcon } from "lucide-react";
+import { CalendarClockIcon, CheckIcon, CirclePauseIcon, CopyIcon } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useState } from "react";
@@ -33,6 +33,7 @@ import { FilterPanel } from "../common/FilterPanel";
 import { NewPromotionButton } from "../pricing/PromotionDialog";
 import { Pager } from "../common/Pager";
 import { EmptyBlock, ErrorBlock, LoadingBlock, PageHeader } from "../common/States";
+import { StateBadge, type StateTone } from "../common/StateBadge";
 import { BulkPricingDialog } from "./BulkPricingDialog";
 import { BulkStatusDialog } from "./BulkStatusDialog";
 import { ExportButtons } from "./ExportButtons";
@@ -41,6 +42,13 @@ import { ImportWizard } from "./ImportWizard";
 
 const copy = ar.dashboard.products;
 const STATUSES: ProductStatus[] = ["active", "coming_soon", "inactive"];
+
+/** D116: an active product in green, a coming one neutral, an inactive one receding. */
+const PRODUCT_STATUS_LOOK: Record<ProductStatus, { tone: StateTone; icon: typeof CheckIcon }> = {
+  active: { tone: "good", icon: CheckIcon },
+  coming_soon: { tone: "neutral", icon: CalendarClockIcon },
+  inactive: { tone: "done", icon: CirclePauseIcon },
+};
 
 /**
  * The product list with the store's facets plus status and low stock, bulk actions and duplicate (BR-P12), and the
@@ -154,9 +162,7 @@ function ProductRow({ product }: { product: DashboardProduct }) {
       </TableCell>
       <TableCell>{product.category?.name ?? ar.dashboard.none}</TableCell>
       <TableCell>
-        <Badge variant={product.status === "active" ? "default" : "secondary"}>
-          {ar.dashboard.productStatuses[product.status]}
-        </Badge>
+        <StateBadge {...PRODUCT_STATUS_LOOK[product.status]}>{ar.dashboard.productStatuses[product.status]}</StateBadge>
       </TableCell>
       <TableCell className="whitespace-nowrap">
         {product.sku?.base_price ? formatMoney(product.sku.base_price) : ar.dashboard.none}

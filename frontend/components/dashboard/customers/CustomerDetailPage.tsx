@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronRightIcon, PencilIcon, TrashIcon } from "lucide-react";
+import { ChevronRightIcon, CircleSlashIcon, PencilIcon, TrashIcon } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -41,6 +41,7 @@ import { useCan } from "@/lib/dashboard/permissions";
 import { Pager } from "../common/Pager";
 import { ReasonDialog } from "../common/ReasonDialog";
 import { EmptyBlock, ErrorBlock, LoadingBlock, PageHeader } from "../common/States";
+import { StateBadge } from "../common/StateBadge";
 import { AddressDialog, addressInput } from "./AddressDialog";
 import { CustomerPricesTab } from "./CustomerPricesTab";
 import { CustomerStatusBadge, inviteMessage } from "./CustomerStatusBadge";
@@ -422,7 +423,7 @@ function RecentOrders({ customer }: { customer: DashboardCustomer }) {
             {orders.map((order) => (
               <li key={order.id} className="flex items-center justify-between gap-2 py-2 text-sm">
                 <Link href={`/dashboard/orders/${order.number}`} className="font-medium hover:underline">
-                  <bdi className="text-primary font-bold tabular-nums">#{order.number}</bdi>
+                  <bdi className="text-foreground font-semibold tabular-nums">#{order.number}</bdi>
                 </Link>
                 <span>{ar.orders.statuses[order.status]}</span>
                 <span className="text-muted-foreground">{formatDateTime(order.placed_at)}</span>
@@ -475,8 +476,8 @@ function Statement({ customerId }: { customerId: number }) {
             <dd
               className={
                 label === labels.overdue && summary.overdue !== "0.00"
-                  ? "text-destructive text-lg font-bold"
-                  : "text-lg font-bold"
+                  ? "text-destructive text-lg font-semibold"
+                  : "text-lg font-semibold"
               }
             >
               {value}
@@ -544,7 +545,9 @@ function Credits({ customerId }: { customerId: number }) {
                 </span>
               </span>
               {credit.is_voided ? (
-                <Badge variant="secondary">{labels.voidedBadge}</Badge>
+                <StateBadge tone="done" icon={CircleSlashIcon}>
+                  {labels.voidedBadge}
+                </StateBadge>
               ) : (
                 credit.remaining === credit.amount && (
                   <ReasonDialog

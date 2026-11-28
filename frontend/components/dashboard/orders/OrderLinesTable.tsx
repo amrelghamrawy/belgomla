@@ -173,7 +173,7 @@ function LineHints({ line }: { line: OrderQuoteLine }) {
     <>
       <span className="text-muted-foreground text-xs">{copy.available(line.available, line.unit)}</span>
       {ar.dashboard.orders.priceSources[line.price_source] !== undefined && (
-        <span className="text-primary text-xs" data-testid={`price-source-${line.sku_unit_id}`}>
+        <span className="text-nuqta-ink text-xs" data-testid={`price-source-${line.sku_unit_id}`}>
           {ar.dashboard.orders.priceSources[line.price_source]}
         </span>
       )}

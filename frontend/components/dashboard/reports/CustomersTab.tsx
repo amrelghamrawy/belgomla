@@ -3,7 +3,6 @@
 import Link from "next/link";
 
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -17,6 +16,7 @@ import { formatPhone } from "@/lib/format/phone";
 
 import { Money } from "../common/Money";
 import { Pager } from "../common/Pager";
+import { Segmented } from "../common/Segmented";
 import { EmptyBlock, ErrorBlock, LoadingBlock } from "../common/States";
 import { ReportToolbar, type SetQuery } from "./ReportToolbar";
 
@@ -54,19 +54,13 @@ export function CustomersTab({ query, setQuery }: { query: ListQuery; setQuery: 
           />
         </label>
       </ReportToolbar>
-      <div className="flex flex-wrap gap-1" role="group" aria-label={copy.view}>
-        {VIEWS.map((option) => (
-          <Button
-            key={option}
-            size="sm"
-            variant={view === option ? "default" : "outline"}
-            aria-pressed={view === option}
-            onClick={() => setQuery({ view: option === "top" ? null : option })}
-          >
-            {copy.views[option]}
-          </Button>
-        ))}
-      </div>
+      <Segmented
+        label={copy.view}
+        className="self-start"
+        options={VIEWS.map((option) => ({ value: option, label: copy.views[option] }))}
+        value={view}
+        onChange={(option) => setQuery({ view: option === "top" ? null : option })}
+      />
       {report.isError && <ErrorBlock error={report.error} onRetry={() => void report.refetch()} />}
       {report.isPending && <LoadingBlock rows={4} />}
       {report.data !== undefined && (

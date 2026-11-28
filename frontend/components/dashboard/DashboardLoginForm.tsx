@@ -48,7 +48,7 @@ export function DashboardLoginForm() {
     <Card className="w-full max-w-sm">
       <CardHeader className="border-b">
         <CardTitle>
-          <h1 className="text-xl font-extrabold">{ar.auth.dashboardLoginTitle}</h1>
+          <h1 className="text-xl font-semibold">{ar.auth.dashboardLoginTitle}</h1>
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -79,7 +79,7 @@ export function DashboardLoginForm() {
             {/* D112: a code on WhatsApp to the mobile stored on the user. */}
             <Link
               href="/dashboard/forgot-password"
-              className="text-primary self-start text-sm underline-offset-4 hover:underline"
+              className="text-nuqta-ink self-start text-sm underline-offset-4 hover:underline"
             >
               {ar.auth.forgot}
             </Link>

@@ -28,6 +28,7 @@ Line coverage is enforced, not reviewed. PHP 8.5 at `C:\php` has PCOV (`php_pcov
 
 - Backend: `test:unit` runs `pest --parallel --coverage --min=99` (measured 99.4%; pinkary enforces 98.8). It costs about a minute on top of the plain run. `phpunit.xml` sets `memory_limit` to 2G because the coverage report does not fit in 512M.
 - Frontend: `npm run test:coverage` (what preflight runs) fails under lines 85, statements 85, branches 81 or functions 79 (`vitest.config.mts`, measured 85.8 / 85.5 / 81.5 / 79.1). `npm test` stays the fast run without coverage.
+- Run Vitest from `D:/belgomla/frontend` (`D:\belgomla\frontend`) with a capital `D:`. Started from `d:\...` (a lower-case drive, as some terminals and Git Bash's `/d/` give), the setup file and the runner load two copies of `vitest` and every file fails with «Vitest failed to find the current suite» before a test runs.
 
 A new class or component still ships with its own test; the floor only catches what review misses. Run the coverage suites on an idle machine: under load (another session's suite running in parallel) vitest's 5 s timeouts fail tests that pass alone.
 

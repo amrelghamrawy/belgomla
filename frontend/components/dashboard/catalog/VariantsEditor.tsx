@@ -95,7 +95,7 @@ export function VariantsEditor({
     <section className="flex flex-col gap-4" aria-labelledby="product-variants-title">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <h3 id="product-variants-title" className="font-bold">
+          <h3 id="product-variants-title" className="font-semibold">
             {copy.title}{" "}
             <span className="text-muted-foreground text-sm font-normal">({copy.count(variants.length)})</span>
           </h3>
@@ -153,7 +153,7 @@ export function VariantsEditor({
               aria-label={label}
             >
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                <p className="font-bold sm:col-span-2 lg:col-span-1 lg:self-center">{label}</p>
+                <p className="font-semibold sm:col-span-2 lg:col-span-1 lg:self-center">{label}</p>
                 <Field data-invalid={rowErrors?.code !== undefined}>
                   <FieldLabel htmlFor={id("code")}>
                     <LabelText text={copy.code} need="required" />

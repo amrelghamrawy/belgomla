@@ -1,11 +1,10 @@
 "use client";
 
-import { BanIcon } from "lucide-react";
+import { BanIcon, CircleSlashIcon } from "lucide-react";
 import Link from "next/link";
 import { type FormEvent, useState } from "react";
 import { toast } from "sonner";
 
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -21,6 +20,7 @@ import { FilterPanel } from "../common/FilterPanel";
 import { Pager } from "../common/Pager";
 import { ReasonDialog } from "../common/ReasonDialog";
 import { EmptyBlock, ErrorBlock, LoadingBlock, PageHeader } from "../common/States";
+import { StateBadge } from "../common/StateBadge";
 
 const copy = ar.dashboard.returns;
 
@@ -108,7 +108,7 @@ function ReturnRow({ orderReturn }: { orderReturn: OrderReturn }) {
       <TableCell>
         {orderReturn.order ? (
           <Link href={`/dashboard/orders/${orderReturn.order.number}`} className="font-medium hover:underline">
-            <bdi className="text-primary font-bold tabular-nums">#{orderReturn.order.number}</bdi> ·{" "}
+            <bdi className="text-foreground font-semibold tabular-nums">#{orderReturn.order.number}</bdi> ·{" "}
             {copy.returnNumber(orderReturn.number)}
           </Link>
         ) : (
@@ -133,7 +133,9 @@ function ReturnRow({ orderReturn }: { orderReturn: OrderReturn }) {
       <TableCell>
         {orderReturn.is_voided ? (
           <div className="flex flex-col items-start gap-1">
-            <Badge variant="secondary">{copy.voidedBadge}</Badge>
+            <StateBadge tone="done" icon={CircleSlashIcon}>
+              {copy.voidedBadge}
+            </StateBadge>
             {orderReturn.void_reason !== null && (
               <span className="text-muted-foreground max-w-48 text-xs">{orderReturn.void_reason}</span>
             )}

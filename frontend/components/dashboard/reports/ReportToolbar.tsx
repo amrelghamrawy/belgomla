@@ -28,6 +28,7 @@ import { formatDateTime, formatDay } from "@/lib/format/date";
 
 import { FilterPanel } from "../common/FilterPanel";
 import { Hint } from "../common/Hint";
+import { Segmented } from "../common/Segmented";
 
 const copy = ar.dashboard.reports;
 const GROUPS: SalesGrouping[] = ["day", "week", "month"];
@@ -60,6 +61,7 @@ export function ReportToolbar({ report, query, setQuery, range, generatedAt, chi
   const seasons = useSeasons(seasonsOn);
   const season = seasonsOn ? seasonRange(seasons.data ?? [], today) : null;
   const pressed = activePreset(query.from, query.to, today, season);
+  const presets = presetRanges(today, season);
   const categories = useDashboardCategories(keys.includes("category_id") && allowed("orders.view"));
   const groups = useCustomerGroups(keys.includes("customer_group_id") && allowed("pricing.customers"));
 
@@ -68,24 +70,19 @@ export function ReportToolbar({ report, query, setQuery, range, generatedAt, chi
       <FilterPanel
         active={activeFilters(query, keys)}
         leading={
-          // D104: the presets as one segmented control; the chosen period is solid brand.
-          <div
-            className="bg-card shadow-panel flex flex-wrap items-center gap-1 rounded-2xl p-1"
-            role="group"
-            aria-label={copy.period}
-          >
-            {presetRanges(today, season).map(([preset, presetValue]) => (
-              <Button
-                key={preset}
-                variant={pressed === preset ? "default" : "ghost"}
-                size="sm"
-                aria-pressed={pressed === preset}
-                onClick={() => setQuery(presetValue)}
-              >
-                {copy.presets[preset]}
-              </Button>
-            ))}
-          </div>
+          // D104, D116: the presets as one segmented control; the chosen period is solid Ink.
+          <Segmented
+            label={copy.period}
+            options={presets.map(([preset]) => ({ value: preset, label: copy.presets[preset] }))}
+            value={pressed}
+            onChange={(preset) => {
+              const range = presets.find(([value]) => value === preset);
+
+              if (range !== undefined) {
+                setQuery(range[1]);
+              }
+            }}
+          />
         }
         trailing={
           <>
@@ -182,7 +179,7 @@ export function ReportExportButtons({ report, params }: { report: ReportName; pa
   };
 
   return (
-    <div className="bg-card shadow-panel flex items-center gap-1 rounded-2xl p-1">
+    <div data-slot="tool-pill" className="bg-card flex items-center gap-0.5 rounded-full p-[3px]">
       <Hint text={copy.exportHint}>
         <Button variant="ghost" size="sm" disabled={exporter.isPending} onClick={() => run("xlsx")}>
           <DownloadIcon />

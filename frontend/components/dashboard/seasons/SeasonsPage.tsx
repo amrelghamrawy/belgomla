@@ -15,7 +15,6 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { FieldError } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -33,6 +32,7 @@ import {
 import { formatDay } from "@/lib/format/date";
 
 import { EmptyBlock, ErrorBlock, LoadingBlock, PageHeader } from "../common/States";
+import { SeasonStatusBadge } from "./SeasonStatusBadge";
 
 const copy = ar.dashboard.seasons;
 
@@ -58,7 +58,7 @@ function SeasonsList() {
 
   return (
     <>
-      <div className="bg-card shadow-panel max-w-3xl rounded-[20px] p-4">
+      <div className="bg-card max-w-3xl rounded-[20px] p-4">
         <SeasonForm />
       </div>
       {seasons.isError && <ErrorBlock error={seasons.error} onRetry={() => void seasons.refetch()} />}
@@ -69,7 +69,7 @@ function SeasonsList() {
           {seasons.data.map((season) => (
             <li
               key={`${season.id}-${season.name}-${season.starts_on}-${season.ends_on}`}
-              className="bg-card shadow-panel rounded-[20px] p-4"
+              className="bg-card rounded-[20px] p-4"
             >
               <SeasonForm season={season} />
             </li>
@@ -90,7 +90,7 @@ function SeasonsSwitch() {
   }
 
   return (
-    <div className="bg-card shadow-panel flex max-w-3xl items-start justify-between gap-4 rounded-[20px] p-4">
+    <div className="bg-card flex max-w-3xl items-start justify-between gap-4 rounded-[20px] p-4">
       <div className="flex min-w-0 flex-col gap-1">
         <label htmlFor="seasons-enabled" className="text-sm font-medium">
           {copy.switchLabel}
@@ -187,9 +187,9 @@ function SeasonForm({ season }: { season?: Season }) {
     <form onSubmit={submit} noValidate className="flex flex-col gap-3" aria-label={season?.name ?? copy.add}>
       {season !== undefined && (
         <div className="flex flex-wrap items-center gap-2 text-sm">
-          <Badge variant={season.status === "current" ? "default" : "secondary"} data-testid={`${id}-status`}>
+          <SeasonStatusBadge status={season.status} data-testid={`${id}-status`}>
             {copy.status[season.status]}
-          </Badge>
+          </SeasonStatusBadge>
           <span className="text-muted-foreground" data-testid={`${id}-range`}>
             {formatDay(season.starts_on)} –{" "}
             {season.effective_ends_on === null ? copy.runsOn : formatDay(season.effective_ends_on)}

@@ -68,21 +68,22 @@ export function OrdersPage() {
           ) : undefined
         }
       />
-      <nav aria-label={copy.status} className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1">
+      {/* D116: the statuses as a segmented bar; the open one is solid Ink. On a phone the bar scrolls, the page does not. */}
+      <nav aria-label={copy.status} data-slot="segmented" className="self-start">
         {[undefined, ...STATUSES].map((status) => {
           const active = query.status === status;
 
           return (
-            <Button
+            <button
               key={status ?? "all"}
-              size="sm"
-              variant={active ? "default" : "outline"}
+              type="button"
+              data-slot="segment"
               aria-current={active ? "page" : undefined}
-              className="shrink-0"
+              className="focus-visible:outline-ring text-sm whitespace-nowrap outline-none focus-visible:outline-2 focus-visible:outline-offset-2"
               onClick={() => setQuery({ status: status ?? null })}
             >
               {status === undefined ? copy.all : ar.orders.statuses[status]}
-            </Button>
+            </button>
           );
         })}
       </nav>
@@ -191,7 +192,7 @@ export function OrdersPage() {
                 >
                   <TableCell className="font-medium">
                     <Link href={`/dashboard/orders/${order.number}`} className="hover:underline">
-                      <bdi className="text-primary font-bold tabular-nums">#{order.number}</bdi>
+                      <bdi className="text-foreground font-semibold tabular-nums">#{order.number}</bdi>
                     </Link>
                   </TableCell>
                   <TableCell>{order.customer?.name ?? order.delivery.name}</TableCell>

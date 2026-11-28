@@ -190,7 +190,7 @@ function ReturnForm({
                   {copy.alreadyReturned}: {line.returned} · {formatMoney(line.unit_price)}
                 </span>
                 {bundles[line.order_item_id] !== undefined && (
-                  <span className="text-primary text-xs" data-testid={`return-bundle-${line.order_item_id}`}>
+                  <span className="text-nuqta-ink text-xs" data-testid={`return-bundle-${line.order_item_id}`}>
                     {ar.orders.inBundle(bundles[line.order_item_id] ?? "")}
                   </span>
                 )}

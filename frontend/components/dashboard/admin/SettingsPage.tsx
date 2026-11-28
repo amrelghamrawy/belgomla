@@ -374,7 +374,7 @@ export function SettingsForm({ settings }: { settings: DashboardSettings }) {
             data-testid="brand-preview"
           >
             <p className="text-muted-foreground mb-2 text-xs">{copy.preview}</p>
-            <p className="text-primary mb-2 font-bold">{settings.name}</p>
+            <p className="text-primary mb-2 font-semibold">{settings.name}</p>
             <p className="mb-3 text-sm">{copy.previewText}</p>
             <span className="bg-primary text-primary-foreground inline-flex h-9 items-center rounded-md px-4 text-sm">
               {copy.previewButton}
@@ -640,7 +640,7 @@ function InvitationCard({ storeName, fallback, registration, value, error, onCha
           <p className="text-sm whitespace-pre-line">
             {renderInvitation(value, { customer: text.sampleCustomer, store: storeName, days: INVITATION_TTL_DAYS })}
           </p>
-          <p className="text-primary text-sm" dir="ltr">
+          <p className="text-nuqta-ink text-sm" dir="ltr">
             {text.link}
           </p>
         </div>

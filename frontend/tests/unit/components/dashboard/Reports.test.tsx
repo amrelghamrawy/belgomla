@@ -179,8 +179,13 @@ describe("SalesTab", () => {
     expect(screen.getByTestId("sales-orders-delta")).toHaveTextContent("+50%");
     expect(screen.getByTestId("sales-average-delta")).toHaveTextContent("−16.6%");
     expect(screen.getByTestId("generated-at")).toHaveTextContent(/^آخر تحديث: 29 أكتوبر 2026/);
-    expect(screen.getByRole("figure", { name: /رسم بياني لصافي المبيعات/ })).toBeInTheDocument();
-    expect(screen.getByText("الفترة السابقة")).toBeInTheDocument();
+    const trend = screen.getByRole("figure", { name: /رسم بياني لصافي المبيعات/ });
+    expect(within(trend).getByText("الفترة السابقة", { selector: "figcaption span" })).toBeInTheDocument();
+    // D116: the line chart carries every value in a visually hidden table: each day, its net and the day before it.
+    const values = within(within(trend).getByRole("table")).getAllByRole("row").slice(1);
+    expect(values).toHaveLength(3);
+    expect(values[0]).toHaveTextContent("900.00 ج.م600.00 ج.م");
+    expect(values[1]).toHaveTextContent("-100.00 ج.م0.00 ج.م");
 
     const buckets = within(screen.getByTestId("sales-buckets")).getAllByRole("row").slice(1);
     expect(buckets).toHaveLength(3);

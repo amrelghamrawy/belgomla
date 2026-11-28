@@ -28,11 +28,12 @@ export function NotificationsBell() {
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-foreground relative size-10 rounded-full" aria-label={copy.open(unread)}>
-          <BellIcon />
+          <BellIcon className="size-5" />
+          {/* D116: the unread count in a Danger disc ringed in white, on the bell's shoulder rather than over it. */}
           {unread > 0 && (
             <span
               data-testid="unread-count"
-              className="bg-destructive ring-card absolute end-0 top-0 grid ring-2 min-w-5 place-items-center rounded-full px-1 text-xs leading-5 text-white"
+              className="bg-destructive ring-card absolute -end-1 -top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full px-1 text-[0.6875rem] leading-none font-semibold text-white tabular-nums ring-2"
             >
               {unread}
             </span>
@@ -62,8 +63,8 @@ export function NotificationsBell() {
                 <Link
                   href={hrefFor(item)}
                   className={cn(
-                    "hover:bg-muted flex flex-col gap-1 p-3 text-sm",
-                    item.read_at === null && "bg-primary/5",
+                    "hover:bg-row-hover flex flex-col gap-1 p-3 text-sm",
+                    item.read_at === null && "bg-nuqta-soft/50",
                   )}
                   onClick={() => {
                     setOpen(false);

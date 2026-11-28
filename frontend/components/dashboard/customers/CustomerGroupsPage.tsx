@@ -1,6 +1,6 @@
 "use client";
 
-import { ArchiveIcon, ArchiveRestoreIcon, PencilIcon } from "lucide-react";
+import { ArchiveIcon, ArchiveRestoreIcon, CheckIcon, PencilIcon } from "lucide-react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { useState } from "react";
@@ -9,7 +9,6 @@ import { toast } from "sonner";
 import { z } from "zod";
 
 import { TextField } from "@/components/shared/TextField";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -28,6 +27,7 @@ import { applyServerErrors } from "@/lib/forms/server-errors";
 import { formatPercent } from "@/lib/format/money";
 
 import { EmptyBlock, ErrorBlock, LoadingBlock, PageHeader } from "../common/States";
+import { StateBadge } from "../common/StateBadge";
 
 const copy = ar.dashboard.customerGroups;
 
@@ -90,7 +90,15 @@ function GroupRow({ group, onEdit }: { group: CustomerGroup; onEdit: () => void 
         </Link>
       </TableCell>
       <TableCell>
-        <Badge variant={archived ? "secondary" : "outline"}>{archived ? ar.dashboard.archived : copy.active}</Badge>
+        {archived ? (
+          <StateBadge tone="done" icon={ArchiveIcon}>
+            {ar.dashboard.archived}
+          </StateBadge>
+        ) : (
+          <StateBadge tone="good" icon={CheckIcon}>
+            {copy.active}
+          </StateBadge>
+        )}
       </TableCell>
       <TableCell className="flex justify-end gap-1">
         {archived ? (

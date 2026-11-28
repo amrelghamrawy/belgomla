@@ -60,7 +60,7 @@ export function EmptyBlock({ children }: { children?: ReactNode }) {
   );
 }
 
-/** The title row of a page: heading, optional description, actions at the end. */
+/** The title row of a page: heading (D116: Alexandria 600 at 1.3 leading), optional description, actions at the end. */
 export function PageHeader({
   title,
   description,
@@ -73,7 +73,7 @@ export function PageHeader({
   return (
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div className="flex min-w-0 flex-col gap-1">
-        <h1 className="font-heading text-foreground text-[1.75rem] leading-tight font-bold md:text-[2.125rem]">
+        <h1 className="font-heading text-foreground text-[1.75rem] leading-[1.3] font-semibold md:text-[2.125rem]">
           {title}
         </h1>
         {description !== undefined && <div className="text-muted-foreground text-sm">{description}</div>}

@@ -44,8 +44,9 @@ frontend/
                              overwriting existing files: they carry patches. Patched: sidebar (side is start/end,
                              tooltips by direction, Arabic labels from props), native-select (no `w-fit` wrapper)
     store/                   storefront components
-    dashboard/               dashboard components: shell/ (frame, nav, bell, user menu), common/ (Pager, Hint,
-                             ReasonDialog, States: LoadingBlock/ErrorBlock/EmptyBlock/PageHeader), one folder per area
+    dashboard/               dashboard components: shell/ (frame, nav, bell, user menu, PlatformLogo), common/ (Pager,
+                             Hint, ReasonDialog, StateBadge, Segmented, Money, States: LoadingBlock/ErrorBlock/
+                             EmptyBlock/PageHeader), one folder per area; charts take reports/chart-theme.ts
   hooks/                     use-mobile.ts (the sidebar's phone breakpoint, md)
     shared/                  used by both surfaces (StoreUnavailable, BrandLogo, ...)
   lib/
@@ -88,6 +89,9 @@ Which file to write:
 | A list endpoint with extra top-level keys      | `apiFetchPage<T, Meta, { unread_count: number }>()` keeps them next to `data`/`meta` |
 | A dropdown in a dashboard form or filter       | `NativeSelect` from `components/ui/native-select` (the phone's own picker, works with `register()`); a searchable one is a `Popover` + `Command` like `CategoryPicker` |
 | A hover hint on a dashboard control            | `Hint` (`components/dashboard/common/Hint.tsx`), never `title=`; taps do not open it, so anything the user needs goes on the page |
+| A state on a dashboard screen (order, customer, season…) | `StateBadge` with a tone and an icon (D116: never colour alone); a status map beside the component, like `ORDER_LOOKS` |
+| A choice between a few views, modes or periods | `Segmented` (`components/dashboard/common/Segmented.tsx`): toggle buttons in a labelled group, the chosen one Ink; a single on/off button is an outline `Button` with `aria-pressed` |
+| A dashboard chart                              | Recharts with `CHART_COLORS`/`AXIS_TICK` from `reports/chart-theme.ts` and `isAnimationActive={useEntranceMotion()}` (first paint only, D116 e) |
 | A page that needs a logged-in customer         | `useRequiredCustomer()`: renders nothing until known, sends a guest to `/account/login?next=` |
 
 ---

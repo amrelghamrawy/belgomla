@@ -163,7 +163,7 @@ function EditLinesForm({ order, onDone }: { order: DashboardOrderDetail; onDone:
             ))}
           </ul>
         )}
-        <p className="flex justify-between font-bold">
+        <p className="flex justify-between font-semibold">
           <span>{copy.newTotal}</span>
           <span data-testid="edit-total">{total === null ? "—" : formatMoney(total)}</span>
         </p>

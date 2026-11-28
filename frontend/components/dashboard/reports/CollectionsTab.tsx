@@ -65,7 +65,7 @@ function CollectionsBody({ report }: { report: CollectionsReport }) {
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         <KpiTile
           label={copy.netCollected}
-          value={formatMoney(totals.net)}
+          value={<Money value={totals.net} figure />}
           testId="collected-net"
           hint={
             <>
@@ -74,7 +74,11 @@ function CollectionsBody({ report }: { report: CollectionsReport }) {
             </>
           }
         />
-        <KpiTile label={copy.delivered} value={formatMoney(totals.delivered)} testId="collected-delivered" />
+        <KpiTile
+          label={copy.delivered}
+          value={<Money value={totals.delivered} figure />}
+          testId="collected-delivered"
+        />
         <KpiTile
           label={copy.collectionRate}
           value={totals.collection_rate === null ? "—" : `${formatPercent(totals.collection_rate)}%`}
@@ -89,9 +93,10 @@ function CollectionsBody({ report }: { report: CollectionsReport }) {
             <p className="text-muted-foreground text-xs">{copy.byMethodHint}</p>
           </CardHeader>
           <CardContent>
-            {/* D104: the methods as ranked bars on one scale, the amount beside each. */}
+            {/* D104, D116: the methods as ranked bars on one scale, the amount and its share beside each. */}
             <BarList
               label={copy.byMethodTitle}
+              share
               testId="collections-by-method"
               items={report.by_method.map((row) => ({
                 key: row.method,
@@ -346,7 +351,7 @@ function RowAging({ aging }: { aging: Pick<ReportAging, AgingBucket> }) {
         </button>
       </PopoverTrigger>
       <PopoverContent align="start" className="w-64 p-4">
-        <p className="mb-2 text-sm font-bold">{copy.agingColumn}</p>
+        <p className="mb-2 text-sm font-semibold">{copy.agingColumn}</p>
         <ul className="flex flex-col gap-1.5 text-sm" data-testid="row-aging-amounts">
           {segments.map((segment) => (
             <li key={segment.key} className="flex items-center justify-between gap-3">

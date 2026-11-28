@@ -124,8 +124,8 @@ function Line({
     <div
       className={cn(
         "grid grid-cols-[1fr_auto_auto] items-baseline gap-x-3 py-2.5 text-sm sm:gap-x-10 sm:text-base",
-        total && "border-t font-bold",
-        result && "bg-primary-soft -mx-3 my-2 rounded-2xl border-0 px-3 py-3.5 text-lg font-bold",
+        total && "border-t font-semibold",
+        result && "bg-nuqta-soft -mx-3 my-2 rounded-xl border-0 px-3 py-3.5 text-lg font-semibold",
       )}
     >
       <span>{label}</span>
@@ -133,7 +133,7 @@ function Line({
         className={cn(
           "sm:min-w-28 text-end tabular-nums",
           tone === "loss" && "text-destructive",
-          unknown && "text-warn text-sm font-bold",
+          unknown && "text-warn text-sm font-semibold",
         )}
         data-testid={testId}
       >

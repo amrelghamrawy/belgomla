@@ -174,7 +174,7 @@ function DiscountForm({ order, onDone }: { order: DashboardOrderDetail; onDone: 
         <dt className="text-muted-foreground">{ar.dashboard.orders.discountTotal}</dt>
         <dd>{totals.discount_amount === null ? "—" : `−${formatMoney(totals.discount_amount)}`}</dd>
         <dt className="text-muted-foreground">{copy.totals}</dt>
-        <dd className="font-bold" data-testid="discount-order-total">
+        <dd className="font-semibold" data-testid="discount-order-total">
           {totals.order_total === null ? "—" : formatMoney(totals.order_total)}
         </dd>
       </dl>

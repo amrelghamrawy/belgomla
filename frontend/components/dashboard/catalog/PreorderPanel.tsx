@@ -42,7 +42,7 @@ export function PreorderPanel({ product }: { product: DashboardProduct }) {
       data-testid="preorder-panel"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="preorder-panel-title" className="font-bold">
+        <h2 id="preorder-panel-title" className="font-semibold">
           {copy.title}
         </h2>
         {product.preorder.expected_at !== null && (
@@ -57,7 +57,7 @@ export function PreorderPanel({ product }: { product: DashboardProduct }) {
         <p className="text-muted-foreground text-sm">{copy.none}</p>
       ) : (
         <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm" data-testid="preorder-demand">
-          <li className="font-bold">{copy.quantity(data.quantity, unit)}</li>
+          <li className="font-semibold">{copy.quantity(data.quantity, unit)}</li>
           <li>{copy.customers(data.customers)}</li>
           <li>{copy.count(data.preorders)}</li>
           {data.remaining !== null && <li>{copy.remaining(data.remaining, unit)}</li>}
@@ -111,7 +111,7 @@ export function PreorderPanel({ product }: { product: DashboardProduct }) {
         </Alert>
       )}
 
-      <Link href={`/dashboard/orders?kind=preorder`} className="text-primary text-sm underline">
+      <Link href={`/dashboard/orders?kind=preorder`} className="text-nuqta-ink text-sm underline">
         {copy.viewList}
       </Link>
     </section>
